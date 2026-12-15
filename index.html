@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racik Kasir, aplikasi kasir custom untuk UMKM</title>
+<meta name="description" content="Racik Kasir membuat aplikasi kasir custom untuk UMKM. Bayar sekali mulai Rp599 ribu, tanpa langganan bulanan dari kami.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Stat-Led · genre: modern-minimal · theme: brand (by request, the owner's logo palette) · redesign: full
+ * paper: oklch(98.6% 0.011 95) · accent: oklch(70.5% 0.187 47.6) · display: Fraunces · body: Instrument Sans · hero: stage · nav: banner over a bar · footer: mast · signature: the entry price Rp599 ribu set huge beside the kasir screen taking a WA order
+ * axes: cream/serif/orange · posture: light · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a price-led hero fits many service pages; the screen beside it shows this product's own WA order and stock warning */
+/* Hallmark · dropped the four hero chips · the hero keeps one sentence (58) and each chip is a feature row below */
+/* Hallmark · reworded "Paling banyak dipilih" to "Saran kami" · 46a, no package has buyers yet */
+/* Hallmark · reworded the hero line to "Dibuat khusus sesuai cara jualan tokomu. Bayar sekali, tanpa biaya langganan bulanan dari kami." · 58, and the new Paket Coba changed the starting price */
+/* Hallmark · reworded "Aplikasi kasir yang <em>diracik pas</em>" to the same words in roman · 38i, one accented word inside a roman heading */
+/* Hallmark · waive 65 · cream paper, Fraunces and an orange accent are the Racik Kasir logo · the brand colours and wordmark face of the existing Racik Kasir logo files */
+/* Hallmark · dismissed 41 · accent-ink only sets text on the cream paper; the orange promo band sets its text in ink */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root { --container: 1240px; --hero-fig: clamp(4rem, 6vw + 1rem, 7.5rem); --nav-h: 64px; }
+body { background: var(--color-paper); }
+section { padding-block: var(--space-3xl); }
+section + section { border-top: var(--rule-hair) solid var(--color-rule); }
+h2 { font-weight: 500; }
+h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg); letter-spacing: 0; line-height: 1.3; }
+.lead { color: var(--color-ink-2); margin-top: var(--space-md); }
+.head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; margin-bottom: var(--space-2xl); }
+.head .lead { margin: 0; }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-brand); border-radius: var(--radius-pill); background: var(--color-brand); color: var(--color-cream); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-brand-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--quiet { background: transparent; color: var(--color-ink); border-color: var(--color-rule); }
+.btn--quiet:hover { background: var(--color-paper-2); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.draft { padding: var(--space-xs) var(--gutter); background: var(--color-paper-3); color: var(--color-ink); font-size: var(--text-sm); text-align: center; }
+.ph { color: var(--color-muted); border: 1px dashed var(--color-muted); border-radius: 3px; padding: 0 var(--space-2xs); }
+
+/* banner + bar */
+.banner { background: var(--color-ink); color: var(--color-cream); font-size: var(--text-sm); }
+.banner .container { display: flex; justify-content: center; padding-block: var(--space-xs); }
+.banner a { color: var(--color-cream); text-decoration-color: var(--color-accent); transition: color var(--dur-short) var(--ease-out); }
+.banner a:hover { color: var(--color-cream-2); }
+.banner a:active { color: var(--color-paper-3); }
+.bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.bar .container { display: flex; align-items: center; gap: var(--space-xl); height: var(--nav-h); }
+.logo { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; color: var(--color-ink); font: 700 var(--text-lg)/1 var(--font-display); }
+.logo:active { opacity: 0.8; }
+.logo svg { width: 32px; height: 32px; }
+.lg-bg { fill: var(--color-brand); } .lg-paper { fill: var(--color-cream); } .lg-line { fill: var(--color-brand); } .lg-dot { fill: var(--color-accent); stroke: var(--color-brand); } .lg-wave { stroke: var(--color-paper); }
+.bar ul { display: flex; gap: var(--space-lg); margin: 0 0 0 auto; padding: 0; list-style: none; }
+.bar ul a { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); font-weight: 500; transition: color var(--dur-short) var(--ease-out); }
+.bar ul a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); }
+.bar ul a:active { color: var(--color-accent-ink); }
+.bar .btn { min-height: 40px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+/* hero */
+.hero { padding-block: var(--space-2xl) var(--space-3xl); }
+.hero .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
+.fig { font: 500 var(--hero-fig)/0.9 var(--font-display); letter-spacing: -0.035em; color: var(--color-brand); font-variant-numeric: tabular-nums; }
+.fig-note { display: block; margin-top: var(--space-sm); font: 500 var(--text-md)/1.3 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
+.hero h1 { margin-top: var(--space-xl); font-size: var(--text-display-s); font-weight: 500; max-width: 14ch; }
+.hero .lead { max-width: 44ch; }
+
+/* the kasir screen */
+.screen { position: relative; margin: 0; }
+.scr { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 220px); min-height: 500px; border: var(--rule-hair) solid var(--color-rule); border-radius: 12px; background: var(--color-paper); overflow: hidden; }
+.sb { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); padding: var(--space-md) 0; background: var(--color-brand); }
+.sb svg { width: 32px; height: 32px; }
+.sb span { width: 24px; height: 24px; border-radius: 6px; background: color-mix(in oklab, var(--color-cream) 22%, transparent); }
+.sb span.on { background: var(--color-cream); }
+.mn { padding: var(--space-md); background: var(--color-paper-2); min-width: 0; }
+.mn-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+.mn-top b { font: 600 var(--text-lg)/1 var(--font-display); }
+.mn-top span { flex: 0 1 160px; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-muted); font-size: var(--text-xs); }
+.cats { display: flex; gap: var(--space-xs); margin: var(--space-md) 0; font-size: var(--text-xs); }
+.cats span { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); border: 1px solid var(--color-rule); background: var(--color-paper); }
+.cats span.on { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+.tile { background: var(--color-paper); border-radius: 8px; padding: var(--space-xs); font-size: var(--text-xs); line-height: 1.3; }
+.tile i { display: block; aspect-ratio: 4 / 3; border-radius: 6px; margin-bottom: var(--space-xs); }
+.tile small { display: block; color: var(--color-muted); }
+.sw1 { background: color-mix(in oklab, var(--color-accent) 55%, var(--color-ink)); } .sw2 { background: var(--color-accent); } .sw3 { background: var(--color-ink); }
+.sw4 { background: color-mix(in oklab, var(--color-accent) 40%, var(--color-paper-3)); } .sw5 { background: color-mix(in oklab, var(--color-brand) 60%, var(--color-cream)); } .sw6 { background: color-mix(in oklab, var(--color-accent) 30%, var(--color-cream)); }
+.ct { display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-md); border-left: var(--rule-hair) solid var(--color-rule); font-size: var(--text-xs); }
+.ct-title { font: 600 var(--text-sm)/1.2 var(--font-body); margin-bottom: var(--space-xs); }
+.ct-row { display: flex; justify-content: space-between; gap: var(--space-xs); font-variant-numeric: tabular-nums; }
+.ct-row.tot { margin-top: auto; padding-top: var(--space-sm); border-top: 1px dashed var(--color-rule); font-size: var(--text-sm); font-weight: 600; }
+.pay { padding: var(--space-sm); border-radius: 8px; background: var(--color-brand); color: var(--color-cream); text-align: center; font-weight: 600; font-size: var(--text-sm); }
+.toast, .stok { position: absolute; max-width: 280px; padding: var(--space-sm) var(--space-md); border-radius: 10px; font-size: var(--text-sm); line-height: 1.4; box-shadow: 0 16px 40px -20px color-mix(in oklab, var(--color-ink) 55%, transparent); }
+.toast { top: var(--space-lg); right: calc(var(--space-lg) * -1); background: var(--color-ink); color: var(--color-paper); }
+.toast b, .stok b { display: block; }
+.toast small { display: block; margin-top: var(--space-2xs); color: var(--color-cream-2); }
+.stok { bottom: calc(var(--space-lg) * -1); left: calc(var(--space-xl) * -1); background: var(--color-paper); border: 1px solid var(--color-accent); }
+.stok span { display: block; margin-top: var(--space-2xs); color: var(--color-accent-ink); font-weight: 600; }
+
+/* rows */
+.rows { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.rows > li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); gap: var(--gap-columns); padding: var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.rows .k { color: var(--color-muted); font-size: var(--text-sm); }
+.rows p { color: var(--color-ink-2); }
+.cost { margin-top: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); align-items: start; }
+.cost-bars { display: grid; gap: var(--space-md); }
+.cb-label { display: flex; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); margin-bottom: var(--space-2xs); }
+.cb-label b { font-variant-numeric: tabular-nums; }
+.cb { height: 40px; border-radius: 6px; background: var(--color-paper-3); }
+.cb.full { width: 100%; } .cb.us { width: 63%; background: var(--color-brand); }
+.cost small { display: block; margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--text-xs); }
+
+/* index lists: features and demos */
+.ix { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); }
+.ix > li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: var(--gap-columns); padding: var(--space-lg) 0; border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.ix p { color: var(--color-ink-2); }
+.ix .tag { justify-self: end; font-size: var(--text-sm); color: var(--color-accent-ink); font-weight: 500; }
+.ix > li:first-child h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-2xl); letter-spacing: -0.01em; line-height: 1.1; }
+.demos > li { position: relative; transition: background-color var(--dur-short) var(--ease-out); }
+.demos > li:hover { background: var(--color-paper-2); }
+.demos > li:active { background: var(--color-paper-3); }
+.demos h3 a { color: var(--color-ink); text-decoration: none; }
+.demos h3 a::after { content: ""; position: absolute; inset: 0; }
+.demos h3 a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.demos .kind { display: block; font: 400 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); margin-bottom: var(--space-2xs); letter-spacing: 0; }
+.demos .go { justify-self: end; font-size: var(--text-sm); font-weight: 600; color: var(--color-brand); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+.note { margin-top: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* ownership band */
+.band { background: var(--color-brand); color: var(--color-cream); }
+.band, .band + section { border-top: 0; }
+.band .lead { color: var(--color-cream-2); }
+.band .rows { border-color: color-mix(in oklab, var(--color-cream) 30%, transparent); }
+.band .rows > li { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); border-color: color-mix(in oklab, var(--color-cream) 22%, transparent); }
+.band .rows p { color: var(--color-cream-2); }
+
+/* case */
+.case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.figs div { padding: var(--space-lg) var(--space-lg) 0 0; }
+.figs div + div { padding-left: var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); }
+.figs b { display: block; font: 500 var(--text-display-s)/1 var(--font-display); color: var(--color-brand); font-variant-numeric: tabular-nums; }
+.figs span { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.case .rows > li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+
+/* prices */
+.prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.pr { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl) var(--space-lg); }
+.pr + .pr { border-left: var(--rule-hair) solid var(--color-rule); }
+.pr.hot { background: var(--color-paper-2); }
+.pr .pick { font-size: var(--text-sm); font-weight: 600; color: var(--color-accent-ink); }
+.pr h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-2xl); }
+.was { color: var(--color-muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+.now { font: 500 var(--text-2xl)/1.05 var(--font-display); font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.now small { display: block; margin-top: var(--space-2xs); font: 400 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); }
+.off { font-size: var(--text-sm); color: var(--color-accent-ink); font-weight: 500; }
+.pr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
+.pr li { padding-left: var(--space-md); position: relative; }
+.pr li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-brand); }
+.pr .btn { margin-top: auto; align-self: flex-start; }
+.addon { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
+.addon b { display: block; font-size: var(--text-sm); }
+.addon span { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* promo field */
+.promo { background: var(--color-accent); color: var(--color-ink); }
+.promo, .promo + section { border-top: 0; }
+.promo .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); align-items: center; }
+.promo p { margin-top: var(--space-md); max-width: 46ch; }
+.promo .slot-head { margin: 0; font: 600 var(--text-lg)/1.2 var(--font-body); }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); margin: var(--space-md) 0 var(--space-lg); }
+.slots div { padding: var(--space-md); border-radius: 8px; border: 2px solid var(--color-ink); font-size: var(--text-sm); }
+.slots div b { display: block; font: 500 var(--text-2xl)/1 var(--font-display); }
+.slots .taken { opacity: 0.5; border-style: dashed; }
+.promo small { display: block; margin-top: var(--space-sm); font-size: var(--text-sm); }
+
+/* steps */
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap-columns); }
+.steps li { counter-increment: s; border-top: 2px solid var(--color-ink); padding-top: var(--space-md); }
+.steps li::before { content: counter(s); display: block; font: 500 var(--text-3xl)/1 var(--font-display); color: var(--color-accent-ink); margin-bottom: var(--space-md); font-variant-numeric: tabular-nums; }
+.steps b { display: block; }
+.steps span { display: block; margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+
+/* faq */
+.faq { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns); }
+.faq-list details { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.faq-list details:first-child { border-top: var(--rule-hair) solid var(--color-ink); }
+.faq-list summary { display: flex; justify-content: space-between; gap: var(--space-md); padding: var(--space-md) 0; cursor: pointer; font-weight: 600; list-style: none; transition: color var(--dur-short) var(--ease-out); }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; color: var(--color-accent-ink); font-weight: 400; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list summary:hover { color: var(--color-brand); }
+.faq-list summary:active { color: var(--color-accent-ink); }
+.faq-list summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.faq-list details p { padding-bottom: var(--space-md); color: var(--color-ink-2); }
+.snk { margin-top: var(--space-xl); }
+.snk h3 { margin-bottom: var(--space-sm); }
+.snk ol { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.snk b { color: var(--color-ink); }
+
+/* close */
+.close { background: var(--color-ink); color: var(--color-paper); padding-block: var(--space-3xl) var(--space-2xl); }
+.close h2 { max-width: 18ch; }
+.close .lead { color: var(--color-paper-3); }
+.close .btn--quiet { color: var(--color-cream); border-color: color-mix(in oklab, var(--color-cream) 40%, transparent); background: transparent; }
+.close .btn--quiet:hover { background: color-mix(in oklab, var(--color-cream) 12%, transparent); }
+.info { display: flex; flex-wrap: wrap; gap: var(--space-xl); margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-paper-3); }
+.info b { color: var(--color-paper); }
+.mast { margin-top: var(--space-3xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-paper) 20%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-lg); }
+.mast .word { font: 500 clamp(2.5rem, 5vw, 4.5rem)/1 var(--font-display); color: var(--color-cream); letter-spacing: -0.02em; }
+.mast p { font-size: var(--text-sm); color: var(--color-paper-3); }
+.mast ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-lg); font-size: var(--text-sm); }
+.mast a { color: var(--color-paper); transition: color var(--dur-short) var(--ease-out); }
+.mast a:hover { color: var(--color-cream-2); }
+.mast a:active { color: var(--color-accent); }
+
+@media (max-width: 75rem) {
+  .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pr:nth-child(3) { border-left: 0; }
+  .pr:nth-child(n+3) { border-top: var(--rule-hair) solid var(--color-rule); }
+}
+@media (max-width: 60rem) {
+  .hero .container, .head, .case, .promo .container, .faq, .cost { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .bar ul { display: none; }
+  .bar .btn { margin-left: auto; }
+  .toast { right: var(--space-sm); } .stok { left: var(--space-sm); }
+  .rows > li, .ix > li, .band .rows > li, .case .rows > li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .ix .tag, .demos .go { justify-self: start; }
+  .addon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .scr { grid-template-columns: 44px minmax(0, 1fr); min-height: 0; }
+  .ct { display: none; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toast, .stok { position: static; max-width: none; margin-top: var(--space-sm); }
+  .prices, .addon, .steps { grid-template-columns: minmax(0, 1fr); }
+  .pr + .pr { border-left: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .banner a, .bar ul a, .demos > li, .faq-list summary, .mast a { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="draft" id="draft" hidden>Draf: kotak bergaris putus masih perlu diisi.</div>
+
+<div class="banner"><div class="container"><a href="#promo">Diskon 25% <span id="heroSlot">untuk 3 pembeli pertama</span></a></div></div>
+<nav class="bar" aria-label="Utama"><div class="container">
+ <a class="logo" href="#top" aria-label="Racik Kasir, ke atas"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="lg-bg" width="120" height="120" rx="28"/><polygon class="lg-paper" points="34,24 80,24 80,86 72.3,80 64.7,86 57,80 49.3,86 41.7,80 34,86"/><rect class="lg-line" x="42" y="36" width="30" height="5" rx="2.5"/><rect class="lg-line" x="42" y="47" width="20" height="5" rx="2.5"/><rect class="lg-line" x="42" y="58" width="26" height="5" rx="2.5"/><circle class="lg-dot" cx="82" cy="82" r="17" stroke-width="4"/><path class="lg-wave" d="M73 84 q4.5 -9 9 0 t9 0" fill="none" stroke-width="4" stroke-linecap="round"/></svg>Racik Kasir</a>
+ <ul><li><a href="#fitur">Fitur</a></li><li><a href="#demo">Demo</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
+ <a class="btn" data-wa="Halo Racik Kasir, saya mau tanya aplikasi kasir">Chat WA</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="container">
+ <div>
+  <p class="fig">Rp599 ribu<span class="fig-note">mulai dari, bayar sekali</span></p>
+  <h1>Aplikasi kasir yang diracik pas untuk usahamu.</h1>
+  <p class="lead">Dibuat khusus sesuai cara jualan tokomu. Bayar sekali, tanpa biaya langganan bulanan dari kami.</p>
+  <div class="actions"><a class="btn" data-wa="Halo Racik Kasir, saya mau coba demo aplikasi kasir">Konsultasi gratis via WA</a><a class="btn btn--quiet" href="#demo">Coba demonya</a></div>
+ </div>
+ <figure class="screen" aria-label="Contoh layar aplikasi kasir Racik Kasir saat pesanan WA masuk">
+  <div class="scr">
+   <div class="sb"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="lg-paper" width="120" height="120" rx="28"/><polygon class="lg-line" points="34,24 80,24 80,86 72.3,80 64.7,86 57,80 49.3,86 41.7,80 34,86"/><circle class="lg-dot" cx="82" cy="82" r="17" stroke-width="0"/></svg><span class="on"></span><span></span><span></span><span></span></div>
+   <div class="mn">
+    <div class="mn-top"><b>Kasir</b><span>Cari menu</span></div>
+    <div class="cats"><span class="on">Kopi</span><span>Non-kopi</span><span>Makanan</span></div>
+    <div class="tiles" id="heroGrid"></div>
+   </div>
+   <div class="ct"><p class="ct-title">Pesanan meja 4</p>
+    <div class="ct-row"><span>2× Kopi susu aren</span><b>44rb</b></div>
+    <div class="ct-row"><span>1× Croissant</span><b>22rb</b></div>
+    <div class="ct-row"><span>1× Matcha latte</span><b>28rb</b></div>
+    <div class="ct-row tot"><span>Total</span><b>Rp94.000</b></div>
+    <div class="pay">Bayar</div>
+   </div>
+  </div>
+  <div class="toast" aria-hidden="true"><b>Pesanan WA masuk</b>2 es kopi susu, diantar ke Jl. Gajah Mada<small>Otomatis masuk ke kasir</small></div>
+  <div class="stok" aria-hidden="true"><b>Susu segar tinggal 2 liter</b>Cukup untuk sekitar 1 hari. Saran: pesan 8 liter.<span>Pesan ke supplier via WA</span></div>
+ </figure>
+</div></header>
+
+<section id="masalah"><div class="container">
+ <div class="head"><h2>Aplikasi kasir biasa bikin repot UMKM.</h2><p class="lead">Tiga keluhan yang paling sering kami dengar dari pemilik usaha di Pontianak.</p></div>
+ <ol class="rows">
+  <li><h3>Langganan tidak pernah selesai</h3><span class="k">Tiap bulan bayar</span><p>Aplikasi kasir langganan umumnya Rp250 sampai 300 ribu per bulan per outlet. Setahun bisa lebih dari Rp3 juta, dan terus jalan selama dipakai.</p></li>
+  <li><h3>Tidak bisa diubah sesuai toko</h3><span class="k">Satu untuk semua</span><p>Menu, tombol dan laporan dibuat untuk semua jenis usaha. Cara kerja tokomu yang harus menyesuaikan aplikasi, bukan sebaliknya.</p></li>
+  <li><h3>Pesanan WA dan stok dicatat sendiri</h3><span class="k">Masih manual</span><p>Chat pesanan terlewat saat ramai, bahan baku ketahuan habis saat mau dipakai, uang usaha dan uang pribadi tercampur.</p></li>
+ </ol>
+ <div class="cost">
+  <h3>Biaya selama 1 tahun</h3>
+  <div>
+   <div class="cost-bars">
+    <div><div class="cb-label"><span>Kasir langganan</span><b>sekitar Rp3.000.000 dan berlanjut</b></div><div class="cb full"></div></div>
+    <div><div class="cb-label"><span>Racik Kasir paket Usaha</span><b>Rp1.900.000 sekali bayar</b></div><div class="cb us"></div></div>
+   </div>
+   <small>Pembanding: harga paket dasar aplikasi kasir langganan populer, dibaca dari halaman harga resminya pada Desember 2026, belum termasuk PPN.</small>
+  </div>
+ </div>
+</div></section>
+
+<section id="fitur"><div class="container">
+ <div class="head"><h2>Semua yang tokomu butuhkan, tidak lebih.</h2><p class="lead">Fitur dipilih bersama sebelum dibuat, jadi aplikasinya pas dengan cara kerja tokomu.</p></div>
+ <ul class="ix" id="feat"></ul>
+</div></section>
+
+<section class="band on-dark" id="milikmu"><div class="container">
+ <div class="head"><h2>Aplikasinya milikmu. Datanya juga.</h2><p class="lead">Beli putus, bukan sewa. Mau lebih tenang lagi, kami pasang server pribadi di tempatmu, jadi data penjualan, pelanggan dan keuanganmu ada di akunmu, bukan di tempat kami.</p></div>
+ <ul class="rows">
+  <li><h3>Beli putus</h3><p>Bayar sekali, pakai selamanya tanpa biaya bulanan dari kami.</p></li>
+  <li><h3>Server pribadi</h3><p>Data usaha disimpan di server Cloudflare atas nama tokomu sendiri, paket gratisnya cukup untuk UMKM. Kami hanya membuka akses kalau kamu izinkan untuk perbaikan.</p></li>
+  <li><h3>Garansi perbaikan 1 bulan</h3><p>Selama 30 hari sejak serah terima, bug dan kekurangan dari fitur yang disepakati kami perbaiki gratis.</p></li>
+  <li><h3>Desain sesuai toko</h3><p>Logo, warna dan susunan layar mengikuti identitas usahamu.</p></li>
+ </ul>
+</div></section>
+
+<section id="demo"><div class="container">
+ <div class="head"><h2>Coba sendiri, bisa diklik seperti aplikasi asli.</h2><p class="lead">Lima contoh untuk lima jenis usaha. Setiap contoh punya warna, huruf dan susunan layar yang berbeda, karena itulah gunanya custom.</p></div>
+ <ul class="ix demos" id="demos"></ul>
+ <p class="note">Nama toko, menu dan pelanggan di demo hanya contoh. Tekan tombol kembali di browser untuk balik ke halaman ini.</p>
+</div></section>
+
+<section id="otoclean"><div class="container case">
+ <div>
+  <h2>Sudah dipakai Otoclean Carwash &amp; Café.</h2>
+  <p class="lead">Racik Kasir membuat aplikasi kasir untuk Otoclean Carwash &amp; Café, usaha cuci mobil dan kafe di Pontianak. Kasirnya di tablet, pemiliknya memantau dari HP.</p>
+  <div class="figs"><div><b>2</b><span>aplikasi: kasir dan pemilik</span></div><div><b>4</b><span>permintaan revisi klien selesai dalam satu pembaruan</span></div></div>
+ </div>
+ <ul class="rows">
+  <li><h3>Kirim kabar 1 klik</h3><p>Pelanggan dapat pesan WA “mobil sudah selesai” dari kasir.</p></li>
+  <li><h3>Poin pelanggan</h3><p>10 kali cuci, gratis 1. Pelanggan yang lama tidak datang diingatkan.</p></li>
+  <li><h3>Struk dengan logo</h3><p>Cetak lewat printer Bluetooth atau kirim lewat WA.</p></li>
+  <li><h3>Laporan pemilik</h3><p>Penjualan harian, pengeluaran, dan laba rugi per periode.</p></li>
+  <li><h3>Data lama ikut pindah</h3><p>Riwayat transaksi dan pelanggan dari aplikasi sebelumnya dipindahkan.</p></li>
+  <li><h3>Tetap jalan tanpa internet</h3><p>Data tersimpan di perangkat lalu tersinkron saat online.</p></li>
+ </ul>
+</div></section>
+
+<section id="harga"><div class="container">
+ <div class="head"><h2>Empat paket, bayar sekali.</h2><p class="lead">Semua paket sudah termasuk desain warna dan logo toko serta garansi perbaikan 1 bulan. Harga coret berlaku untuk 3 pembeli pertama.</p></div>
+ <div class="prices" id="prices"></div>
+ <ul class="addon">
+  <li><b>Server pribadi</b><span>Rp500.000 jasa pasang di akun Cloudflare gratis atas nama toko</span></li>
+  <li><b>Fitur tambahan</b><span>Rp150.000 sampai Rp500.000 per fitur</span></li>
+  <li><b>Perawatan setelah garansi</b><span>Rp100.000 per bulan, atau Rp150.000 per panggilan</span></li>
+  <li><b>Perangkat tambahan</b><span>Rp200.000 per perangkat</span></li>
+ </ul>
+</div></section>
+
+<section class="promo" id="promo"><div class="container">
+ <div><h2>Promo pembukaan: potongan 25%.</h2><p>Khusus 3 pembeli pertama Racik Kasir, untuk paket Pas, Usaha dan Lengkap. Slot terisi saat DP masuk. Setelah 3 slot habis, harga kembali normal.</p></div>
+ <div><p class="slot-head" id="slotTitle">Sisa slot</p><div class="slots" id="slots"></div><a class="btn" data-wa="Halo Racik Kasir, saya mau ambil slot promo diskon 25%">Ambil slot via WA</a><small>Potongan berlaku untuk harga paket, tidak untuk tambahan.</small></div>
+</div></section>
+
+<section id="alur"><div class="container">
+ <div class="head"><h2>Dari chat sampai aplikasi jalan.</h2></div>
+ <ol class="steps">
+  <li><b>Chat dan cerita</b><span>Ceritakan usahamu dan masalah yang paling repot.</span></li>
+  <li><b>Coba demo</b><span>Kami tunjukkan contoh yang paling mirip dengan tokomu.</span></li>
+  <li><b>Sepakati fitur</b><span>Daftar fitur disetujui, lalu DP 50%.</span></li>
+  <li><b>Kami buatkan</b><span>Sekitar 7 sampai 14 hari kerja, termasuk 2 kali revisi tampilan.</span></li>
+  <li><b>Serah terima</b><span>Pelunasan, pemasangan, pelatihan, garansi 1 bulan dimulai.</span></li>
+ </ol>
+</div></section>
+
+<section id="faq"><div class="container faq">
+ <h2>Tanya jawab</h2>
+ <div>
+  <div class="faq-list" id="faqList"></div>
+  <div class="snk"><h3>Ringkasan syarat</h3><ol>
+   <li><b>Lingkup:</b> fitur sesuai paket dan daftar yang disetujui sebelum dibuat.</li>
+   <li><b>Pembayaran:</b> DP 50% setelah daftar fitur disetujui, pelunasan saat serah terima.</li>
+   <li><b>Revisi:</b> 2 kali revisi tampilan gratis selama pengerjaan.</li>
+   <li><b>Garansi:</b> 30 hari untuk bug dan kekurangan fitur yang disepakati, tidak termasuk fitur baru atau kerusakan perangkat.</li>
+   <li><b>Beli putus:</b> tanpa biaya bulanan dari pembuat. Kode sumber tidak termasuk, kecuali dibeli terpisah.</li>
+   <li><b>Data:</b> semua data milik klien.</li>
+   <li><b>Biaya pihak lain:</b> internet, perangkat, printer, server dan layanan pihak lain dibayar toko langsung ke penyedianya.</li>
+   <li><b>Pembatalan:</b> DP tidak kembali jika batal setelah desain disetujui, dan kembali penuh jika kami tidak bisa menyelesaikan.</li>
+  </ol></div>
+ </div>
+</div></section>
+
+<footer class="close on-dark" id="kontak"><div class="container">
+ <h2>Ceritakan usahamu, kami racikkan kasirnya.</h2>
+ <p class="lead">Konsultasi dan contoh dengan menu tokomu gratis. Cukup chat, tidak ada kewajiban beli.</p>
+ <div class="actions"><a class="btn" data-wa="Halo Racik Kasir, saya mau konsultasi aplikasi kasir untuk usaha saya">Chat WhatsApp</a><a class="btn btn--quiet" id="mailBtn">Kirim email</a></div>
+ <div class="info"><span>WA: <b id="waText"></b></span><span id="mailWrap">Email: <b id="mailText"></b></span><span>Pontianak, Kalimantan Barat</span><span>Buka 08.00 sampai 20.00 WIB</span></div>
+ <div class="mast">
+  <div><p class="word">Racik Kasir</p><p>© 2026 Racik Kasir. Aplikasi kasir custom untuk UMKM.</p></div>
+  <ul><li><a href="#fitur">Fitur</a></li><li><a href="#demo">Demo</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
+ </div>
+</div></footer>
+
+<script>
+{
+// ====== ISI DI SINI ======
+const CONFIG = {
+  wa: "6282253083645", // nomor WA (sementara)
+  email: "",         // email usaha
+  diskon: 25,        // persen potongan untuk 3 pembeli pertama
+  slotTotal: 3,
+  slotTerisi: 0      // ubah jadi 1, 2, 3 setiap ada DP promo masuk
+};
+// =========================
+
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const sisa = Math.max(0, CONFIG.slotTotal - CONFIG.slotTerisi);
+const promoOn = sisa > 0;
+
+const grid = [["Kopi susu aren","22rb"],["Es kopi Lentera","25rb"],["Americano","20rb"],["Cappuccino","26rb"],["Matcha latte","28rb"],["Croissant","22rb"]];
+document.getElementById("heroGrid").innerHTML = grid.map((g, i) => `<div class="tile"><i class="sw${i+1}"></i><b>${g[0]}</b><small>${g[1]}</small></div>`).join("");
+
+const feats = [
+ ["Baca dan balas pesanan WA","Pesanan yang masuk lewat WhatsApp dibaca lewat WhatsApp Web, muncul sebagai notifikasi, masuk ke kasir, dan bisa langsung dibalas.","Paket Lengkap"],
+ ["Stok bahan baku otomatis","Setiap penjualan memotong bahan sesuai resep. Ada peringatan saat stok menipis.","Paket Usaha"],
+ ["Saran order ke supplier","Aplikasi menghitung berapa yang perlu dipesan dan menyiapkan pesan WA ke supplier.","Paket Usaha"],
+ ["Keuangan usaha dan pribadi","Catat pemasukan dan pengeluaran, pisahkan uang toko dari uang pribadi, lihat laba rugi.","Paket Usaha"],
+ ["Pelanggan dan WA 1 klik","Simpan data pelanggan, kirim pesan dengan satu klik, dan lihat pelanggan yang lama tidak datang.","Paket Usaha"],
+ ["Kasir dan struk","Kasir cepat, bayar tunai atau non-tunai, struk dicetak atau dikirim lewat WA, laporan harian.","Semua paket"]
+];
+document.getElementById("feat").innerHTML = feats.map(f => `<li><h3>${f[0]}</h3><p>${f[1]}</p><span class="tag">${f[2]}</span></li>`).join("");
+
+const demos = [
+ ["Kedai kopi","Kopi Lentera","Tema gelap, menu di samping, cocok untuk tablet di meja bar.","demo/kopi-lentera.html"],
+ ["Keripik & camilan","Kriuk Mamak","Seperti aplikasi HP dengan tombol bulat. Ada paket hampers dan reseller.","demo/kriuk-mamak.html"],
+ ["Minuman & boba","Seger Teh","Pilih ukuran, tingkat gula dan topping. Bahan topping ikut terpotong dari stok.","demo/seger-teh.html"],
+ ["Warung mie","Warmindo Simpang Tiga","Menu padat untuk kasir serba cepat, nomor meja atau bungkus, antrean dapur.","demo/warmindo-simpang-tiga.html"],
+ ["Laundry kiloan","Laundry Kilat Kapuas","Hitung per kilo, status cucian sampai siap diambil, lalu kabari pelanggan.","demo/laundry-kilat-kapuas.html"]
+];
+document.getElementById("demos").innerHTML = demos.map(d => `<li><h3><span class="kind">${d[0]}</span><a href="${d[3]}">${d[1]}</a></h3><p>${d[2]}</p><span class="go" aria-hidden="true">Buka demo</span></li>`).join("");
+
+// [nama, harga, saran kami, isi, ikut promo]
+const pk = [
+ ["Coba",599000,false,["Pakai salah satu dari 5 contoh demo","Ganti nama, logo, warna dan menu","1 perangkat","Garansi perbaikan 1 bulan","Rp599.000 dihitung saat naik ke paket Usaha, tinggal bayar selisihnya"],false],
+ ["Pas",1000000,false,["Kasir dan struk cetak atau WA","Laporan penjualan harian","Stok barang sederhana","1 perangkat"],true],
+ ["Usaha",1900000,true,["Semua isi paket Pas","Stok bahan baku per resep","Saran order ke supplier","Keuangan usaha dan pribadi","Pelanggan dengan WA 1 klik","Aplikasi pemilik di HP","Sampai 2 perangkat"],true],
+ ["Lengkap",2900000,false,["Semua isi paket Usaha","Baca dan balas pesanan WA lewat WhatsApp Web","Program poin pelanggan","Sampai 3 perangkat","Pemasangan printer Bluetooth","Pelatihan karyawan 1 sesi"],true]
+];
+document.getElementById("prices").innerHTML = pk.map(p => {
+ const promo = promoOn && p[4];
+ const now = promo ? p[1]*(1-CONFIG.diskon/100) : p[1];
+ return `<div class="pr${p[2]?" hot":""}">${p[2]?'<p class="pick">Saran kami</p>':""}<h3>Paket ${p[0]}</h3>
+ <div>${promo?`<div class="was">${rp(p[1])}</div>`:""}<div class="now">${rp(now)}<small>sekali bayar</small></div>${promo?`<p class="off">Hemat ${rp(p[1]-now)} untuk 3 pembeli pertama</p>`:""}</div>
+ <ul>${p[3].map(x=>`<li>${x}</li>`).join("")}</ul>
+ <a class="btn${p[2]?"":" btn--quiet"}" data-wa="Halo Racik Kasir, saya tertarik paket ${p[0]}">Pilih paket ${p[0]}</a></div>`;
+}).join("");
+
+document.getElementById("slots").innerHTML = Array.from({length:CONFIG.slotTotal},(_,i)=> i<CONFIG.slotTerisi ? `<div class="taken"><b>${i+1}</b>Terisi</div>` : `<div class="open"><b>${i+1}</b>Tersedia</div>`).join("");
+document.getElementById("slotTitle").textContent = promoOn ? `Sisa ${sisa} dari ${CONFIG.slotTotal} slot` : "Slot promo sudah habis";
+document.getElementById("heroSlot").textContent = promoOn ? `untuk 3 pembeli pertama, sisa ${sisa} slot` : "slot promo sudah habis";
+
+const faq = [
+ ["Apa bedanya dengan aplikasi kasir langganan?","Aplikasi langganan dibayar tiap bulan dan tampilannya sama untuk semua toko. Racik Kasir dibuat khusus untuk tokomu dan dibayar sekali."],
+ ["Benar tidak ada biaya bulanan?","Tidak ada biaya bulanan dari kami. Biaya internet, perangkat, printer, server dan layanan pihak lain dibayar toko langsung ke penyedianya. Perawatan setelah garansi bisa diambil kalau mau, tidak wajib."],
+ ["Berapa lama aplikasinya jadi?","Sekitar 7 sampai 14 hari kerja, dihitung sejak DP masuk dan data menu, harga serta logo kami terima lengkap."],
+ ["Apa itu server pribadi?","Data usahamu disimpan di server Cloudflare atas nama tokomu sendiri, bukan di tempat kami. Paket gratis Cloudflare sudah cukup untuk kebanyakan UMKM. Kami tidak menyimpan dan tidak membuka datamu, kecuali kamu beri akses sementara untuk perbaikan."],
+ ["Kalau ada error setelah dipakai?","Selama 30 hari sejak serah terima, bug dan kekurangan dari fitur yang disepakati kami perbaiki gratis. Setelah itu ada perawatan Rp100.000 per bulan atau Rp150.000 per panggilan."],
+ ["Nanti bisa tambah fitur?","Bisa. Fitur tambahan dihitung Rp150.000 sampai Rp500.000 per fitur, tergantung besar kecilnya."],
+ ["Bagaimana cara bayarnya?","DP 50% setelah daftar fitur disepakati, sisanya dibayar saat aplikasi diserahkan."],
+ ["Saya kurang paham teknologi, bisa pakai?","Tampilannya kami buat sesederhana mungkin untuk tokomu, dan kami ajari sampai bisa."]
+];
+document.getElementById("faqList").innerHTML = faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+// kontak
+const ph = '<span class="ph">belum diisi</span>';
+document.querySelectorAll("[data-wa]").forEach(a => {
+ if (CONFIG.wa) { a.href = "https://wa.me/" + CONFIG.wa + "?text=" + encodeURIComponent(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; }
+ else { a.removeAttribute("href"); a.title = "Nomor WA belum diisi"; a.setAttribute("aria-disabled","true"); }
+});
+const mb = document.getElementById("mailBtn");
+if (CONFIG.email) mb.href = "mailto:" + CONFIG.email; else { mb.hidden = true; document.getElementById("mailWrap").hidden = true; }
+const waNice = CONFIG.wa ? "+" + CONFIG.wa.replace(/^(\d{2})(\d{3})(\d{4})(\d+)$/,"$1 $2-$3-$4") : "";
+document.getElementById("waText").innerHTML = CONFIG.wa ? "" : ph; if (CONFIG.wa) document.getElementById("waText").textContent = waNice;
+document.getElementById("mailText").innerHTML = CONFIG.email ? "" : ph; if (CONFIG.email) document.getElementById("mailText").textContent = CONFIG.email;
+document.getElementById("draft").hidden = !!CONFIG.wa;
+}
+</script>
+</body>
+</html>
