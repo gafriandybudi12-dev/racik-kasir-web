@@ -294,6 +294,18 @@ select.in { appearance: auto; }
 .erow .field small:empty { display: none; }
 .split { display: flex; height: var(--space-sm); border-radius: var(--radius-pill); overflow: hidden; background: var(--color-paper-3); }
 .split i { display: block; height: 100%; background: var(--t, var(--color-accent)); }
+.h3 { font-size: var(--text-lg); }
+.link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 3px; cursor: pointer; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+.link:hover { text-decoration-color: currentColor; }
+.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.erow--3 { grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.6fr) minmax(0, 1fr) var(--ctl); }
+@media (max-width: 30rem) { .erow--3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--ctl); } .erow--3 > :first-child { grid-column: 1 / -1; } }
+.doc { padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+.doc__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-md); }
+.doc__title { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.1; }
+.doc .tbl { margin: var(--space-sm) 0; }
+.doc__sum { margin-inline-start: auto; max-width: 18rem; }
+@media print { .print--page { inset: 0 0 auto 0; width: auto; padding: 8mm; border: 0; font-size: 12px; } }
 
 </style>
 </head>
@@ -308,6 +320,7 @@ window.APP = {
   tagline: 'Uang usaha dan uang pribadi dicatat terpisah, jadi kelihatan usahamu untung atau tidak, tanpa internet.',
   mark: 'uang',
   
+  trialNote: () => `Versi coba bisa mencatat ${window.R.A.trialLimit} catatan uang. Sudah dipakai ${window.R.d.tx.length}.`,
   tabs: [
     { id: 'dompet', label: 'Dompet', icon: 'uang' },
     { id: 'riwayat', label: 'Riwayat', icon: 'laporan' },
@@ -759,7 +772,7 @@ Set_.view = () => {
   <div class="row"><button type="button" class="btn" data-act="backup">${I.down}Cadangkan</button><label class="btn" for="restore">${I.up}Pulihkan</label><input type="file" id="restore" accept=".json,application/json" class="visually-hidden"><button type="button" class="btn" data-act="csv">${I.down}Unduh transaksi CSV</button></div>
   <p class="small muted" style="margin-top:var(--space-md)">Terpakai ${(used / 1024).toFixed(0)} KB dari sekitar 5 MB.</p><div class="bar-h" aria-hidden="true"><i style="transform:scaleX(${(pct / 100).toFixed(3)})"></i></div>
   ${d.lastBackup ? `<p class="small muted" style="margin-top:var(--space-xs)">Terakhir dicadangkan ${dstr(d.lastBackup)}.</p>` : `<p class="note note--warn small" style="margin-top:var(--space-sm)">Data belum pernah dicadangkan.</p>`}
-  <h2 style="margin:var(--space-lg) 0 var(--space-sm)">Aktivasi</h2>${activated() ? `<p>Aktif atas nama <strong>${esc(d.shop.name)}</strong>.</p>` : `<p class="muted small" style="margin-bottom:var(--space-sm)">Versi coba bisa mencatat ${TRIAL} transaksi. Sudah dipakai ${Math.min(d.sales.length, TRIAL)}.</p><button type="button" class="btn" data-act="activate">Masukkan kode aktivasi</button>`}
+  <h2 style="margin:var(--space-lg) 0 var(--space-sm)">Aktivasi</h2>${activated() ? `<p>Aktif atas nama <strong>${esc(d.shop.name)}</strong>.</p>` : `<p class="muted small" style="margin-bottom:var(--space-sm)">${A.trialNote ? esc(A.trialNote()) : `Versi coba bisa mencatat ${TRIAL} transaksi. Sudah dipakai ${Math.min(d.sales.length, TRIAL)}.`}</p><button type="button" class="btn" data-act="activate">Masukkan kode aktivasi</button>`}
   <h2 style="margin:var(--space-lg) 0 var(--space-sm)">Mulai dari nol</h2><p class="muted small" style="margin-bottom:var(--space-sm)">Menghapus semua data di perangkat ini. Cadangkan dulu.</p><button type="button" class="btn btn--danger" data-act="wipe">Hapus semua data</button>
   <p class="small muted" style="margin-top:var(--space-lg)">${esc(A.name)} versi ${esc(A.version || '1.0')} oleh Racik Kasir.</p></section></div>`;
 };
