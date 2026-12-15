@@ -320,7 +320,7 @@ select.in { appearance: auto; }
 window.APP = {
   id: 'dompet-dua',
   name: 'Dompet Dua',
-  version: '1.0',
+  version: '1.1',
   tagline: 'Uang usaha dan uang pribadi dicatat terpisah, jadi kelihatan usahamu untung atau tidak, tanpa internet.',
   mark: 'uang',
   
@@ -343,8 +343,12 @@ window.APP = {
   acts: {
     'dd-new': el => DD.form(el.dataset.w, el.dataset.type), 'dd-type': el => { DD.f.type = el.dataset.type; DD.formRedraw(); }, 'dd-w': el => { DD.f.w = el.dataset.w; DD.formRedraw(); },
     'dd-save': () => DD.save(), 'dd-del': el => DD.del(el.dataset.id), 'dd-open': el => DD.form(null, null, el.dataset.id),
+    'dd-paste': () => NP.open(''), 'dd-clip': () => NP.clip(), 'dd-nsave': () => NP.saveAll(), 'dd-nedit': el => NP.edit(+el.dataset.i), 'dd-nw': el => { window.R.d.nw = el.dataset.w; window.R.save(); NP.redraw(); },
     'dd-csv': () => DD.csv(), 'dd-month': el => { DD.m += +el.dataset.d; window.R.render(); },
   },
+  onInput(e) { if (e.target.id === 'f-ntext') NP.preview(); },
+  onChange(e) { if (e.target.name === 'npick') NP.count(); },
+  after(view) { if (view === 'dompet') NP.incoming(); },
   settingsExtra() { const R = window.R, d = R.d; return `<div class="grid2">${R.field('su', 'Saldo awal usaha', R.nf(d.start.usaha), { mode: 'numeric' })}${R.field('sp', 'Saldo awal pribadi', R.nf(d.start.pribadi), { mode: 'numeric' })}</div>`; },
   settingsSave(f) { const R = window.R; R.d.start = { usaha: R.num(f.su), pribadi: R.num(f.sp) }; },
 };
@@ -365,7 +369,7 @@ const DD = {
     const cats = {}; mo.tx.filter(t => t.type === 'out').forEach(t => { const k = DD.W[t.w] + ': ' + (t.cat || 'Lainnya'); cats[k] = (cats[k] || 0) + t.amt; });
     const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = top[0] ? top[0][1] : 1;
     const warn = mo.move > Math.max(0, net) && mo.move > 0;
-    return `<div class="head"><h1>Dompet</h1></div>
+    return `<div class="head"><h1>Dompet</h1><div class="sp"><button type="button" class="btn btn--s btn--primary" data-act="dd-paste">${I.plus}Tempel notifikasi</button></div></div>
     <div class="cols"><section class="paybig plastic t1"><span>Saldo usaha</span><strong>${rp(DD.bal('usaha'))}</strong><div class="row" style="margin-top:var(--space-sm)"><button type="button" class="btn btn--s" data-act="dd-new" data-w="usaha" data-type="in">${I.plus}Masuk</button><button type="button" class="btn btn--s" data-act="dd-new" data-w="usaha" data-type="out">${I.min}Keluar</button><button type="button" class="btn btn--s" data-act="dd-new" data-w="usaha" data-type="move">${I.up}Ambil untuk pribadi</button></div></section>
     <section class="paybig plastic t4"><span>Saldo pribadi</span><strong>${rp(DD.bal('pribadi'))}</strong><div class="row" style="margin-top:var(--space-sm)"><button type="button" class="btn btn--s" data-act="dd-new" data-w="pribadi" data-type="in">${I.plus}Masuk</button><button type="button" class="btn btn--s" data-act="dd-new" data-w="pribadi" data-type="out">${I.min}Keluar</button></div></section></div>
     <div class="head" style="margin-top:var(--space-lg)"><h2>${esc(label)}</h2><div class="sp"><button type="button" class="btn btn--s btn--ghost" data-act="dd-month" data-d="-1" aria-label="Bulan sebelumnya">Sebelumnya</button>${DD.m < 0 ? `<button type="button" class="btn btn--s btn--ghost" data-act="dd-month" data-d="1" aria-label="Bulan berikutnya">Berikutnya</button>` : ''}</div></div>
@@ -404,10 +408,154 @@ const DD = {
     dt.setHours(keep.getHours(), keep.getMinutes());
     const o = { w: f.type === 'move' ? 'usaha' : f.w, type: f.type, amt, cat: f.type === 'move' ? '' : fd.cat || '', note: fd.note || '', t: +dt };
     if (f.id) Object.assign(d.tx.find(x => x.id === f.id), o); else d.tx.push({ id: R.uid(), ...o });
+    if (f.nh) NP.seen(f.nh);
     R.save(); R.close(); R.render(); R.toast('Tersimpan.');
   },
   del(id) { const R = window.R; R.confirmBox('Hapus catatan ini?', 'Saldo dihitung ulang tanpa catatan ini.', 'Hapus', () => { R.d.tx = R.d.tx.filter(x => x.id !== id); R.save(); R.close(); R.render(); }, true); },
   csv() { const R = window.R; R.download('dompet-dua.csv', R.csv([['Tanggal', 'Dompet', 'Jenis', 'Kategori', 'Catatan', 'Jumlah'], ...R.d.tx.slice().sort((a, b) => a.t - b.t).map(t => [R.dstr(t.t), t.type === 'move' ? 'Usaha ke pribadi' : DD.W[t.w], t.type, t.cat, t.note, t.type === 'out' ? -t.amt : t.amt])]), 'text/csv'); },
+};
+
+/* Notifikasi: baca teks notifikasi atau bukti bayar dari aplikasi bank dan e-wallet yang ditempel atau dibagikan, lalu jadikan catatan. Semua dibaca di HP, tanpa internet. */
+const NP = {
+  items: [],
+  SRC: [['BCA', /\bbca\b|mybca|klikbca/i], ['BRI', /\bbri\b|brimo/i], ['BNI', /\bbni\b|wondr/i], ['Mandiri', /mandiri|livin/i], ['BSI', /\bbsi\b|byond/i], ['CIMB Niaga', /cimb|octo mobile/i], ['Bank Jago', /\bjago\b/i], ['SeaBank', /seabank/i], ['blu', /\bblu\b/i], ['Permata', /permata/i], ['Danamon', /danamon/i], ['BTN', /\bbtn\b/i], ['Bank Kalbar', /bank kalbar/i], ['GoPay', /gopay/i], ['OVO', /\bovo\b/i], ['ShopeePay', /shopee ?pay/i], ['LinkAja', /linkaja/i], ['DANA', /\bDANA\b|\bDana\b(?!\s+masuk)/], ['Flip', /\bflip\b/i]],
+  CAT: {
+    out: [['Makan', /makan|minum|kopi|coffee|caf[eé]|kafe|resto|warung|bakso|\bmie?\b|ayam|sate|nasi|martabak|kfc|mcd|starbucks|janji jiwa|kenangan|chatime|mixue|gofood|grabfood|shopeefood|bakery|roti|pizza|burger|kuliner|seafood|geprek|padang|soto|es teh|boba|jus\b/i],
+      ['Transport', /gojek|goride|gocar|\bgrab\b(?!food)|maxim|indrive|bensin|pertamina|spbu|\bshell\b|parkir|\btol\b|e-?toll|\bkai\b|\bkrl\b|tiket kereta|travel/i],
+      ['Pulsa dan internet', /pulsa|paket data|kuota|telkomsel|indosat|\bim3\b|\bxl\b|axis|smartfren|by\.u|indihome|biznet|first media|wifi|internet/i],
+      ['Listrik dan air', /\bpln\b|listrik|token|pdam|air bersih/i],
+      ['Belanja bahan', /grosir|supplier|\bagen\b|kulakan|toko bahan|bahan baku|pasar/i],
+      ['Sewa', /sewa|kontrakan|\bkost?\b/i], ['Gaji karyawan', /gaji karyawan|upah/i]],
+    in: [['Penjualan', /penjualan|pembayaran (?:qris )?(?:diterima|masuk)|qris (?:masuk|diterima)|terima pembayaran|pesanan|orderan/i], ['Gaji', /\bgaji\b|payroll/i]],
+  },
+  USAHA: ['Penjualan', 'Belanja bahan', 'Gaji karyawan', 'Sewa'],
+  MON: { jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, may: 4, jun: 5, jul: 6, agu: 7, agt: 7, aug: 7, sep: 8, okt: 9, oct: 9, nov: 10, des: 11, dec: 11 },
+  hash(s) { let h = 5381; s = s.replace(/\s+/g, ' ').trim().toLowerCase(); for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); },
+  seen(h) { const d = window.R.d; d.nseen = (d.nseen || []).filter(x => x !== h); d.nseen.push(h); if (d.nseen.length > 600) d.nseen = d.nseen.slice(-600); },
+  money(s, unit) {
+    s = s.replace(/\s/g, '');
+    let v;
+    const g = s.match(/^(\d{1,3}(?:([.,])\d{3})(?:\2\d{3})*)(?:[.,](\d{1,2}))?$/);
+    if (g) v = +g[1].replace(/[.,]/g, '') + (g[3] ? +('0.' + g[3]) : 0);
+    else { const m = s.match(/^(\d+)(?:[.,](\d{1,2}))?$/); if (!m) return 0; v = +m[1] + (m[2] ? +('0.' + m[2]) : 0); }
+    if (unit) v *= /^(jt|juta)$/i.test(unit) ? 1e6 : 1e3;
+    return Math.round(v);
+  },
+  amount(t) {
+    const re = /(?:(rp\.?|idr)\s*:?\s*(\d[\d.,\s]*\d|\d)(?:\s*(rb|ribu|k|jt|juta)\b)?)|(?:\b(?:sebesar|senilai|nominal|jumlah)\s*:?\s*(\d[\d.,]*\d|\d)(?:\s*(rb|ribu|k|jt|juta)\b)?)|(?:\b(\d+(?:[.,]\d+)?)\s*(rb|ribu|jt|juta)\b)/gi;
+    let m;
+    while ((m = re.exec(t))) {
+      const before = t.slice(Math.max(0, m.index - 22), m.index);
+      if (/saldo|sisa|limit|biaya admin|admin|fee|poin/i.test(before)) continue;
+      const raw = (m[2] || m[4] || m[6] || '').replace(/\s+$/, ''), v = NP.money(raw.replace(/\s/g, ''), m[3] || m[5] || m[7]);
+      if (v > 0) return v;
+    }
+    return 0;
+  },
+  dir(t) {
+    const inn = /(dana|uang|saldo|transfer|kiriman|qris) masuk|menerima|diterima|terima (?:dana|uang|transfer|pembayaran)|transfer dari|kiriman dari|\bkredit\b|\bcredit\b|\bcr\b|refund|pengembalian dana|cashback|incoming/i;
+    const out = /pembayaran|membayar|\bbayar\b|transfer ke|kirim(?:an)? (?:uang )?ke|\bdebit\b|\bdb\b|keluar|pembelian|\bbeli\b|tarik tunai|penarikan|top ?up|isi saldo|berhasil dibayar|payment/i;
+    const a = inn.test(t), b = out.test(t);
+    if (a && !b) return 'in';
+    if (a && b) return /(dana|uang|transfer|kiriman|qris) masuk|menerima|transfer dari|kiriman dari|pembayaran (?:qris )?(?:diterima|masuk)/i.test(t) ? 'in' : 'out';
+    return 'out';
+  },
+  clean(x) { return (x || '').replace(/\bqris\b/ig, '').replace(/\s{2,}/g, ' ').replace(/^[\s:,-]+|[\s:,-]+$/g, '').slice(0, 40); },
+  who(t, type) {
+    const stop = `(?=\\s+(?:sebesar|senilai|rp\\.?|idr|berhasil|telah|sudah|pada|tgl|tanggal|pukul|jam|menggunakan|pakai|memakai|lewat|dengan|via|dari|ke|melalui|sejumlah|sukses|tanggal)\\b|\\s*[,;\\n(]|\\.(?:\\s|$)|$)`;
+    const pats = type === 'in'
+      ? [/(?:pengirim|dari)\s*:?\s+([^\n,;(]+?)STOP/i, /(?:merchant|toko)\s*:\s*([^\n,;]+)/i]
+      : [/(?:merchant|nama merchant|toko|penerima|tujuan)\s*:\s*([^\n,;]+)/i, /(?:pembayaran|bayar|membayar|transaksi|pembelian|belanja|transfer|kirim(?:an)?)\s+(?:qris\s+|uang\s+)?(?:di|ke|kepada|pada|untuk)\s+([^\n,;(]+?)STOP/i, /\b(?:di|ke|kepada)\s+([^\n,;(]+?)STOP/i];
+    for (const p of pats) {
+      const m = t.match(new RegExp(p.source.replace('STOP', stop), p.flags));
+      if (m) { const c = NP.clean(m[1]); if (c && !/^(rp|idr|\d)/i.test(c) && !NP.SRC.some(([n]) => n.toLowerCase() === c.toLowerCase())) return c; }
+    }
+    return '';
+  },
+  when(t) {
+    let dt = null, m;
+    if ((m = t.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})\b/))) { const y = +m[3] < 100 ? 2000 + +m[3] : +m[3]; if (+m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31) dt = new Date(y, +m[2] - 1, +m[1], 12); }
+    else if ((m = t.match(/\b(\d{1,2})\s+(jan|feb|mar|apr|mei|may|jun|jul|agu|agt|aug|sep|okt|oct|nov|des|dec)[a-z]*\.?\s+(\d{4})\b/i))) dt = new Date(+m[3], NP.MON[m[2].toLowerCase()], +m[1], 12);
+    if (!dt || isNaN(dt) || dt > Date.now() + 864e5) dt = new Date();
+    if ((m = t.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)(?::[0-5]\d)?\s*(?:wib|wita|wit)\b/i) || t.match(/\b(?:pukul|jam)\s*([01]?\d|2[0-3])[:.]([0-5]\d)\b/i) || t.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/))) dt.setHours(+m[1], +m[2], 0, 0);
+    return +dt;
+  },
+  cat(t, type, who) {
+    const d = window.R.d, list = d.cats[type === 'in' ? 'in' : 'out'], hay = who + ' ' + t;
+    for (const [c, re] of NP.CAT[type === 'in' ? 'in' : 'out']) if (re.test(type === 'in' ? t : hay) && list.includes(c)) return c;
+    return list.includes('Lainnya') ? 'Lainnya' : list[0];
+  },
+  one(raw) {
+    const t = raw.replace(/ /g, ' ').trim(), amt = NP.amount(t);
+    if (!amt) return null;
+    const type = NP.dir(t), who = NP.who(t, type), src = (NP.SRC.find(([, re]) => re.test(t)) || [''])[0], qris = /\bqris\b/i.test(t);
+    const cat = NP.cat(t, type, who), d = window.R.d;
+    const w = NP.USAHA.includes(cat) ? 'usaha' : type === 'in' ? 'usaha' : (d.nw || 'pribadi');
+    const note = [who, [qris ? 'QRIS' : '', src].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+    const h = NP.hash(t);
+    return { raw: t, type, amt, who, src, qris, cat, w, note, t: NP.when(t), h, dup: (d.nseen || []).includes(h), pick: !(d.nseen || []).includes(h) };
+  },
+  parse(text) {
+    const chunks = [];
+    String(text || '').split(/\n\s*\n/).forEach(c => {
+      const lines = c.split('\n').map(x => x.trim()).filter(Boolean);
+      const withAmt = lines.filter(l => NP.amount(l));
+      if (lines.length > 1 && withAmt.length > 1 && withAmt.length === lines.filter(l => /\d/.test(l)).length) lines.forEach(l => chunks.push(l)); else chunks.push(c);
+    });
+    return chunks.map(NP.one).filter(Boolean);
+  },
+  open(text) {
+    const R = window.R, { I } = R;
+    R.sheet('Catat dari notifikasi', `<div class="stack">
+      <p class="small muted">Salin teks notifikasi atau bukti bayar dari aplikasi bank atau e-wallet, lalu tempel di sini. Bisa beberapa sekaligus, pisahkan dengan baris kosong. Teksnya dibaca di HP ini saja.</p>
+      <div class="row"><button type="button" class="btn btn--s" data-act="dd-clip">${I.plus}Tempel yang disalin</button></div>
+      ${R.field('ntext', 'Teks notifikasi', text || '', { type: 'area', ph: 'Contoh: Pembayaran QRIS Rp35.000 di Sate Pak Kumis berhasil. BCA 15/12/2026 20:52 WIB' })}
+      <div id="np-w"></div><div id="np-list" aria-live="polite"></div></div>`,
+      `<button type="button" class="btn" data-act="close">Batal</button><button type="button" class="btn btn--primary" data-act="dd-nsave" id="np-save" disabled>Simpan</button>`, { name: 'np', focus: '#f-ntext' });
+    NP.preview();
+  },
+  async clip() {
+    const R = window.R, ta = R.$('#f-ntext');
+    try { const s = await navigator.clipboard.readText(); if (s) { ta.value = (ta.value ? ta.value + '\n\n' : '') + s.trim(); NP.preview(); return; } } catch (e) { /* izin ditolak atau tidak didukung */ }
+    ta.focus(); R.toast('Tekan lama kotak teks, lalu pilih Tempel.');
+  },
+  preview() { const ta = window.R.$('#f-ntext'); NP.items = NP.parse(ta ? ta.value : ''); NP.redraw(); },
+  redraw() {
+    const R = window.R, { rp, esc, dstr, tstr } = R, d = R.d, box = R.$('#np-list'), wb = R.$('#np-w');
+    if (!box) return;
+    const ta = R.$('#f-ntext'), has = ta && ta.value.trim();
+    wb.innerHTML = NP.items.some(x => x.type === 'out' && !NP.USAHA.includes(x.cat)) ? `<p class="small muted" style="margin-bottom:var(--space-2xs)">Pengeluaran dicatat di dompet</p><div class="seg" role="group" aria-label="Dompet untuk pengeluaran">${Object.entries(DD.W).map(([k, v]) => `<button type="button" class="chip" data-act="dd-nw" data-w="${k}" aria-pressed="${(d.nw || 'pribadi') === k}">${v}</button>`).join('')}</div>` : '';
+    NP.items.forEach(x => { if (x.type === 'out' && !NP.USAHA.includes(x.cat)) x.w = d.nw || 'pribadi'; });
+    box.innerHTML = NP.items.length ? `<div class="list">${NP.items.map((x, i) => `<div class="kv"><label class="row" style="gap:var(--space-xs);align-items:flex-start"><input type="checkbox" name="npick" value="${i}" ${x.pick ? 'checked' : ''} style="margin-top:4px"><span class="stack" style="gap:0"><strong class="num">${x.type === 'in' ? 'Masuk' : 'Keluar'} ${rp(x.amt)}</strong><span class="small">${esc(x.who || 'Tanpa nama toko')}</span><span class="small muted">${esc([x.qris ? 'QRIS' : '', x.src].filter(Boolean).join(' ') || 'Sumber tidak terbaca')}, ${esc(x.cat)}, dompet ${DD.W[x.w].toLowerCase()}, ${dstr(x.t)} ${tstr(x.t)}</span>${x.dup ? '<span class="small" style="color:var(--color-warn,inherit)">Sepertinya sudah pernah dicatat</span>' : ''}</span></label><button type="button" class="btn btn--s btn--ghost" data-act="dd-nedit" data-i="${i}">Ubah</button></div>`).join('')}</div>`
+      : has ? '<p class="small muted">Belum ada jumlah uang yang terbaca. Pastikan teksnya memuat nominal, misalnya Rp35.000.</p>' : '';
+    NP.count();
+  },
+  count() {
+    const R = window.R, b = R.$('#np-save'); if (!b) return;
+    R.$$('[name=npick]').forEach(c => { NP.items[+c.value].pick = c.checked; });
+    const n = NP.items.filter(x => x.pick).length;
+    b.disabled = !n; b.textContent = n > 1 ? `Simpan ${n} catatan` : 'Simpan';
+  },
+  edit(i) {
+    const x = NP.items[i]; if (!x) return;
+    DD.f = { w: x.w, type: x.type, amt: x.amt, cat: x.cat, note: x.note, t: x.t, nh: x.h }; DD.formRedraw();
+  },
+  saveAll() {
+    const R = window.R, d = R.d; NP.count();
+    const list = NP.items.filter(x => x.pick);
+    if (!list.length) return;
+    if (!R.activated() && d.tx.length + list.length > R.A.trialLimit) return R.activateSheet(`Versi coba bisa menyimpan ${R.A.trialLimit} catatan. Masukkan kode aktivasi dari penjual untuk lanjut. Catatanmu tetap aman.`);
+    list.forEach(x => { d.tx.push({ id: R.uid(), w: x.w, type: x.type, amt: x.amt, cat: x.cat, note: x.note, t: x.t, src: 'notif' }); NP.seen(x.h); });
+    R.save(); R.close(); R.render(); R.toast(list.length > 1 ? `${list.length} catatan tersimpan.` : 'Tersimpan.');
+  },
+  /* teks dari menu Bagikan (versi yang dipasang dari web) atau dari aplikasi pendamping: #/dompet?teks=... atau ?text=... */
+  incoming() {
+    const q = new URLSearchParams((location.hash.split('?')[1] || '') + '&' + location.search.slice(1));
+    const text = [q.get('teks'), q.get('title'), q.get('text')].filter(Boolean).join('\n');
+    if (!text || NP.took === text) return;
+    NP.took = text; history.replaceState(null, '', location.pathname + '#/dompet');
+    setTimeout(() => NP.open(text));
+  },
 };
 
 </script>
