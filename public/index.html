@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Racik Kasir, aplikasi kasir custom untuk UMKM</title>
-<meta name="description" content="Racik Kasir membuat aplikasi kasir custom untuk UMKM. Bayar sekali mulai Rp199 ribu, tanpa langganan bulanan dari kami. Coba 5 demo gratis.">
+<meta name="description" content="Racik Kasir membuat aplikasi kasir custom untuk UMKM. Bayar sekali mulai Rp199 ribu, tanpa langganan bulanan dari kami. Coba 12 demo gratis.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,6 +19,8 @@
 /* Hallmark · dismissed F7 · .arrow, .pause and .x are icon buttons; pill radius marks round controls only */
 /* Hallmark · waive 65 · cream paper, green and an orange accent are the Racik Kasir logo · the brand colours of the existing Racik Kasir logo files; the owner chose Bricolage Grotesque for heads */
 /* Hallmark · one reveal: cards fade up once as they enter, visible by default and off under reduced motion; dialogs and the promo card are the pop-up layers the owner asked for */
+/* Hallmark · waive 38iii · the owner asked for highlighted text in their own words (stack, overlay, highlighted text) · a marker band under the key words of each head, one treatment everywhere, not a coloured word */
+/* Hallmark · fourth pass by request (stack, overlay, highlighted text): seven ready-made apps as cards that stack on scroll with position sticky, two fact cards laid over each hero picture, a marker highlight on the key words of each head; demos open in a phone-sized pop-up */
 /* Hallmark · dismissed 41 · accent-ink only sets text on the cream paper; the orange promo band sets its text in ink */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -121,6 +123,41 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .dlist small { font-size: var(--text-sm); color: var(--color-muted); }
 .dlist b { font: 600 var(--text-lg)/1.2 var(--font-body); }
 .dlist .go { margin-top: auto; padding-top: var(--space-sm); font-size: var(--text-sm); font-weight: 600; color: var(--color-brand); text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; }
+
+/* highlighted text */
+.hi { background: linear-gradient(to top, color-mix(in oklab, var(--color-accent) 42%, transparent) 0.42em, transparent 0.42em) no-repeat left bottom / 100% 100%; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.04em; }
+
+/* overlays on the hero pictures */
+.lay { position: absolute; left: var(--space-md); bottom: var(--space-md); display: grid; justify-items: start; pointer-events: none; }
+.chip { display: grid; gap: var(--space-3xs); max-width: 30ch; margin: 0; padding: var(--space-xs) var(--space-sm); border-radius: 8px; background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); line-height: 1.3; }
+.chip b { font-weight: 600; font-size: var(--text-md); }
+.chip span { color: var(--color-ink-2); }
+.chip + .chip { margin: calc(-1 * var(--space-2xs)) 0 0 var(--space-xl); background: var(--color-ink); color: var(--color-cream); }
+.chip + .chip span { color: var(--color-cream-2); }
+.lay .chip:first-child { order: 2; }
+.js .lay .chip { opacity: 0; transform: translateY(14px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.js .slide.is-on .lay .chip { opacity: 1; transform: none; transition-delay: 350ms; }
+.js .slide.is-on .lay .chip + .chip { transition-delay: 650ms; }
+
+/* ready-made apps: cards that stack while scrolling */
+.siap-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-3xl); align-items: start; }
+.siap-head { position: sticky; top: calc(var(--nav-h) + var(--space-xl)); }
+.siap-head h2 { font-size: var(--text-display-s); max-width: 12ch; }
+.siap-head a { display: inline-block; margin-top: var(--space-lg); font-size: var(--text-sm); font-weight: 600; color: var(--color-brand); text-decoration-color: var(--color-accent); }
+.stack { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-lg); }
+.sc { position: sticky; top: calc(var(--nav-h) + var(--space-lg) + var(--i) * 14px); }
+.sc article { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); min-height: 300px; padding: var(--space-xl); border-top: 3px solid var(--color-ink); border-radius: 16px; background: var(--color-paper-2); }
+.sc:nth-child(even) article { background: var(--color-paper-3); }
+.sc:nth-child(3n) article { background: var(--color-cream); }
+.sc small { font-size: var(--text-sm); color: var(--color-muted); }
+.sc h3 { margin-top: var(--space-2xs); font: 700 var(--text-display-s)/1 var(--font-display); letter-spacing: -0.03em; }
+.sc-name p { margin-top: var(--space-md); font: 600 var(--text-xl)/1.3 var(--font-body); max-width: 28ch; }
+.sc-do { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-lg); }
+.sc-do ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
+.sc-do li { padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.sc .actions { margin-top: 0; }
+.dlg.phone { width: min(500px, 100% - 2 * var(--gutter)); }
+.dlg.phone iframe { height: min(76dvh, 860px); }
 
 /* feature tour */
 .tour { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
@@ -294,6 +331,11 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .bar ul { display: none; }
   .bar .btn { margin-left: auto; }
   .tstep { padding-block: var(--space-lg); }
+  .siap-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .siap-head { position: static; }
+  .sc article { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--space-lg); padding: var(--space-lg); }
+  .lay { left: var(--space-sm); bottom: var(--space-sm); }
+  .chip + .chip { display: none; }
   .dlist { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 46%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
   .dlist li { scroll-snap-align: start; }
   .addon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -310,10 +352,11 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .close { padding-bottom: var(--space-4xl); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .banner a, .bar ul a, .dlist a, .arrow, .pause, .dot::before, .more summary, .faq-list summary, .mast a, .credit a, .fab, .link, .x, .tframe img, .pt, .js .tstep, .js .shot img { transition: none; }
+  .btn, .banner a, .bar ul a, .dlist a, .arrow, .pause, .dot::before, .more summary, .faq-list summary, .mast a, .credit a, .fab, .link, .x, .tframe img, .pt, .js .tstep, .js .shot img, .js .lay .chip { transition: none; }
   .dlist a:hover, .fab:hover, .js .shot img { transform: none; }
   .dlg[open] { animation: none; }
   .js .rv { opacity: 1; transform: none; }
+  .js .lay .chip { opacity: 1; transform: none; }
 }
 </style>
 </head>
@@ -324,7 +367,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 <div class="banner"><div class="container"><a href="#promo">Diskon 25% <span id="heroSlot">untuk 3 pembeli pertama</span></a></div></div>
 <nav class="bar" aria-label="Utama"><div class="container">
  <a class="logo" href="#top" aria-label="Racik Kasir, ke atas"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="lg-bg" width="120" height="120" rx="28"/><polygon class="lg-paper" points="34,24 80,24 80,86 72.3,80 64.7,86 57,80 49.3,86 41.7,80 34,86"/><rect class="lg-line" x="42" y="36" width="30" height="5" rx="2.5"/><rect class="lg-line" x="42" y="47" width="20" height="5" rx="2.5"/><rect class="lg-line" x="42" y="58" width="26" height="5" rx="2.5"/><circle class="lg-dot" cx="82" cy="82" r="17" stroke-width="4"/><path class="lg-wave" d="M73 84 q4.5 -9 9 0 t9 0" fill="none" stroke-width="4" stroke-linecap="round"/></svg>Racik Kasir</a>
- <ul><li><a href="#demo">Demo</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
+ <ul><li><a href="#demo">Demo</a></li><li><a href="#siap">Siap pakai</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
  <a class="btn" data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi kasir">Chat admin</a>
 </div></nav>
 
@@ -334,11 +377,11 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   <article class="slide" id="slide-1" aria-roledescription="slide" aria-label="1 dari 4">
    <div>
     <p class="fig">Rp199 ribu<span class="fig-note">mulai dari, aplikasi siap pakai</span></p>
-    <h1>Kasir yang diracik pas untuk usahamu.</h1>
+    <h1>Kasir yang diracik <mark class="hi">pas untuk usahamu.</mark></h1>
     <p class="lead">Bayar sekali, tanpa langganan bulanan. Mau dibuat khusus untuk tokomu juga bisa.</p>
     <div class="actions"><a class="btn" href="#demo">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi kasir">Chat admin</a></div>
    </div>
-   <figure class="shot"><img src="https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w, https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="(max-width: 60rem) 100vw, 700px" width="1200" height="900" alt="Kasir kafe tersenyum melayani pelanggan yang membayar di meja kasir" fetchpriority="high"></figure>
+   <figure class="shot"><img src="https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w, https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="(max-width: 60rem) 100vw, 700px" width="1200" height="900" alt="Kasir kafe tersenyum melayani pelanggan yang membayar di meja kasir" fetchpriority="high"><div class="lay" aria-hidden="true"><p class="chip"><b>Bayar sekali</b><span>Tanpa biaya langganan bulanan.</span></p><p class="chip"><b>Bisa tanpa internet</b><span>Paket Coba jalan offline di HP.</span></p></div></figure>
   </article>
 
   <article class="slide" id="slide-2" aria-roledescription="slide" aria-label="2 dari 4">
@@ -347,7 +390,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
     <p class="lead">Stok bahan terpotong sendiri, lalu ada saran belanja ke supplier.</p>
     <div class="actions"><a class="btn" href="#demo">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau tanya fitur order WA dan stok">Chat admin</a></div>
    </div>
-   <figure class="shot ui"><img src="img/ui-kasir.webp" srcset="img/ui-kasir-sm.webp 640w, img/ui-kasir.webp 1280w" sizes="(max-width: 60rem) 100vw, 700px" width="1280" height="800" alt="Layar kasir demo Kopi Lentera saat pesanan WhatsApp masuk" loading="lazy"></figure>
+   <figure class="shot ui"><img src="img/ui-kasir.webp" srcset="img/ui-kasir-sm.webp 640w, img/ui-kasir.webp 1280w" sizes="(max-width: 60rem) 100vw, 700px" width="1280" height="800" alt="Layar kasir demo Kopi Lentera saat pesanan WhatsApp masuk" loading="lazy"><div class="lay" aria-hidden="true"><p class="chip"><b>Stok terpotong sendiri</b><span>Saran belanja ke supplier lewat WA.</span></p><p class="chip"><b>Pesanan WA</b><span>Masuk ke kasir, tidak terlewat.</span></p></div></figure>
   </article>
 
   <article class="slide" id="slide-3" aria-roledescription="slide" aria-label="3 dari 4">
@@ -356,7 +399,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
     <p class="lead" id="slidePromo">Berlaku untuk paket Pas, Usaha dan Lengkap.</p>
     <div class="actions"><a class="btn" data-wa="Halo admin Racik Kasir, saya mau ambil slot promo diskon 25%">Ambil slot</a><a class="btn btn--quiet" href="#harga">Lihat harga</a></div>
    </div>
-   <figure class="shot"><img src="https://images.unsplash.com/photo-1759299615828-da309e3ff6fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1759299615828-da309e3ff6fa?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1759299615828-da309e3ff6fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w, https://images.unsplash.com/photo-1759299615828-da309e3ff6fa?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="(max-width: 60rem) 100vw, 700px" width="1200" height="900" alt="Etalase warung makan dengan gorengan dan daftar harga" loading="lazy"></figure>
+   <figure class="shot"><img src="https://images.unsplash.com/photo-1759299615828-da309e3ff6fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1759299615828-da309e3ff6fa?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1759299615828-da309e3ff6fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w, https://images.unsplash.com/photo-1759299615828-da309e3ff6fa?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="(max-width: 60rem) 100vw, 700px" width="1200" height="900" alt="Etalase warung makan dengan gorengan dan daftar harga" loading="lazy"><div class="lay" aria-hidden="true"><p class="chip"><b>Diskon 25%</b><span>Untuk 3 pembeli pertama.</span></p><p class="chip"><b>Garansi 1 bulan</b><span>Ada bug atau kurang, kami perbaiki.</span></p></div></figure>
   </article>
 
   <article class="slide" id="slide-4" aria-roledescription="slide" aria-label="4 dari 4">
@@ -365,7 +408,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
     <p class="lead">Kasir di tablet, pemiliknya memantau dari HP.</p>
     <div class="actions"><a class="btn" href="#otoclean">Lihat ceritanya</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau aplikasi seperti Otoclean">Chat admin</a></div>
    </div>
-   <figure class="shot"><img src="https://images.unsplash.com/photo-1753351052094-460c22920cf2?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1753351052094-460c22920cf2?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1753351052094-460c22920cf2?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w, https://images.unsplash.com/photo-1753351052094-460c22920cf2?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="(max-width: 60rem) 100vw, 700px" width="1200" height="900" alt="Barista menyerahkan kopi kepada pelanggan di meja kasir" loading="lazy"></figure>
+   <figure class="shot"><img src="https://images.unsplash.com/photo-1753351052094-460c22920cf2?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1753351052094-460c22920cf2?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1753351052094-460c22920cf2?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w, https://images.unsplash.com/photo-1753351052094-460c22920cf2?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="(max-width: 60rem) 100vw, 700px" width="1200" height="900" alt="Barista menyerahkan kopi kepada pelanggan di meja kasir" loading="lazy"><div class="lay" aria-hidden="true"><p class="chip"><b>Kasir di tablet</b><span>Pemilik memantau dari HP.</span></p><p class="chip"><b>Data milikmu</b><span>Bisa pakai server sendiri.</span></p></div></figure>
   </article>
 
  </div>
@@ -378,7 +421,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 </div></header>
 
 <section class="quick" id="demo"><div class="container">
- <div class="quick-head"><h2>Coba demonya sekarang, bisa diklik.</h2><a data-wa="Halo admin Racik Kasir, saya bingung pilih demo yang cocok">Bingung pilih? Chat admin</a></div>
+ <div class="quick-head"><h2>Demo aplikasi custom, <mark class="hi">bisa diklik.</mark></h2><a data-wa="Halo admin Racik Kasir, saya bingung pilih demo yang cocok">Bingung pilih? Chat admin</a></div>
  <ul class="dlist" id="demos">
   <li><a href="demo/kopi-lentera.html" data-demo="Kopi Lentera"><span class="th"><img src="img/ui-kasir-sm.webp" width="640" height="400" alt="" loading="lazy"></span><span class="tx"><small>Kedai kopi</small><b>Kopi Lentera</b><span class="go">Coba demo</span></span></a></li>
   <li><a href="demo/kriuk-mamak.html" data-demo="Kriuk Mamak"><span class="th tall"><img src="img/ui-kriuk-sm.webp" width="261" height="400" alt="" loading="lazy"></span><span class="tx"><small>Keripik dan camilan</small><b>Kriuk Mamak</b><span class="go">Coba demo</span></span></a></li>
@@ -388,8 +431,42 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
  </ul>
 </div></section>
 
+<section class="siap" id="siap"><div class="container siap-grid">
+ <div class="siap-head"><h2>Aplikasi siap pakai, <mark class="hi">Rp199 ribu.</mark></h2><p class="lead">Langsung jalan di HP, tanpa internet. Bayar sekali, garansi 1 bulan, dan dihitung kalau nanti naik ke paket Usaha.</p><a data-wa="Halo admin Racik Kasir, aplikasi siap pakai mana yang cocok untuk usaha saya?">Bingung pilih? Chat admin</a></div>
+ <ol class="stack">
+  <li class="sc" style="--i:0"><article>
+   <div class="sc-name"><small>Toko kelontong</small><h3>Laci Toko</h3><p><mark class="hi">Kasbon pelanggan tercatat rapi.</mark></p></div>
+   <div class="sc-do"><ul><li>Hitung kembalian dan isi laci</li><li>Kasbon dan pelunasan</li><li>Struk cetak atau kirim WA</li></ul><div class="actions"><a class="btn" href="demo/siap/laci-toko.html" data-demo="Laci Toko" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Laci Toko Rp199 ribu">Beli lewat admin</a></div></div>
+  </article></li>
+  <li class="sc" style="--i:1"><article>
+   <div class="sc-name"><small>Bengkel motor dan mobil</small><h3>Kunci Bengkel</h3><p><mark class="hi">Antrian servis sampai motor diambil.</mark></p></div>
+   <div class="sc-do"><ul><li>Plat, km dan mekanik di struk</li><li>Jasa per mekanik di laporan</li><li>Pengingat ganti oli lewat WA</li></ul><div class="actions"><a class="btn" href="demo/siap/kunci-bengkel.html" data-demo="Kunci Bengkel" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Kunci Bengkel Rp199 ribu">Beli lewat admin</a></div></div>
+  </article></li>
+  <li class="sc" style="--i:2"><article>
+   <div class="sc-name"><small>Barang titipan</small><h3>Titip Laku</h3><p><mark class="hi">Setoran tiap penitip terhitung sendiri.</mark></p></div>
+   <div class="sc-do"><ul><li>Daftar penitip dan barangnya</li><li>Setoran sebagian dengan nota</li><li>Laporan per penitip</li></ul><div class="actions"><a class="btn" href="demo/siap/titip-laku.html" data-demo="Titip Laku" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Titip Laku Rp199 ribu">Beli lewat admin</a></div></div>
+  </article></li>
+  <li class="sc" style="--i:3"><article>
+   <div class="sc-name"><small>Laundry kiloan</small><h3>Kiloan</h3><p><mark class="hi">Timbang, catat, kabari lewat WA.</mark></p></div>
+   <div class="sc-do"><ul><li>Harga per kilo</li><li>Bayar saat ambil</li><li>Status cucian sampai diambil</li></ul><div class="actions"><a class="btn" href="demo/siap/kiloan.html" data-demo="Kiloan" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Kiloan Rp199 ribu">Beli lewat admin</a></div></div>
+  </article></li>
+  <li class="sc" style="--i:4"><article>
+   <div class="sc-name"><small>Kopi keliling</small><h3>Kopi Jalan</h3><p><mark class="hi">Nama pembeli langsung di gelas.</mark></p></div>
+   <div class="sc-do"><ul><li>Pilihan suhu, gula dan ukuran</li><li>Stok gelas</li><li>Laporan per lokasi jualan</li></ul><div class="actions"><a class="btn" href="demo/siap/kopi-jalan.html" data-demo="Kopi Jalan" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Kopi Jalan Rp199 ribu">Beli lewat admin</a></div></div>
+  </article></li>
+  <li class="sc" style="--i:5"><article>
+   <div class="sc-name"><small>Bazaar dan car free day</small><h3>Lapak Sehari</h3><p><mark class="hi">Untung bersih setelah sewa lapak.</mark></p></div>
+   <div class="sc-do"><ul><li>Buka lapak per acara</li><li>Hitung tunai saat tutup</li><li>Sisa barang kembali ke stok</li></ul><div class="actions"><a class="btn" href="demo/siap/lapak-sehari.html" data-demo="Lapak Sehari" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Lapak Sehari Rp199 ribu">Beli lewat admin</a></div></div>
+  </article></li>
+  <li class="sc" style="--i:6"><article>
+   <div class="sc-name"><small>Hitung modal dan HPP</small><h3>Modal Pas</h3><p><mark class="hi">Harga jual yang tidak bikin rugi.</mark></p></div>
+   <div class="sc-do"><ul><li>Bahan dan resep</li><li>Modal per porsi</li><li>Saran harga jual</li></ul><div class="actions"><a class="btn" href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Modal Pas Rp199 ribu">Beli lewat admin</a></div></div>
+  </article></li>
+ </ol>
+</div></section>
+
 <section id="fitur"><div class="container">
- <div class="head"><h2>Fitur yang paling terasa di toko.</h2><p class="lead">Semua gambar diambil langsung dari aplikasi demo.</p></div>
+ <div class="head"><h2>Fitur yang <mark class="hi">paling terasa</mark> di toko.</h2><p class="lead">Semua gambar diambil langsung dari aplikasi demo.</p></div>
  <div class="tour">
   <ol class="tsteps" id="tour">
    <li class="tstep" data-i="0"><h3>Order WA langsung masuk kasir</h3><p>Pesanan dari WhatsApp muncul di layar dan masuk satu daftar dengan pesanan kasir.</p><button class="link" type="button" data-feat="0">Lihat detail</button><figure class="tshot"><img src="img/ui-pesanan.webp" width="1280" height="800" alt="Daftar pesanan demo Kopi Lentera dengan pesanan WhatsApp baru di atas" loading="lazy"></figure></li>
@@ -428,7 +505,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 </div></section>
 
 <section id="harga"><div class="container">
- <div class="head"><h2>Empat paket, bayar sekali.</h2><p class="lead">Paket Coba siap pakai. Paket Pas ke atas dibuat khusus dengan logo dan warna tokomu. Semua dapat garansi perbaikan 1 bulan.</p></div>
+ <div class="head"><h2>Empat paket, <mark class="hi">bayar sekali.</mark></h2><p class="lead">Paket Coba siap pakai. Paket Pas ke atas dibuat khusus dengan logo dan warna tokomu. Semua dapat garansi perbaikan 1 bulan.</p></div>
  <div class="prices" id="prices"></div>
  <div class="extra">
   <div><h3>Aplikasi penunjang, Rp50 ribu per aplikasi</h3><p>Tambahan untuk aplikasi yang dibuat khusus. Mau paket bundling, <a data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi penunjang dan paket bundling">tanya admin</a>.</p></div>
@@ -445,7 +522,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 </div></section>
 
 <section class="promo" id="promo"><div class="container">
- <div><h2>Promo pembukaan: potongan 25%.</h2><p>Untuk 3 pembeli pertama paket Pas, Usaha dan Lengkap. Slot terisi saat DP masuk.</p></div>
+ <div><h2>Promo pembukaan: <mark class="hi">potongan 25%.</mark></h2><p>Untuk 3 pembeli pertama paket Pas, Usaha dan Lengkap. Slot terisi saat DP masuk.</p></div>
  <div><p class="slot-head" id="slotTitle">Sisa slot</p><div class="slots" id="slots"></div><a class="btn" data-wa="Halo admin Racik Kasir, saya mau ambil slot promo diskon 25%">Ambil slot via WA</a><small>Potongan berlaku untuk harga paket, tidak untuk biaya tambahan.</small></div>
 </div></section>
 
@@ -484,7 +561,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
  <div class="info"><span>WA: <b id="waText"></b></span><span id="mailWrap">Email: <b id="mailText"></b></span><span>Pontianak, Kalimantan Barat</span><span>Buka 08.00 sampai 20.00 WIB</span></div>
  <div class="mast">
   <div><p class="word">Racik Kasir</p><p>© 2026 Racik Kasir. Aplikasi kasir custom untuk UMKM.</p></div>
-  <ul><li><a href="#demo">Demo</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
+  <ul><li><a href="#demo">Demo</a></li><li><a href="#siap">Siap pakai</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
  </div>
  <p class="credit">Gambar layar diambil dari demo Racik Kasir. Foto dari Unsplash: <a href="https://unsplash.com/photos/a-customer-pays-at-a-coffee-shop-counter-lnDdRzPXpLE">kasir kafe</a> dan <a href="https://unsplash.com/photos/a-barista-handing-coffee-to-a-customer-at-the-counter-4g_M9D0rn8M">barista</a> oleh Vitaly Gariev, <a href="https://unsplash.com/photos/food-display-case-with-fried-snacks-and-menus-odLw7Y2ozs4">etalase warung</a> oleh Reyhan Aviseno.</p>
 </div></footer>
@@ -616,7 +693,7 @@ const feats = [
  ["Tampilan ikut tokomu","ui-segerteh","Setiap toko beda cara jualan, jadi layarnya kami susun sesuai kebutuhanmu.",["Logo dan warna toko sendiri","Pilihan ukuran, gula dan topping untuk minuman","Meja, bungkus atau ojol sesuai cara jualan"],"Ada di paket Pas, Usaha dan Lengkap.","seger-teh","Seger Teh"]
 ];
 let lastFocus = null;
-const openDlg = (narrow) => { lastFocus = document.activeElement; dlg.classList.toggle("narrow", !!narrow); if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); };
+const openDlg = (narrow) => { lastFocus = document.activeElement; dlg.classList.toggle("narrow", !!narrow); dlg.classList.remove("phone"); if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", ""); };
 const closeDlg = () => { if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open"); };
 dlg.addEventListener("close", () => { dBody.innerHTML = ""; if (lastFocus) lastFocus.focus(); });
 dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-close]")) closeDlg(); });
@@ -626,16 +703,19 @@ document.querySelectorAll("[data-feat]").forEach(b => b.addEventListener("click"
  dBody.innerHTML = `<p>${esc(f[2])}</p><ul>${f[3].map(x => `<li>${esc(x)}</li>`).join("")}</ul><p><b>${esc(f[4])}</b></p><figure class="pic"><img src="img/${f[1]}.webp" width="1280" height="800" alt="Contoh layar: ${esc(f[0])}"></figure><div class="actions"><a class="btn" href="demo/${f[5]}.html" data-demo="${f[6]}">Coba di demo</a>${btnWa("Halo admin Racik Kasir, saya mau tanya fitur " + f[0], "Tanya admin", true)}</div>`;
  openDlg(true);
 }));
-const showDemo = (href, name) => {
+const showDemo = (href, name, a) => {
  dTitle.textContent = "Demo " + name;
- dBody.innerHTML = `<p>Ini demo asli, silakan klik menu dan coba pesanan WA. Semua data di dalamnya contoh.</p><iframe src="${esc(href)}" title="Demo aplikasi kasir ${esc(name)}" loading="lazy"></iframe><div class="actions"><a class="btn btn--quiet" href="${esc(href)}" target="_blank" rel="noopener">Buka layar penuh</a>${btnWa("Halo admin Racik Kasir, saya sudah coba demo " + name + " dan mau tanya", "Chat admin")}</div>`;
+ const phone = !!(a && a.dataset.phone);
+ const intro = phone ? "Ini aplikasinya langsung, versi demo. Data contoh sudah terisi, coba jualan sampai struk. Datanya hanya tersimpan di perangkatmu." : "Ini demo asli, silakan klik menu dan coba pesanan WA. Semua data di dalamnya contoh.";
+ dBody.innerHTML = `<p>${intro}</p><iframe src="${esc(href)}" title="Demo aplikasi kasir ${esc(name)}" loading="lazy"></iframe><div class="actions"><a class="btn btn--quiet" href="${esc(href)}" target="_blank" rel="noopener">Buka layar penuh</a>${btnWa("Halo admin Racik Kasir, saya sudah coba demo " + name + " dan mau tanya", "Chat admin")}</div>`;
  if (dlg.open) dlg.classList.remove("narrow"); else openDlg(false);
+ dlg.classList.toggle("phone", phone);
 };
 document.addEventListener("click", e => {
  const a = e.target.closest("a[data-demo]");
  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
  e.preventDefault();
- showDemo(a.getAttribute("href"), a.dataset.demo);
+ showDemo(a.getAttribute("href"), a.dataset.demo, a);
 });
 
 // tur fitur: gambar berganti saat fitur masuk layar
