@@ -188,6 +188,11 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .addon b { display: block; font-size: var(--text-sm); }
 .addon span { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
 
+.extra { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; margin-top: var(--space-2xl); }
+.extra p { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.extra p a { color: var(--color-brand); font-weight: 600; text-decoration-color: var(--color-accent); }
+.extra .tags { margin: 0; }
+
 /* promo field */
 .promo { background: var(--color-accent); color: var(--color-ink); }
 .promo, .promo + section { border-top: 0; }
@@ -255,7 +260,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .dlist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 60rem) {
-  .slide, .head, .feat, .case, .promo .container, .faq, .cost { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .slide, .head, .feat, .case, .extra, .promo .container, .faq, .cost { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .slide { align-content: start; }
   .shot { order: -1; aspect-ratio: 16 / 10; }
   .bar ul { display: none; }
@@ -400,6 +405,10 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 <section id="harga"><div class="container">
  <div class="head"><h2>Empat paket, bayar sekali.</h2><p class="lead">Paket Coba siap pakai. Paket Pas ke atas dibuat khusus dengan logo dan warna tokomu. Semua dapat garansi perbaikan 1 bulan.</p></div>
  <div class="prices" id="prices"></div>
+ <div class="extra">
+  <div><h3>Aplikasi penunjang, Rp50 ribu per aplikasi</h3><p>Tambahan untuk aplikasi yang dibuat khusus. Mau paket bundling, <a data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi penunjang dan paket bundling">tanya admin</a>.</p></div>
+  <ul class="tags"><li>Catat keuangan</li><li>Hitung HPP</li><li>Kasbon pelanggan</li><li>Stok gudang</li><li>Nota dan PO supplier</li><li>Absensi dan gaji</li><li>Antrian dan booking</li><li>Kartu member</li></ul>
+ </div>
  <details class="more"><summary>Biaya tambahan (kalau perlu)</summary>
   <ul class="addon">
    <li><b>Server pribadi</b><span>Rp500.000 jasa pasang di akun Cloudflare gratis atas nama toko</span></li>
