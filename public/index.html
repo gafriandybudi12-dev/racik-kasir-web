@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Racik Kasir, aplikasi kasir custom untuk UMKM</title>
-<meta name="description" content="Racik Kasir membuat aplikasi kasir custom untuk UMKM. Bayar sekali mulai Rp199 ribu, tanpa langganan bulanan dari kami. Coba 16 demo gratis.">
+<meta name="description" content="Racik Kasir membuat aplikasi kasir custom untuk UMKM. Bayar sekali mulai Rp199 ribu, tanpa langganan bulanan dari kami. Coba 19 demo gratis.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -156,6 +156,15 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .sc-do ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
 .sc-do li { padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .sc .actions { margin-top: 0; }
+.sup-wrap { grid-column: 1 / -1; margin-top: var(--space-2xl); }
+.sup-wrap h3 { font: 700 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.sup-wrap .lead a { color: var(--color-brand); font-weight: 600; text-decoration-color: var(--color-accent); }
+.sup { list-style: none; margin: var(--space-lg) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); }
+.sup li { display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-md); border-top: 3px solid var(--color-ink); border-radius: 12px; background: var(--color-paper-2); }
+.sup small { font-size: var(--text-sm); color: var(--color-muted); }
+.sup b { font: 700 var(--text-xl)/1.15 var(--font-display); }
+.sup span { color: var(--color-ink-2); }
+.sup .link { margin-top: auto; padding-top: var(--space-xs); }
 .dlg.phone { width: min(500px, 100% - 2 * var(--gutter)); }
 .dlg.phone iframe { height: min(76dvh, 860px); }
 
@@ -333,6 +342,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .tstep { padding-block: var(--space-lg); }
   .siap-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .siap-head { position: static; }
+  .sup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc article { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--space-lg); padding: var(--space-lg); }
   .lay { left: var(--space-sm); bottom: var(--space-sm); }
   .chip + .chip { display: none; }
@@ -458,27 +468,18 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
    <div class="sc-name"><small>Bazaar dan car free day</small><h3>Lapak Sehari</h3><p><mark class="hi">Untung bersih setelah sewa lapak.</mark></p></div>
    <div class="sc-do"><ul><li>Buka lapak per acara</li><li>Hitung tunai saat tutup</li><li>Sisa barang kembali ke stok</li></ul><div class="actions"><a class="btn" href="demo/siap/lapak-sehari.html" data-demo="Lapak Sehari" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Lapak Sehari Rp199 ribu">Beli lewat admin</a></div></div>
   </article></li>
-  <li class="sc" style="--i:6"><article>
-   <div class="sc-name"><small>Aplikasi pendukung: hitung modal</small><h3>Modal Pas</h3><p><mark class="hi">Harga jual yang tidak bikin rugi.</mark></p></div>
-   <div class="sc-do"><ul><li>Bahan dan resep</li><li>Modal per porsi</li><li>Saran harga jual</li></ul><div class="actions"><a class="btn" href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi pendukung Modal Pas">Tanya admin</a></div></div>
-  </article></li>
-  <li class="sc" style="--i:7"><article>
-   <div class="sc-name"><small>Aplikasi pendukung: keuangan</small><h3>Dompet Dua</h3><p><mark class="hi">Uang usaha dan pribadi tidak tercampur.</mark></p></div>
-   <div class="sc-do"><ul><li>Catat pemasukan dan pengeluaran</li><li>Dompet usaha dan pribadi terpisah</li><li>Rekap tiap bulan</li></ul><div class="actions"><a class="btn" href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi pendukung Dompet Dua">Tanya admin</a></div></div>
-  </article></li>
-  <li class="sc" style="--i:8"><article>
-   <div class="sc-name"><small>Aplikasi pendukung: kasbon</small><h3>Buku Kasbon</h3><p><mark class="hi">Piutang dan utang tercatat sampai lunas.</mark></p></div>
-   <div class="sc-do"><ul><li>Piutang pelanggan</li><li>Utang ke supplier</li><li>Cicilan dan pengingat lewat WA</li></ul><div class="actions"><a class="btn" href="demo/siap/buku-kasbon.html" data-demo="Buku Kasbon" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi pendukung Buku Kasbon">Tanya admin</a></div></div>
-  </article></li>
-  <li class="sc" style="--i:9"><article>
-   <div class="sc-name"><small>Aplikasi pendukung: stok</small><h3>Stok Gudang</h3><p><mark class="hi">Tahu kapan harus belanja lagi.</mark></p></div>
-   <div class="sc-do"><ul><li>Stok masuk dan keluar</li><li>Hitung ulang stok</li><li>Daftar belanja ke supplier lewat WA</li></ul><div class="actions"><a class="btn" href="demo/siap/stok-gudang.html" data-demo="Stok Gudang" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi pendukung Stok Gudang">Tanya admin</a></div></div>
-  </article></li>
-  <li class="sc" style="--i:10"><article>
-   <div class="sc-name"><small>Aplikasi pendukung: nota</small><h3>Nota Cepat</h3><p><mark class="hi">Nota rapi dan bernomor dalam sekali ketik.</mark></p></div>
-   <div class="sc-do"><ul><li>Nota penjualan</li><li>Pesanan ke supplier</li><li>Cetak atau kirim lewat WA</li></ul><div class="actions"><a class="btn" href="demo/siap/nota-cepat.html" data-demo="Nota Cepat" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi pendukung Nota Cepat">Tanya admin</a></div></div>
-  </article></li>
  </ol>
+ <div class="sup-wrap"><h3>Aplikasi pendukung</h3><p class="lead">Untuk keuangan, stok, karyawan dan pelanggan. <a data-wa="Halo admin Racik Kasir, saya mau tanya harga aplikasi pendukung">Tanya harganya ke admin</a>.</p>
+ <ul class="sup">
+  <li><small>Hitung modal</small><b>Modal Pas</b><span>Harga jual yang tidak bikin rugi.</span><a class="link" href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1">Coba demo</a></li>
+  <li><small>Keuangan</small><b>Dompet Dua</b><span>Uang usaha dan pribadi terpisah.</span><a class="link" href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1">Coba demo</a></li>
+  <li><small>Kasbon</small><b>Buku Kasbon</b><span>Piutang dan utang sampai lunas.</span><a class="link" href="demo/siap/buku-kasbon.html" data-demo="Buku Kasbon" data-phone="1">Coba demo</a></li>
+  <li><small>Stok</small><b>Stok Gudang</b><span>Tahu kapan harus belanja lagi.</span><a class="link" href="demo/siap/stok-gudang.html" data-demo="Stok Gudang" data-phone="1">Coba demo</a></li>
+  <li><small>Nota</small><b>Nota Cepat</b><span>Nota bernomor, cetak atau kirim WA.</span><a class="link" href="demo/siap/nota-cepat.html" data-demo="Nota Cepat" data-phone="1">Coba demo</a></li>
+  <li><small>Karyawan</small><b>Absen Gaji</b><span>Absen, kasbon dan slip gaji lewat WA.</span><a class="link" href="demo/siap/absen-gaji.html" data-demo="Absen Gaji" data-phone="1">Coba demo</a></li>
+  <li><small>Antrian</small><b>Antri Yuk</b><span>Nomor antrian dipanggil dengan suara.</span><a class="link" href="demo/siap/antri-yuk.html" data-demo="Antri Yuk" data-phone="1">Coba demo</a></li>
+  <li><small>Pelanggan setia</small><b>Stempel Setia</b><span>Kartu stempel tanpa kartu kertas.</span><a class="link" href="demo/siap/stempel-setia.html" data-demo="Stempel Setia" data-phone="1">Coba demo</a></li>
+ </ul></div>
 </div></section>
 
 <section id="fitur"><div class="container">
@@ -746,7 +747,7 @@ if ("IntersectionObserver" in window) {
 
 // muncul pelan saat masuk layar
 if (!calm && "IntersectionObserver" in window) {
- const rv = [...document.querySelectorAll(".dlist li, .hl li, .pr, .steps li, .figs > div")];
+ const rv = [...document.querySelectorAll(".dlist li, .hl li, .sup li, .pr, .steps li, .figs > div")];
  rv.forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; });
  const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
  rv.forEach(el => ro.observe(el));

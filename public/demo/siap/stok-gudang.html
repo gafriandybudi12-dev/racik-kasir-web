@@ -287,7 +287,7 @@ select.in { appearance: auto; }
 /* card grid and row editors (support apps) */
 .cards { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
 .pcard { display: grid; gap: var(--space-xs); text-align: left; width: 100%; padding: var(--space-md); border: 0; color: var(--color-ink); cursor: pointer; font: inherit; }
-.pcard h3 { font-size: var(--text-lg); overflow-wrap: break-word; min-width: 0; }
+.pcard h2, .pcard h3 { font-size: var(--text-lg); overflow-wrap: break-word; min-width: 0; }
 .pcard__big { font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
 .erows { display: grid; gap: var(--space-xs); }
 .erow { display: grid; gap: var(--space-xs); grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) var(--ctl); align-items: end; }
@@ -306,6 +306,10 @@ select.in { appearance: auto; }
 .doc .tbl { margin: var(--space-sm) 0; }
 .doc__sum { margin-inline-start: auto; max-width: 18rem; }
 @media print { .print--page { inset: 0 0 auto 0; width: auto; padding: 8mm; border: 0; font-size: 12px; } }
+.stamps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-xs); max-width: 20rem; }
+.stamps i { aspect-ratio: 1; border: 2px dashed var(--color-rule); border-radius: 50%; }
+.stamps i.on { border-style: solid; border-color: var(--color-accent); background: var(--color-accent-soft); }
+.stamps i.gift { border-style: solid; border-color: var(--color-ink-2); }
 
 </style>
 </head>
@@ -413,7 +417,7 @@ const SG = {
     const head = `<div class="head"><h1>Belanja</h1></div><p class="muted small" style="margin-bottom:var(--space-md)">Barang yang sudah menipis, dikelompokkan per supplier. Jumlah saran membuat stok kembali ke dua kali batas minimum.</p>`;
     if (!keys.length) return head + `<div class="empty"><h2>Belum perlu belanja</h2><p class="muted">Semua stok masih di atas batas minimum.</p></div>`;
     return head + `<div class="cards">${keys.map(s => { const sup = R.d.sups.find(x => x.name === s), est = g[s].reduce((t, x) => t + SG.need(x) * (x.cost || 0), 0);
-      return `<section class="pcard card stack"><h3>${s ? esc(s) : "Tanpa supplier"}</h3><div class="list">${g[s].map(x => `<div class="kv"><span>${esc(x.name)} <span class="muted small">sisa ${SG.fmt(x.stock)}</span></span><span class="num">${SG.fmt(SG.need(x))} ${esc(x.unit)}</span></div>`).join('')}</div>${est ? `<p class="small muted">Perkiraan ${rp(est)}</p>` : ''}<div class="row">${s ? `<button type="button" class="btn btn--s btn--primary" data-act="sg-wa" data-s="${esc(s)}">${I.wa}${sup && sup.wa ? 'Kirim ke WA' : 'Buka WA'}</button>` : ''}<button type="button" class="btn btn--s" data-act="sg-copy" data-s="${esc(s)}">${I.copy}Salin daftar</button></div></section>`; }).join('')}</div>`;
+      return `<section class="pcard card stack"><h2>${s ? esc(s) : "Tanpa supplier"}</h2><div class="list">${g[s].map(x => `<div class="kv"><span>${esc(x.name)} <span class="muted small">sisa ${SG.fmt(x.stock)}</span></span><span class="num">${SG.fmt(SG.need(x))} ${esc(x.unit)}</span></div>`).join('')}</div>${est ? `<p class="small muted">Perkiraan ${rp(est)}</p>` : ''}<div class="row">${s ? `<button type="button" class="btn btn--s btn--primary" data-act="sg-wa" data-s="${esc(s)}">${I.wa}${sup && sup.wa ? 'Kirim ke WA' : 'Buka WA'}</button>` : ''}<button type="button" class="btn btn--s" data-act="sg-copy" data-s="${esc(s)}">${I.copy}Salin daftar</button></div></section>`; }).join('')}</div>`;
   },
   order(s) { const R = window.R, sup = R.d.sups.find(x => x.name === s); R.waOpen(sup && sup.wa, SG.text(s)); },
   copy(s) { const R = window.R, t = SG.text(s); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => R.toast('Daftar belanja disalin.'), () => R.toast('Tidak bisa menyalin di perangkat ini.')); },
