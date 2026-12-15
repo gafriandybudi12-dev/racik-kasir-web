@@ -14,7 +14,7 @@
   --color-rule: oklch(87% 0.025 120);
   --color-accent: oklch(70.5% 0.187 47.6); --color-accent-ink: oklch(50% 0.15 42); --color-focus: oklch(55% 0.17 45);
   --color-brand: oklch(39.3% 0.095 152.5); --color-brand-2: oklch(33% 0.08 152.5); --color-cream: oklch(96.2% 0.059 95.6); --color-cream-2: oklch(88% 0.07 95);
-  --font-display: "Fraunces", ui-serif, serif; --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em;
 }
