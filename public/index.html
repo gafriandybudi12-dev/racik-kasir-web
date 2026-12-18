@@ -170,6 +170,30 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .sup b { font: 700 var(--text-xl)/1.15 var(--font-display); }
 .sup span { color: var(--color-ink-2); }
 .sup .link { margin-top: auto; padding-top: var(--space-xs); }
+/* promo reel: IG designs drifting in two rows */
+.sup-box { padding-top: 0; }
+.sup-box .sup-wrap { margin-top: var(--space-2xl); }
+.reels { overflow: hidden; background: var(--color-paper-2); }
+.reels .lead { margin-top: var(--space-xs); }
+.reel { display: flex; gap: var(--space-md); margin-top: var(--space-lg); width: max-content; }
+.reel-track { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-md); animation: reel 90s linear infinite; }
+.reel-story .reel-track { animation-duration: 110s; animation-direction: reverse; }
+.reel li a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--color-rule); background: var(--color-paper); transition: transform var(--dur-short) var(--ease-out); }
+.reel li a:hover { transform: translateY(-4px); }
+.reel li a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.reel img { display: block; height: auto; }
+.reel-feed img { width: 240px; }
+.reel-story img { width: 168px; }
+.reel:hover .reel-track, .reel:focus-within .reel-track, .reels.is-still .reel-track { animation-play-state: paused; }
+@keyframes reel { to { transform: translateX(calc(-100% - var(--space-md))); } }
+@media (max-width: 60rem) { .reel-feed img { width: 190px; } .reel-story img { width: 140px; } }
+@media (prefers-reduced-motion: reduce) {
+  .reel { width: auto; overflow-x: auto; padding-inline: var(--gutter); scroll-snap-type: x mandatory; }
+  .reel-track { animation: none; }
+  .reel-track li { scroll-snap-align: start; }
+  .reel-dup, .reel-pause { display: none; }
+  .reel li a { transition: none; }
+}
 .dlg.phone { width: min(500px, 100% - 2 * var(--gutter)); }
 .dlg.phone iframe { height: min(76dvh, 860px); }
 
@@ -524,6 +548,8 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
    <div class="sc-do"><ul><li>Buka lapak per acara</li><li>Hitung tunai saat tutup</li><li>Sisa barang kembali ke stok</li></ul><div class="actions"><a class="btn" href="demo/siap/lapak-sehari.html" data-demo="Lapak Sehari" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Lapak Sehari Rp199 ribu">Beli lewat admin</a></div></div>
   </article></li>
  </ol>
+</div>
+<div class="container sup-box">
  <div class="sup-wrap"><h3>Aplikasi pendukung, Rp50 ribu per aplikasi.</h3><p class="lead">Ambil kedelapannya sekaligus cukup <mark class="hi">Rp350 ribu.</mark> <a data-wa="Halo admin Racik Kasir, saya mau paket 8 aplikasi pendukung Rp350 ribu">Pesan lewat admin</a>.</p>
  <ul class="sup">
   <li><img class="sup-art" src="img/app/modal-pas-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Hitung modal</small><b class="visually-hidden">Modal Pas</b><span>Harga jual yang tidak bikin rugi.</span><a class="link" href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1">Coba demo</a></li>
@@ -536,6 +562,80 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   <li><img class="sup-art" src="img/app/stempel-setia-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Pelanggan setia</small><b class="visually-hidden">Stempel Setia</b><span>Kartu stempel tanpa kartu kertas.</span><a class="link" href="demo/siap/stempel-setia.html" data-demo="Stempel Setia" data-phone="1">Coba demo</a></li>
  </ul></div>
 </div></section>
+
+<section class="reels" id="galeri" aria-labelledby="galeri-h"><div class="container">
+ <div class="quick-head"><h2 id="galeri-h">Satu usaha, <mark class="hi">satu aplikasi.</mark></h2><button class="link reel-pause" type="button" aria-pressed="false">Hentikan gerak</button></div>
+ <p class="lead">Ketuk gambarnya untuk langsung coba demo aplikasi itu.</p>
+</div>
+  <div class="reel reel-feed"><ul class="reel-track">
+    <li><a href="#siap"><img src="img/ig/feed-kasir-01-sampul.webp" width="540" height="675" alt="Desain promosi aplikasi siap pakai Racik Kasir" loading="lazy"></a></li>
+    <li><a href="demo/siap/kunci-bengkel.html" data-demo="Kunci Bengkel" data-phone="1"><img src="img/ig/feed-kasir-02-kunci-bengkel.webp" width="540" height="675" alt="Desain promosi Kunci Bengkel, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/laci-toko.html" data-demo="Laci Toko" data-phone="1"><img src="img/ig/feed-kasir-03-laci-toko.webp" width="540" height="675" alt="Desain promosi Laci Toko, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/titip-laku.html" data-demo="Titip Laku" data-phone="1"><img src="img/ig/feed-kasir-04-titip-laku.webp" width="540" height="675" alt="Desain promosi Titip Laku, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/kiloan.html" data-demo="Kiloan" data-phone="1"><img src="img/ig/feed-kasir-05-kiloan.webp" width="540" height="675" alt="Desain promosi Kiloan, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/kopi-jalan.html" data-demo="Kopi Jalan" data-phone="1"><img src="img/ig/feed-kasir-06-kopi-jalan.webp" width="540" height="675" alt="Desain promosi Kopi Jalan, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/lapak-sehari.html" data-demo="Lapak Sehari" data-phone="1"><img src="img/ig/feed-kasir-07-lapak-sehari.webp" width="540" height="675" alt="Desain promosi Lapak Sehari, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="#siap"><img src="img/ig/feed-pendukung-01-paket.webp" width="540" height="675" alt="Desain promosi aplikasi siap pakai Racik Kasir" loading="lazy"></a></li>
+    <li><a href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1"><img src="img/ig/feed-pendukung-02-dompet-dua.webp" width="540" height="675" alt="Desain promosi Dompet Dua, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1"><img src="img/ig/feed-pendukung-03-modal-pas.webp" width="540" height="675" alt="Desain promosi Modal Pas, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/buku-kasbon.html" data-demo="Buku Kasbon" data-phone="1"><img src="img/ig/feed-pendukung-04-buku-kasbon.webp" width="540" height="675" alt="Desain promosi Buku Kasbon, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/stok-gudang.html" data-demo="Stok Gudang" data-phone="1"><img src="img/ig/feed-pendukung-05-stok-gudang.webp" width="540" height="675" alt="Desain promosi Stok Gudang, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/nota-cepat.html" data-demo="Nota Cepat" data-phone="1"><img src="img/ig/feed-pendukung-06-nota-cepat.webp" width="540" height="675" alt="Desain promosi Nota Cepat, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/absen-gaji.html" data-demo="Absen Gaji" data-phone="1"><img src="img/ig/feed-pendukung-07-absen-gaji.webp" width="540" height="675" alt="Desain promosi Absen Gaji, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/antri-yuk.html" data-demo="Antri Yuk" data-phone="1"><img src="img/ig/feed-pendukung-08-antri-yuk.webp" width="540" height="675" alt="Desain promosi Antri Yuk, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/stempel-setia.html" data-demo="Stempel Setia" data-phone="1"><img src="img/ig/feed-pendukung-09-stempel-setia.webp" width="540" height="675" alt="Desain promosi Stempel Setia, ketuk untuk coba demo" loading="lazy"></a></li>
+  </ul><ul class="reel-track reel-dup" aria-hidden="true">
+    <li><a href="#siap" tabindex="-1"><img src="img/ig/feed-kasir-01-sampul.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/kunci-bengkel.html" data-demo="Kunci Bengkel" data-phone="1" tabindex="-1"><img src="img/ig/feed-kasir-02-kunci-bengkel.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/laci-toko.html" data-demo="Laci Toko" data-phone="1" tabindex="-1"><img src="img/ig/feed-kasir-03-laci-toko.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/titip-laku.html" data-demo="Titip Laku" data-phone="1" tabindex="-1"><img src="img/ig/feed-kasir-04-titip-laku.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/kiloan.html" data-demo="Kiloan" data-phone="1" tabindex="-1"><img src="img/ig/feed-kasir-05-kiloan.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/kopi-jalan.html" data-demo="Kopi Jalan" data-phone="1" tabindex="-1"><img src="img/ig/feed-kasir-06-kopi-jalan.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/lapak-sehari.html" data-demo="Lapak Sehari" data-phone="1" tabindex="-1"><img src="img/ig/feed-kasir-07-lapak-sehari.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="#siap" tabindex="-1"><img src="img/ig/feed-pendukung-01-paket.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1" tabindex="-1"><img src="img/ig/feed-pendukung-02-dompet-dua.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1" tabindex="-1"><img src="img/ig/feed-pendukung-03-modal-pas.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/buku-kasbon.html" data-demo="Buku Kasbon" data-phone="1" tabindex="-1"><img src="img/ig/feed-pendukung-04-buku-kasbon.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/stok-gudang.html" data-demo="Stok Gudang" data-phone="1" tabindex="-1"><img src="img/ig/feed-pendukung-05-stok-gudang.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/nota-cepat.html" data-demo="Nota Cepat" data-phone="1" tabindex="-1"><img src="img/ig/feed-pendukung-06-nota-cepat.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/absen-gaji.html" data-demo="Absen Gaji" data-phone="1" tabindex="-1"><img src="img/ig/feed-pendukung-07-absen-gaji.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/antri-yuk.html" data-demo="Antri Yuk" data-phone="1" tabindex="-1"><img src="img/ig/feed-pendukung-08-antri-yuk.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/stempel-setia.html" data-demo="Stempel Setia" data-phone="1" tabindex="-1"><img src="img/ig/feed-pendukung-09-stempel-setia.webp" width="540" height="675" alt="" loading="lazy"></a></li>
+  </ul></div>
+  <div class="reel reel-story"><ul class="reel-track">
+    <li><a href="#siap"><img src="img/ig/story-00-pilih-usaha.webp" width="432" height="768" alt="Desain promosi aplikasi siap pakai Racik Kasir" loading="lazy"></a></li>
+    <li><a href="demo/siap/kunci-bengkel.html" data-demo="Kunci Bengkel" data-phone="1"><img src="img/ig/story-01-kunci-bengkel.webp" width="432" height="768" alt="Desain promosi Kunci Bengkel, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/laci-toko.html" data-demo="Laci Toko" data-phone="1"><img src="img/ig/story-02-laci-toko.webp" width="432" height="768" alt="Desain promosi Laci Toko, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/titip-laku.html" data-demo="Titip Laku" data-phone="1"><img src="img/ig/story-03-titip-laku.webp" width="432" height="768" alt="Desain promosi Titip Laku, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/kiloan.html" data-demo="Kiloan" data-phone="1"><img src="img/ig/story-04-kiloan.webp" width="432" height="768" alt="Desain promosi Kiloan, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/kopi-jalan.html" data-demo="Kopi Jalan" data-phone="1"><img src="img/ig/story-05-kopi-jalan.webp" width="432" height="768" alt="Desain promosi Kopi Jalan, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/lapak-sehari.html" data-demo="Lapak Sehari" data-phone="1"><img src="img/ig/story-06-lapak-sehari.webp" width="432" height="768" alt="Desain promosi Lapak Sehari, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1"><img src="img/ig/story-07-dompet-dua.webp" width="432" height="768" alt="Desain promosi Dompet Dua, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1"><img src="img/ig/story-08-modal-pas.webp" width="432" height="768" alt="Desain promosi Modal Pas, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/buku-kasbon.html" data-demo="Buku Kasbon" data-phone="1"><img src="img/ig/story-09-buku-kasbon.webp" width="432" height="768" alt="Desain promosi Buku Kasbon, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/stok-gudang.html" data-demo="Stok Gudang" data-phone="1"><img src="img/ig/story-10-stok-gudang.webp" width="432" height="768" alt="Desain promosi Stok Gudang, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/nota-cepat.html" data-demo="Nota Cepat" data-phone="1"><img src="img/ig/story-11-nota-cepat.webp" width="432" height="768" alt="Desain promosi Nota Cepat, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/absen-gaji.html" data-demo="Absen Gaji" data-phone="1"><img src="img/ig/story-12-absen-gaji.webp" width="432" height="768" alt="Desain promosi Absen Gaji, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/antri-yuk.html" data-demo="Antri Yuk" data-phone="1"><img src="img/ig/story-13-antri-yuk.webp" width="432" height="768" alt="Desain promosi Antri Yuk, ketuk untuk coba demo" loading="lazy"></a></li>
+    <li><a href="demo/siap/stempel-setia.html" data-demo="Stempel Setia" data-phone="1"><img src="img/ig/story-14-stempel-setia.webp" width="432" height="768" alt="Desain promosi Stempel Setia, ketuk untuk coba demo" loading="lazy"></a></li>
+  </ul><ul class="reel-track reel-dup" aria-hidden="true">
+    <li><a href="#siap" tabindex="-1"><img src="img/ig/story-00-pilih-usaha.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/kunci-bengkel.html" data-demo="Kunci Bengkel" data-phone="1" tabindex="-1"><img src="img/ig/story-01-kunci-bengkel.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/laci-toko.html" data-demo="Laci Toko" data-phone="1" tabindex="-1"><img src="img/ig/story-02-laci-toko.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/titip-laku.html" data-demo="Titip Laku" data-phone="1" tabindex="-1"><img src="img/ig/story-03-titip-laku.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/kiloan.html" data-demo="Kiloan" data-phone="1" tabindex="-1"><img src="img/ig/story-04-kiloan.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/kopi-jalan.html" data-demo="Kopi Jalan" data-phone="1" tabindex="-1"><img src="img/ig/story-05-kopi-jalan.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/lapak-sehari.html" data-demo="Lapak Sehari" data-phone="1" tabindex="-1"><img src="img/ig/story-06-lapak-sehari.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1" tabindex="-1"><img src="img/ig/story-07-dompet-dua.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1" tabindex="-1"><img src="img/ig/story-08-modal-pas.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/buku-kasbon.html" data-demo="Buku Kasbon" data-phone="1" tabindex="-1"><img src="img/ig/story-09-buku-kasbon.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/stok-gudang.html" data-demo="Stok Gudang" data-phone="1" tabindex="-1"><img src="img/ig/story-10-stok-gudang.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/nota-cepat.html" data-demo="Nota Cepat" data-phone="1" tabindex="-1"><img src="img/ig/story-11-nota-cepat.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/absen-gaji.html" data-demo="Absen Gaji" data-phone="1" tabindex="-1"><img src="img/ig/story-12-absen-gaji.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/antri-yuk.html" data-demo="Antri Yuk" data-phone="1" tabindex="-1"><img src="img/ig/story-13-antri-yuk.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+    <li><a href="demo/siap/stempel-setia.html" data-demo="Stempel Setia" data-phone="1" tabindex="-1"><img src="img/ig/story-14-stempel-setia.webp" width="432" height="768" alt="" loading="lazy"></a></li>
+  </ul></div>
+</section>
 
 <section id="fitur"><div class="container">
  <div class="head"><h2>Fitur yang <mark class="hi">paling terasa</mark> di toko.</h2><p class="lead">Semua gambar diambil langsung dari aplikasi demo.</p></div>
@@ -796,6 +896,11 @@ document.addEventListener("click", e => {
  e.preventDefault();
  showDemo(a.getAttribute("href"), a.dataset.demo, a);
 });
+
+// galeri promosi: tombol hentikan gerak
+const reels = document.querySelector(".reels");
+const rp = document.querySelector(".reel-pause");
+if (reels && rp) rp.addEventListener("click", () => { const on = reels.classList.toggle("is-still"); rp.setAttribute("aria-pressed", on); rp.textContent = on ? "Jalankan lagi" : "Hentikan gerak"; });
 
 // tur fitur: gambar berganti saat fitur masuk layar
 const steps = [...document.querySelectorAll(".tstep")];
