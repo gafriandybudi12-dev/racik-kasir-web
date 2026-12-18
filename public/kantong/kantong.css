@@ -1,4 +1,4 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand (Usahain lime on a dark frosted-glass night, plum and rose glows, with a light mode) · screen: personal finance and health tracker with a left sidebar, a Hari ini bento of a year of days, money, sleep gauge, water glass, movement, habits, streak medals, vitamins and a one-line journal over the period's money · states: setup, locked, empty, filled, error · signature: the daily allowance figure, what is still safe to spend today until payday · v2.0.0 · motion: pages slide in the swipe or tab direction, a sliding menu marker, a small pop on the pressed control, water and sleep move to their new value, all off under reduced motion */
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand (Usahain lime on a dark frosted-glass night, plum and rose glows, with a light mode) · screen: personal finance and health tracker with a left sidebar, a Hari ini bento of a year of days, money, sleep gauge, water glass, movement, habits, streak medals, vitamins and a one-line journal over the period's money · gym plan: a short quiz with height and weight builds a weekly plan, each exercise a two-frame picture that flips, plus a searchable exercise library · states: setup, locked, empty, filled, error · signature: the daily allowance figure, what is still safe to spend today until payday · v2.0.0 · motion: pages slide in the swipe or tab direction, a sliding menu marker, a small pop on the pressed control, water and sleep move to their new value, all off under reduced motion */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, ten tiles on one screen is dense on a phone, so it stacks to one column and the money tile stays first after the year */
 /* Hallmark · dismissed 29 · the owner asked for frosted glass tiles like his reference, they sit over two soft glows and never photos, and muted text on the darkest tile stays above 7:1 */
 /* Hallmark · dismissed F7 · the pill radius sits only on nav links, the floating Catat button and segmented controls, all of which are controls */
@@ -568,3 +568,43 @@ main[data-enter] .heat__g rect { transform-box: fill-box; transform-origin: cent
   main[data-enter] > *, main[data-enter] .bento > .tile, main[data-enter] .heat__g rect, main[data-enter] .mcal__d, .is-hit { animation: none !important; }
   #shell[data-mode="app"] .nav__ind { transition: none; }
 }
+
+/* ---------- rencana latihan dan gerakan bergambar ---------- */
+.lede { max-width: 60ch; color: var(--c-ink-2); }
+.tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 var(--space-xs); border-radius: var(--radius-pill); background: var(--c-accent-soft); color: var(--c-accent-ink); font-size: var(--text-sm); font-weight: 600; vertical-align: middle; }
+.credit { max-width: 72ch; }
+.credit a, .gk-facts a { color: inherit; }
+.plan-quiz .chips { border: 0; padding: 0; margin: 0; gap: var(--space-xs); }
+.plan-quiz legend { font-weight: 600; margin-bottom: var(--space-xs); padding: 0; }
+.plan-quiz .chip { padding: 0 var(--space-md); }
+.bodybox { display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-ctl); background: var(--c-sunk); }
+.week { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2xs); }
+.week__d { display: flex; flex-direction: column; gap: var(--space-3xs); min-width: 0; padding: var(--space-xs); border-radius: var(--radius-ctl); background: var(--c-sunk); color: var(--c-muted); overflow-wrap: anywhere; }
+.week__d.on { background: var(--c-tile); border: var(--rule) solid var(--c-line-2); color: var(--c-ink); }
+.week__d.is-today { box-shadow: 0 0 0 2px var(--c-accent); }
+.week__n { font-weight: 700; }
+.plan-day.is-today { border-color: var(--c-accent-ink); }
+.plan-ex { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2xs); }
+.plan-ex__b { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: var(--space-sm); width: 100%; padding: var(--space-2xs); border: 0; border-radius: var(--radius-ctl); background: transparent; color: var(--c-ink); text-align: left; font: inherit; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.plan-ex__b:hover { background: var(--c-sunk); }
+.plan-ex__b:focus-visible, .gk-card:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+.plan-ex__t { display: flex; flex-direction: column; gap: var(--space-3xs); min-width: 0; }
+.plan-ex__n { font-weight: 600; overflow-wrap: break-word; }
+.gk-pic { display: block; aspect-ratio: 8 / 9; overflow: hidden; border-radius: var(--radius-ctl); background: var(--c-sunk); }
+.gk-pic img { display: block; width: 200%; max-width: none; height: 100%; object-fit: cover; mix-blend-mode: multiply; animation: k-flip 1.8s steps(1, end) infinite; }
+[data-theme="dark"] .gk-pic img { filter: invert(1); mix-blend-mode: screen; }
+.gk-pic--l { width: min(100%, 18rem); margin-inline: auto; }
+@keyframes k-flip { 0% { transform: none; } 50% { transform: translateX(-50%); } }
+.gk-tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 12rem); gap: var(--space-sm); align-items: end; }
+@media (max-width: 34rem) { .gk-tools { grid-template-columns: minmax(0, 1fr); } }
+.gk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: var(--space-sm); }
+.gk-card { display: flex; flex-direction: column; gap: var(--space-2xs); width: 100%; height: 100%; padding: var(--space-xs); border-radius: var(--radius-card); border: var(--rule) solid var(--c-line); background: var(--c-tile); color: var(--c-ink); text-align: left; font: inherit; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.gk-card:hover { border-color: var(--c-ink-2); }
+.gk-card:active { transform: scale(0.98); }
+.gk-card__n { font-weight: 600; font-size: var(--text-sm); overflow-wrap: break-word; min-width: 0; }
+.gk-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-sm); margin: 0; }
+.gk-facts dt { font-size: var(--text-sm); color: var(--c-muted); }
+.gk-facts dd { margin: 0; font-weight: 600; }
+.gk-steps { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-2xs); }
+.gk-sheet h3 { font-size: var(--text-md); }
+@media (prefers-reduced-motion: reduce) { .gk-pic img { animation: none; } .gk-card:active { transform: none; } }

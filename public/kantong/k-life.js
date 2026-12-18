@@ -66,16 +66,17 @@ const rowHTML = (i, it = {}) => `<li class="gymrow"><span class="gymrow__n num" 
   <input class="in" name="s${i}" inputmode="numeric" placeholder="Set" aria-label="Set gerakan ${i + 1}" value="${it.s || ''}">
   <input class="in" name="r${i}" inputmode="numeric" placeholder="Rep" aria-label="Repetisi gerakan ${i + 1}" value="${it.r || ''}">
   <input class="in" name="kg${i}" inputmode="decimal" placeholder="kg" aria-label="Beban gerakan ${i + 1} dalam kg" value="${it.kg ? dec(it.kg) : ''}"></li>`;
-K.gymForm = s => {
-  const it = s ? s.items : [], n = Math.max(3, it.length);
+K.gymForm = (s, pre) => {
+  const src = s || pre, it = src ? src.items : [], n = Math.max(3, it.length);
+  const exl = EX.concat(H().plan && H().plan.list ? [].concat(...H().plan.list.map(d => d.items.map(x => x.n))) : []).filter((e, i, a) => a.indexOf(e) === i);
   K.sheet(s ? 'Ubah latihan' : 'Catat latihan', `<form id="gymf" class="stack" novalidate><input type="hidden" name="id" value="${s ? s.id : ''}">
-    <div class="grid2">${K.field('gk', 'Tanggal', s ? s.k : dk(0), { type: 'date' })}${K.field('gt', 'Bagian yang dilatih', s ? s.type : 'dada', { type: 'select', opts: K.GYM })}</div>
+    <div class="grid2">${K.field('gk', 'Tanggal', src ? src.k : dk(0), { type: 'date' })}${K.field('gt', 'Bagian yang dilatih', src ? src.type : 'dada', { type: 'select', opts: K.GYM })}</div>
     <div class="gymhead small muted" aria-hidden="true"><span></span><span>Gerakan</span><span>Set</span><span>Rep</span><span>kg</span></div>
     <ol class="gymrows" id="gymrows">${Array.from({ length: n }, (_, i) => rowHTML(i, it[i])).join('')}</ol>
     <small id="h-gym" class="help" aria-live="polite"></small>
-    <datalist id="gym-ex">${EX.map(e => `<option value="${esc(e)}">`).join('')}</datalist>
+    <datalist id="gym-ex">${exl.map(e => `<option value="${esc(e)}">`).join('')}</datalist>
     <div class="row-btns"><button type="button" class="btn btn--s" data-act="gym-row">${K.I.plus}Tambah gerakan</button><button type="button" class="btn btn--s" data-act="gym-last">Isi seperti latihan terakhir</button></div>
-    ${K.field('gm', 'Lama latihan (menit)', s && s.min ? String(s.min) : '', { mode: 'numeric', ph: '60' })}
+    ${K.field('gm', 'Lama latihan (menit)', src && src.min ? String(src.min) : '', { mode: 'numeric', ph: '60' })}
     ${K.field('gn', 'Catatan', s ? s.note || '' : '', { ph: 'Misalnya: bahu kiri agak pegal' })}
   </form>`, `${s ? '<button type="button" class="btn btn--ghost-danger" data-act="gym-del" data-id="' + s.id + '">Hapus</button>' : ''}<button type="button" class="btn" data-act="close">Batal</button><button type="submit" form="gymf" class="btn btn--primary">Simpan latihan</button>`, { name: 'gym', wide: true, focus: '#f-ex0' });
 };
@@ -90,7 +91,7 @@ K.A['gym-last'] = () => {
 };
 K.A['submit:gymf'] = f => {
   const items = [];
-  for (let i = 0; i < 15; i++) { const ex = (f['ex' + i] || '').trim().slice(0, 40); if (!ex) continue; items.push({ ex, s: Math.min(50, Math.round(num(f['s' + i]))) || 0, r: Math.min(500, Math.round(num(f['r' + i]))) || 0, kg: Math.min(1000, Math.round(num(f['kg' + i]) * 4) / 4) || 0 }); }
+  for (let i = 0; i < 15; i++) { const ex = (f['ex' + i] || '').trim().slice(0, 70); if (!ex) continue; items.push({ ex, s: Math.min(50, Math.round(num(f['s' + i]))) || 0, r: Math.min(500, Math.round(num(f['r' + i]))) || 0, kg: Math.min(1000, Math.round(num(f['kg' + i]) * 4) / 4) || 0 }); }
   if (!items.length) { const h = K.$('#h-gym'); if (h) { h.textContent = 'Isi paling sedikit satu gerakan.'; h.classList.add('err'); } const e = K.$('#f-ex0'); if (e) e.focus(); return; }
   const k = /^\d{4}-\d{2}-\d{2}$/.test(f.gk || '') ? f.gk : dk(0);
   if (k > dk(0)) return K.invalid('gk', 'Tanggalnya belum lewat.');
