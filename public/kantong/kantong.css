@@ -533,7 +533,7 @@ button.chip { padding: 0 var(--space-sm); }
 main[data-enter] .mcal__d { animation: k-dot 320ms var(--ease-out) both; animation-delay: calc(150ms + var(--d, 0) * 12ms); }
 
 /* ---------- gerak: pindah halaman, penanda menu, reaksi tekan ---------- */
-.nav { position: relative; }
+@media (min-width: 60rem) { .nav { position: relative; } }
 .nav a { position: relative; z-index: 1; }
 .nav__ind { display: none; }
 #shell[data-mode="app"] .nav__ind { display: block; position: absolute; z-index: 0; pointer-events: none; border-radius: var(--radius-ctl); background: var(--c-sunk); transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-micro) var(--ease-out); }
