@@ -38,6 +38,7 @@
   --c-glow-a: oklch(93% 0.05 352 / 0.7);
   --c-glow-b: oklch(95% 0.08 122 / 0.7);
   --c-heat-0: oklch(92% 0.01 110); --c-heat-1: oklch(88% 0.08 124); --c-heat-2: oklch(80% 0.14 124); --c-heat-3: oklch(66% 0.15 130); --c-heat-4: oklch(48% 0.13 136);
+  --c-mood-1: oklch(58% 0.16 18); --c-mood-2: oklch(70% 0.13 55); --c-mood-3: oklch(84% 0.02 110); --c-mood-4: oklch(70% 0.1 200); --c-mood-5: oklch(66% 0.15 130);
   --c-glass-edge: oklch(100% 0 0 / 0);
   --c-sheet: oklch(98.6% 0.007 106);
   --blur: 0px;
@@ -73,6 +74,7 @@
   --c-glow-a: oklch(42% 0.13 350 / 0.55);
   --c-glow-b: oklch(55% 0.13 125 / 0.22);
   --c-heat-0: oklch(100% 0 0 / 0.08); --c-heat-1: oklch(84% 0.1 352 / 0.35); --c-heat-2: oklch(84% 0.1 352 / 0.7); --c-heat-3: oklch(87% 0.14 100); --c-heat-4: oklch(90% 0.19 123);
+  --c-mood-1: oklch(66% 0.17 15); --c-mood-2: oklch(76% 0.12 55); --c-mood-3: oklch(100% 0 0 / 0.22); --c-mood-4: oklch(78% 0.1 205); --c-mood-5: oklch(90% 0.19 123);
   --c-sheet: oklch(21% 0.04 320);
   --c-glass-edge: oklch(100% 0 0 / 0.09);
   --blur: 18px;

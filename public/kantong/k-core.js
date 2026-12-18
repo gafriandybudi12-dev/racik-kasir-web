@@ -125,7 +125,7 @@ K.fresh = () => ({
   cat: K.CATS.map(([id, name, kind, grp, ic]) => ({ id, name, kind, grp, ic })),
   tx: [], bud: {}, goals: [], bills: [], debts: [], nseen: [],
   h: { water: {}, wgoal: 8, sleep: {}, sgoal: 7.5, bed: {}, wake: {}, habits: [], streaks: [], journal: {}, todos: [], weight: {},
-    move: {}, mgoal: 3, stepgoal: 7500, checks: {}, supp: [], suppDays: {} },
+    move: {}, mgoal: 3, stepgoal: 7500, checks: {}, supp: [], suppDays: {}, gym: [] },
 });
 const KEY = 'usahain-kantong:v1';
 let mem = null;
