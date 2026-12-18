@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kantong</title>
+<meta name="description" content="Kantong dari Usahain: catat uang, atur anggaran sampai gajian, kejar target tabungan, hitung bunga, dan pantau air minum, tidur serta kebiasaan dalam satu halaman. Data tersimpan di perangkatmu.">
+<meta name="theme-color" content="#fafaf5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kantong.css">
+</head>
+<body>
+<div id="shell" data-mode="setup">
+  <a class="skip" href="#main">Langsung ke isi</a>
+  <header class="bar">
+    <div class="bar__in">
+      <a class="brand" href="#/beranda"><img src="icon-192.png" alt="" width="30" height="30">Kantong</a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="#/beranda" data-tab="beranda">Hari ini</a>
+        <a href="#/transaksi" data-tab="transaksi">Transaksi</a>
+        <a href="#/anggaran" data-tab="anggaran">Anggaran</a>
+        <a href="#/sehat" data-tab="sehat">Sehat</a>
+        <a href="#/lainnya" data-tab="lainnya">Lainnya</a>
+      </nav>
+      <div class="bar__acts">
+        <button type="button" class="icon-btn" id="eye" data-act="eye" aria-pressed="false" aria-label="Sembunyikan angka"></button>
+        <button type="button" class="btn btn--primary bar__new" data-act="tx-new">Catat</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <noscript><section class="state"><h1>Kantong butuh JavaScript</h1><p>Nyalakan JavaScript di browser ini, lalu muat ulang halaman. Semua data tetap tersimpan di perangkatmu.</p></section></noscript>
+  </main>
+  <button type="button" class="fab" data-act="tx-new" aria-label="Catat transaksi"><span class="fab__i"></span>Catat</button>
+  <div id="layer" class="layer" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</div>
+<script src="k-core.js"></script>
+<script src="k-views.js"></script>
+<script src="k-parse.js"></script>
+<script src="k-health.js"></script>
+<script src="k-more.js"></script>
+<script>
+  (function () {
+    var icon = { beranda: 'beranda', transaksi: 'daftar', anggaran: 'anggaran', sehat: 'sehat', lainnya: 'lainnya' };
+    document.querySelectorAll('.nav a').forEach(function (a) { a.insertAdjacentHTML('afterbegin', K.I[icon[a.dataset.tab]] || ''); });
+    document.querySelector('.fab__i').outerHTML = K.I.plus;
+    document.querySelector('.bar__new').insertAdjacentHTML('afterbegin', K.I.plus);
+    K.boot();
+  })();
+</script>
+</body>
+</html>
