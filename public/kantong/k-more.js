@@ -20,6 +20,7 @@ K.V.lainnya = () => {
   const items = [
     ['laporan', 'laporan', 'Laporan', 'Ringkasan periode, perbandingan dan kekayaan bersih'],
     ['anggaran/rencana', 'saran', 'Rencana keuangan', d.fplan ? 'Tabungan, batas belanja dan dana darurat tiap bulan' : 'Jawab beberapa pertanyaan, aku susun rencananya'],
+    ['lainnya/cepat', 'kilat', 'Isi cepat', K.qList ? `${K.qList().length} transaksi siap dicatat sekali ketuk` : 'Transaksi yang sering kamu catat'],
     ['lainnya/target', 'target', 'Target tabungan', d.goals.length ? `${d.goals.length} target, terkumpul ${K.rp(gs)}` : 'Kumpulkan uang untuk satu tujuan'],
     ['lainnya/tagihan', 'ulang', 'Tagihan rutin', d.bills.length ? `${d.bills.length} tagihan, sekitar ${K.rp(bm)} per bulan` : 'Kos, listrik, cicilan, langganan'],
     ['lainnya/utang', 'tukar', 'Utang piutang', ut || pi ? `Utang ${K.rp(ut)}, piutang ${K.rp(pi)}` : 'Catat pinjam dan meminjamkan'],

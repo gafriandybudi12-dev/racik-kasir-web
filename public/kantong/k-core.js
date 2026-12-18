@@ -14,9 +14,9 @@ K.APP = { id: 'kantong', name: 'Kantong', version: '1.0', trial: 60 };
 /* ---------- angka ---------- */
 K.nf = n => Math.round(+n || 0).toLocaleString('id-ID');
 K.rp = (n, o = {}) => {
-  if (K.d && K.d.hide && !o.show) return 'Rp•••••';
+  if (K.d && K.d.hide && !o.show) return 'Rp\u00a0•••••';
   const v = Math.round(+n || 0);
-  return (v < 0 ? '−' : o.sign && v > 0 ? '+' : '') + 'Rp' + K.nf(Math.abs(v));
+  return (v < 0 ? '−' : o.sign && v > 0 ? '+' : '') + 'Rp\u00a0' + K.nf(Math.abs(v));
 };
 K.pct = (n, dg = 0) => (isFinite(n) ? n : 0).toLocaleString('id-ID', { maximumFractionDigits: dg }) + '%';
 /* "25rb", "1,5jt", "12.500", "12000+5000", "3x15rb" */
@@ -250,12 +250,14 @@ K.field = (id, label, value = '', o = {}) => {
   if (o.type === 'select') ctl = `<select class="in" ${a}>${o.opts.map(x => { const [val, lab] = Array.isArray(x) ? x : [x, x]; return `<option value="${K.esc(val)}" ${String(val) === String(value) ? 'selected' : ''}>${K.esc(lab)}</option>`; }).join('')}</select>`;
   else if (o.type === 'area') ctl = `<textarea class="in" rows="${o.rows || 4}" ${a}>${v}</textarea>`;
   else ctl = `<input class="in${o.money ? ' in--money' : ''}" type="${o.type || 'text'}" value="${v}" ${a}${o.min != null ? ` min="${o.min}"` : ''}${o.max != null ? ` max="${o.max}"` : ''}>`;
+  if (o.money) ctl = `<span class="money-in"><span class="money-in__rp" aria-hidden="true">Rp</span>${ctl}</span>`;
   return `<label class="field${o.cls ? ' ' + o.cls : ''}" for="f-${id}"><span>${K.esc(label)}</span>${ctl}${help}</label>`;
 };
 K.form = el => { const o = {}; new FormData(el).forEach((v, k) => { o[k] = typeof v === 'string' ? v.trim() : v; }); return o; };
 K.money = s => { const n = K.num(s); return isFinite(n) ? n : NaN; };
 
-K.catIco = (c, cls = '') => `<span class="ico ${cls}" aria-hidden="true">${K.I[c.ic] || K.I.titik}</span>`;
+K.HUE = { makan: 1, dapur: 0, transport: 2, rumah: 3, pulsa: 5, kartu: 7, sehat: 4, buku: 6, tas: 3, tiket: 4, ulang: 5, hadiah: 6, target: 0, titik: 7, gaji: 0, toko: 2, bintang: 6, persen: 5, hewan: 1, anak: 3, tukar: 7, tunai: 0, bank: 2, ewallet: 3, kredit: 4 };
+K.catIco = (c, cls = '') => `<span class="ico ico--c${K.HUE[c.ic] != null ? K.HUE[c.ic] : 7}${cls ? ' ' + cls : ''}" aria-hidden="true">${K.I[c.ic] || K.I.titik}</span>`;
 K.empty = (title, text, btn) => `<div class="state"><h2>${K.esc(title)}</h2><p>${K.esc(text)}</p>${btn || ''}</div>`;
 K.pnav = (label, off, act = 'per') => `<div class="pnav"><button type="button" class="icon-btn" data-act="${act}" data-d="-1" aria-label="Periode sebelumnya">${K.I.left}</button><span class="pnav__l">${K.esc(label)}</span><button type="button" class="icon-btn" data-act="${act}" data-d="1" aria-label="Periode berikutnya" ${off >= 0 ? 'disabled' : ''}>${K.I.right}</button></div>`;
 K.A.per = el => { const r = K.route(); const p = Math.min(0, (+r.q.get('p') || 0) + +el.dataset.d); K.setQ({ p: p || '' }); };

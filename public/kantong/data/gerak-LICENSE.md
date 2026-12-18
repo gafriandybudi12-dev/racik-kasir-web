@@ -2,7 +2,7 @@
 
 Sumber: Everkinetic, https://github.com/everkinetic/data (everkinetic.com), lisensi Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
 
-Perubahan oleh Kantong: gambar PNG dipotong, diubah ke abu-abu, dua langkah gerakan digabung jadi satu berkas WebP (img/gerak/), dan data dipadatkan jadi data/gerak.js. Hasil ubahan ini juga berlisensi CC BY-SA 4.0.
+Perubahan oleh Kantong: gambar PNG dipotong, diubah ke abu-abu, dua langkah gerakan digabung jadi satu berkas WebP (img/gerak/), dan data dipadatkan jadi data/gerak.js. Nama gerakan, langkah dan tips diterjemahkan dan diringkas ke bahasa Indonesia (nama asli bahasa Inggris tetap disimpan di kolom "en"). Hasil ubahan ini juga berlisensi CC BY-SA 4.0.
 
 Teks lisensi lengkap di bawah ini disalin dari repositori sumber.
 

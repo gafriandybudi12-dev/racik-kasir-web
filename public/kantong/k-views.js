@@ -75,9 +75,9 @@ K.insights = p => {
 /* ===== baris transaksi ===== */
 K.txRow = t => {
   const c = t.type === 'move' ? { ic: 'tukar', name: 'Pindah dana' } : K.cat(t.cat);
-  const title = t.note || c.name, sub = t.type === 'move' ? `${K.acc(t.acc).name} ke ${K.acc(t.to).name}` : `${c.name}, ${K.acc(t.acc).name}`;
+  const title = t.note || c.name, sub = t.type === 'move' ? `${K.acc(t.acc).name} ke ${K.acc(t.to).name}` : `${c.name}, ${K.acc(t.acc).name}${t.via ? ', ' + t.via : ''}`;
   const v = t.type === 'in' ? K.rp(t.amt, { sign: true }) : t.type === 'out' ? '−' + K.rp(t.amt).replace('−', '') : K.rp(t.amt);
-  return `<li><button type="button" class="row row--btn" data-act="tx-open" data-id="${t.id}"><span class="ico" aria-hidden="true">${K.I[c.ic] || K.I.titik}</span><span class="row__main"><span class="row__t">${esc(title)}</span><span class="row__s">${esc(sub)}</span></span><span class="row__v num ${t.type === 'in' ? 'pos' : ''}">${v}</span></button></li>`;
+  return `<li><button type="button" class="row row--btn" data-act="tx-open" data-id="${t.id}">${K.catIco(c)}<span class="row__main"><span class="row__t">${esc(title)}</span><span class="row__s">${esc(sub)}</span></span><span class="row__v num ${t.type === 'in' ? 'pos' : ''}">${v}</span></button></li>`;
 };
 
 /* ===== transaksi ===== */
@@ -143,17 +143,20 @@ K.txForm = (id, pre = {}) => {
   const t = id ? K.d.tx.find(x => x.id === id) : null;
   if (!t && K.full()) return K.A.activate();
   const last = K.d.tx.slice().sort((a, b) => b.t - a.t)[0];
-  const v = t || { type: pre.type || 'out', amt: pre.amt || '', cat: pre.cat || '', acc: pre.acc || (last && last.acc) || K.d.acc[0].id, to: '', note: pre.note || '', t: Date.now(), fee: '' };
+  const v = t || { type: pre.type || 'out', amt: pre.amt || '', cat: pre.cat || '', acc: pre.acc || (last && last.acc) || K.d.acc[0].id, to: '', note: pre.note || '', t: Date.now(), fee: '', via: pre.via || '' };
   const notes = [...new Set(K.d.tx.slice().sort((a, b) => b.t - a.t).map(x => x.note).filter(Boolean))].slice(0, 30);
   const accOpts = K.d.acc.filter(a => !a.off || a.id === v.acc || a.id === v.to).map(a => [a.id, a.name]);
   K.sheet(t ? 'Ubah transaksi' : 'Catat transaksi', `<form id="txf" class="stack" novalidate data-id="${t ? t.id : ''}">
     <fieldset class="seg seg--full"><legend class="sr">Jenis</legend>${[['out', 'Keluar'], ['in', 'Masuk'], ['move', 'Pindah dana']].map(([k, l]) => `<label class="seg__b"><input type="radio" name="type" value="${k}" ${v.type === k ? 'checked' : ''}>${l}</label>`).join('')}</fieldset>
+    ${!t && K.quickBar ? K.quickBar() : ''}
     ${K.field('amt', 'Jumlah', v.amt ? K.nf(v.amt) : '', { mode: 'decimal', money: true, req: true, ph: '0', help: 'Bisa ditulis 25rb, 1,5jt atau 12000+8000.' })}
     <div id="tx-cat">${K.catPick(v.type, v.cat)}</div>
     <div class="grid2" id="tx-acc">${K.accPick(v, accOpts)}</div>
+    ${K.viaPick ? K.viaPick(v) : ''}
     ${K.field('t', 'Tanggal dan jam', K.local(v.t), { type: 'datetime-local' })}
     <label class="field" for="f-note"><span>Catatan</span><input class="in" id="f-note" name="note" value="${esc(v.note)}" list="notes" autocomplete="off" placeholder="Misalnya: makan siang di warteg" aria-describedby="h-note"><small id="h-note" class="help"></small></label>
     <datalist id="notes">${notes.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    ${t ? '' : `<label class="check" id="tx-qsave"${v.type === 'move' ? ' hidden' : ''}><input type="checkbox" name="qsave"> Simpan juga sebagai isi cepat</label>`}
     ${t ? '' : `<label class="check" id="tx-rep"${v.type === 'move' ? ' hidden' : ''}><input type="checkbox" name="rep"> Ulangi otomatis tiap bulan di tanggal ini</label>`}
   </form>`, `${t ? '<button type="button" class="btn btn--ghost-danger" data-act="tx-del" data-id="' + t.id + '">Hapus</button>' : ''}<button type="button" class="btn" data-act="close">Batal</button><button type="submit" form="txf" class="btn btn--primary">Simpan</button>`, { name: 'tx', focus: '#f-amt' });
 };
@@ -170,7 +173,7 @@ K.txType = type => {
   const f = K.$('#txf'), acc = K.$('#f-acc') ? K.$('#f-acc').value : K.d.acc[0].id;
   K.$('#tx-cat').innerHTML = K.catPick(type, '');
   K.$('#tx-acc').innerHTML = K.accPick({ type, acc, to: '', fee: '' }, K.d.acc.filter(a => !a.off).map(a => [a.id, a.name]));
-  const rep = K.$('#tx-rep'); if (rep) rep.hidden = type === 'move';
+  ['#tx-rep', '#tx-qsave', '#tx-via'].forEach(q => { const e = K.$(q); if (e) e.hidden = type === 'move'; });
   f.dataset.type = type;
 };
 K.amtHint = () => { const i = K.$('#f-amt'), h = K.$('#h-amt'); if (!i || !h) return; const raw = i.value, n = K.num(raw); h.classList.remove('err'); h.textContent = !raw ? 'Bisa ditulis 25rb, 1,5jt atau 12000+8000.' : isFinite(n) && n > 0 ? (/[+\-*/xrbkjt]/i.test(raw.replace(/^[\d.,]+$/, '')) ? '= ' + K.rp(n, { show: true }) : '') : 'Angkanya belum terbaca.'; };
@@ -181,7 +184,7 @@ K.A['submit:txf'] = (f, el) => {
   if (f.type === 'move' && f.acc === f.to) return K.invalid('to', 'Pilih dompet tujuan yang lain.');
   const fee = f.type === 'move' ? K.money(f.fee || '0') : 0; if (!isFinite(fee) || fee < 0) return K.invalid('fee', 'Tulis angka saja.');
   const t = f.t ? +new Date(f.t) : Date.now();
-  const rec = { type: f.type, amt, cat: f.type === 'move' ? '' : f.cat, acc: f.acc, to: f.type === 'move' ? f.to : '', note: f.note || '', t: isFinite(t) ? t : Date.now(), fee: fee || 0 };
+  const rec = { type: f.type, amt, cat: f.type === 'move' ? '' : f.cat, acc: f.acc, to: f.type === 'move' ? f.to : '', note: f.note || '', t: isFinite(t) ? t : Date.now(), fee: fee || 0, via: f.type === 'move' ? '' : (f.via || '') };
   if (id) { const x = K.d.tx.find(y => y.id === id); Object.assign(x, rec); delete x.sample; }
   else {
     if (K.full()) return K.A.activate();
@@ -223,7 +226,7 @@ K.A['bud-edit'] = () => {
     ${K.field('inc', 'Perkiraan uang masuk per periode', inc ? K.nf(inc) : '', { mode: 'numeric', money: true, help: 'Untuk membandingkan total anggaran dengan pemasukan.' })}
     <div class="row-btns"><button type="button" class="btn btn--s" data-act="bud-avg">Isi dari rata-rata 3 periode lalu</button><button type="button" class="btn btn--s" data-act="bud-503020">Bagi 50/30/20</button></div>
     <p class="small muted">50/30/20 membagi pemasukan: 50% kebutuhan, 30% keinginan, 20% tabungan. Bagian tiap kelompok dibagi rata ke kategorinya, lalu bisa kamu ubah.</p>
-    <div class="budrows">${cs.map(c => `<label class="budrow" for="f-b-${c.id}">${K.catIco(c, 'ico--s')}<span>${esc(c.name)}<small class="muted">${K.GRP[c.grp] || ''}</small></span><input class="in in--money" id="f-b-${c.id}" name="b-${c.id}" inputmode="numeric" placeholder="0" value="${K.d.bud[c.id] ? K.nf(K.d.bud[c.id]) : ''}" autocomplete="off"></label>`).join('')}</div>
+    <div class="budrows">${cs.map(c => `<label class="budrow" for="f-b-${c.id}">${K.catIco(c, 'ico--s')}<span>${esc(c.name)}<small class="muted">${K.GRP[c.grp] || ''}</small></span><span class="money-in"><span class="money-in__rp" aria-hidden="true">Rp</span><input class="in in--money" id="f-b-${c.id}" name="b-${c.id}" inputmode="numeric" placeholder="0" value="${K.d.bud[c.id] ? K.nf(K.d.bud[c.id]) : ''}" autocomplete="off"></span></label>`).join('')}</div>
     <p class="budsum" id="budsum" aria-live="polite"></p>
   </form>`, `<button type="button" class="btn" data-act="close">Batal</button><button type="submit" form="budf" class="btn btn--primary">Simpan anggaran</button>`, { name: 'bud', wide: true });
   K.budLive();

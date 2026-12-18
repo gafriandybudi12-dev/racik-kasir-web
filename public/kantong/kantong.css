@@ -1,6 +1,6 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand (Usahain lime on a dark frosted-glass night, plum and rose glows, with a light mode) · screen: personal finance and health tracker with a left sidebar, a Hari ini bento of a year of days, money, sleep gauge, water glass, movement, habits, streak medals, vitamins and a one-line journal over the period's money · money plan: a short quiz (income, spending, bills, yearly saving, a safe, balanced or aggressive style) builds a monthly plan that fills the budget and goals · gym plan: a short quiz with height and weight builds a weekly plan, each exercise a two-frame picture that flips, plus a searchable exercise library · states: setup, locked, empty, filled, error · signature: the daily allowance figure, what is still safe to spend today until payday · v2.0.0 · motion: pages slide in the swipe or tab direction, a sliding menu marker, a small pop on the pressed control, water and sleep move to their new value, all off under reduced motion */
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand (Usahain lime on translucent liquid glass over rose, sky and lime glows, light and dark) · screen: personal finance and health tracker with a left sidebar, a Hari ini bento of a year of days, money, sleep gauge, water glass, movement, habits, streak medals, vitamins and a one-line journal over the period's money · money plan: a short quiz (income, spending, bills, yearly saving, a safe, balanced or aggressive style) builds a monthly plan that fills the budget and goals · gym plan: a short quiz with height and weight builds a weekly plan, each exercise a two-frame picture that flips, plus a searchable exercise library · states: setup, locked, empty, filled, error · signature: the daily allowance figure, what is still safe to spend today until payday · v2.0.0 · motion: pages slide in the swipe or tab direction, a sliding menu marker, every press squeezes and springs back with a ripple from the finger and a small icon wiggle, a coloured icon beside every page and section title, water and sleep move to their new value, all off under reduced motion */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, ten tiles on one screen is dense on a phone, so it stacks to one column and the money tile stays first after the year */
-/* Hallmark · dismissed 29 · the owner asked for frosted glass tiles like his reference, they sit over two soft glows and never photos, and muted text on the darkest tile stays above 7:1 */
+/* Hallmark · dismissed 29 · the owner asked for frosted glass tiles like his reference and then for the translucent Apple-style glass in both modes, they sit over two soft glows and never photos, and muted text on the darkest tile stays above 7:1 */
 /* Hallmark · dismissed F7 · the pill radius sits only on nav links, the floating Catat button and segmented controls, all of which are controls */
 @import url("tokens.css");
 
@@ -630,3 +630,79 @@ main[data-enter] .heat__g rect { transform-box: fill-box; transform-origin: cent
 .fyear { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .fyear li { display: flex; justify-content: space-between; gap: var(--space-sm); padding: var(--space-xs) 0; border-bottom: var(--rule) solid var(--c-line); }
 .fyear li:last-child { border-bottom: 0; font-weight: 700; }
+
+/* ramah: ikon berwarna, Rp di depan angka, isi cepat */
+.ico--c0 { background: var(--c-cat-0-soft); color: var(--c-cat-0); }
+.ico--c1 { background: var(--c-cat-1-soft); color: var(--c-cat-1); }
+.ico--c2 { background: var(--c-cat-2-soft); color: var(--c-cat-2); }
+.ico--c3 { background: var(--c-cat-3-soft); color: var(--c-cat-3); }
+.ico--c4 { background: var(--c-cat-4-soft); color: var(--c-cat-4); }
+.ico--c5 { background: var(--c-cat-5-soft); color: var(--c-cat-5); }
+.ico--c6 { background: var(--c-cat-6-soft); color: var(--c-cat-6); }
+.ico--c7 { background: var(--c-cat-7-soft); color: var(--c-cat-7); }
+.ico--s[class*="ico--c"] { background: var(--c-sunk); }
+.money-in { position: relative; display: block; }
+.money-in__rp { position: absolute; left: var(--space-sm); top: 50%; transform: translateY(-50%); font-weight: 600; color: var(--c-muted); pointer-events: none; font-variant-numeric: tabular-nums; }
+.money-in .in--money { padding-left: calc(var(--space-sm) + 2.1em); }
+.budrow .money-in { min-width: 0; }
+.qfill { display: flex; flex-direction: column; gap: var(--space-xs); }
+.qfill__l { font-size: var(--text-sm); color: var(--c-ink-2); font-weight: 600; }
+.qfill__g { display: flex; gap: var(--space-xs); overflow-x: auto; padding-bottom: var(--space-2xs); scrollbar-width: none; }
+.qchip { display: inline-flex; align-items: center; gap: var(--space-xs); flex: none; min-height: 44px; padding: 0 var(--space-sm) 0 var(--space-2xs); border-radius: var(--radius-pill); border: var(--rule) solid var(--c-line-2); background: var(--c-tile); color: var(--c-ink); font: inherit; font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.qchip .ico { width: 34px; height: 34px; border-radius: var(--radius-pill); }
+.qchip .ico svg { width: 18px; height: 18px; }
+.qchip__t { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.qchip__t small { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.qchip:hover { border-color: var(--c-ink-2); }
+.qchip:active { transform: scale(0.97); }
+.qchip:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+.qchip[aria-pressed="true"] { background: var(--c-accent-soft); border-color: var(--c-accent-ink); }
+.qlist .row__v { display: flex; gap: var(--space-2xs); }
+
+/* ---------- rekor gym dan kalori ---------- */
+.rk-list .row__v, .gz-res .row__v { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-3xs); text-align: right; }
+.gz-meter { margin-block: calc(var(--space-xs) * -1) var(--space-xs); }
+.gz-del { min-width: 34px; padding: 0; }
+.gz-del svg { width: 16px; height: 16px; }
+.menu-day { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-sm); }
+.menu-day h3 { font-size: var(--text-md); margin-bottom: var(--space-2xs); }
+.menu-day ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2xs); }
+.menu-day ul li { display: flex; justify-content: space-between; gap: var(--space-sm); }
+
+/* ---------- kaca bening: permukaan tembus pandang, kilau tepi, bayangan lembut ---------- */
+body { background: radial-gradient(48rem 36rem at 8% -6%, var(--c-glow-a), transparent 70%), radial-gradient(44rem 34rem at 100% 30%, var(--c-glow-c), transparent 70%), radial-gradient(52rem 38rem at 40% 112%, var(--c-glow-b), transparent 70%), var(--c-bg); background-attachment: fixed; }
+.tile, .block, .stat, .hub2__a, .sheet, .qchip, .seg, .toast, .gk-card, .week__d.on, .plan-day {
+  border-color: var(--c-glass-edge);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%));
+  box-shadow: inset 0 1px 0 var(--c-glass-hi), inset 0 -1px 0 var(--c-glass-lo), 0 12px 32px -16px var(--c-glass-shadow);
+}
+.tile, .block, .stat, .hub2__a, .sheet { position: relative; isolation: isolate; }
+.tile::before, .block::before, .stat::before, .hub2__a::before, .sheet::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(160deg, var(--c-glass-sheen), transparent 42%); pointer-events: none; }
+.tile--money { background: color-mix(in oklab, var(--c-ink) 90%, transparent); border-color: color-mix(in oklab, var(--c-bg) 16%, transparent); }
+.tile--money::before { background: linear-gradient(160deg, color-mix(in oklab, var(--c-bg) 14%, transparent), transparent 45%); }
+.bar { background: color-mix(in oklab, var(--c-bg) 55%, transparent); -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); }
+@media (max-width: 59.99rem) {
+  #shell[data-mode="app"] .nav { background: color-mix(in oklab, var(--c-bg) 50%, transparent); -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); box-shadow: inset 0 1px 0 var(--c-glass-hi); }
+  #shell[data-mode="app"] .nav__ind { border-radius: var(--radius-pill); background: var(--c-tile); box-shadow: inset 0 1px 0 var(--c-glass-hi), 0 6px 18px -10px var(--c-glass-shadow); }
+}
+.btn { border-color: var(--c-glass-edge); background: var(--c-tile); box-shadow: inset 0 1px 0 var(--c-glass-hi), 0 4px 14px -10px var(--c-glass-shadow); }
+.btn--primary { background: var(--c-accent); border-color: transparent; color: var(--c-on-accent); box-shadow: inset 0 1px 0 var(--c-glass-hi), 0 10px 24px -12px var(--c-accent); }
+.btn--ghost-danger { box-shadow: none; background: transparent; }
+.in { background: var(--c-tile); -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur)); }
+.chip { background: var(--c-tile); }
+.layer { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+/* ikon berwarna di judul halaman dan bagian */
+.page-head h1 { display: flex; align-items: center; gap: var(--space-sm); }
+.ico--h1 { width: 44px; height: 44px; border-radius: 14px; box-shadow: inset 0 1px 0 var(--c-glass-hi); }
+.ico--h1 svg { width: 24px; height: 24px; }
+.block__head h2 { display: flex; align-items: center; gap: var(--space-xs); }
+.ico--h2 { width: 30px; height: 30px; border-radius: 10px; }
+.ico--h2 svg { width: 17px; height: 17px; margin: 0; }
+
+/* riak saat ditekan */
+button, a.btn, a.hub2__a, a.seg__b, .nav a, label.chip, label.seg__b { position: relative; }
+.rip { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0; }
+.rip i { position: absolute; border-radius: 50%; background: var(--c-rip); }
+.btn--primary .rip i, .tile--money .rip i { background: color-mix(in oklab, var(--c-bg) 40%, transparent); }
+@media (prefers-reduced-motion: reduce) { .rip { display: none; } }

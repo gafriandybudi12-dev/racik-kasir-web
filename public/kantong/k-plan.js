@@ -1,5 +1,5 @@
 /* Kantong: gerakan bergambar, profil badan, dan rencana latihan mingguan otomatis.
-   Gambar dan data gerakan: Everkinetic, CC BY-SA 4.0 (lihat data/gerak-LICENSE.md). */
+   Gambar dan data gerakan: Everkinetic, CC BY-SA 4.0, teks diterjemahkan ke bahasa Indonesia (lihat data/gerak-LICENSE.md). */
 (function () {
 'use strict';
 const K = window.K, { esc } = K;
@@ -8,7 +8,7 @@ const dk = (off = 0) => K.day(K.sod(Date.now()) + off * K.DAY);
 const dec = (n, dg = 1) => (+n || 0).toLocaleString('id-ID', { maximumFractionDigits: dg });
 const num = v => { const n = parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
 const back = (to = '#/sehat/gym', lab = 'Gym') => `<a class="back small" href="${to}">${K.I.left}${lab}</a>`;
-const CREDIT = `<p class="credit small muted">Gambar dan langkah gerakan dari <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>, lisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Gambar sudah dipotong dan dijadikan abu-abu. <a href="data/gerak-LICENSE.md" target="_blank" rel="noopener">Rincian lisensi</a>.</p>`;
+const CREDIT = `<p class="credit small muted">Gambar dan langkah gerakan dari <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>, lisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Teks diterjemahkan ke bahasa Indonesia, gambar dipotong dan dijadikan abu-abu. <a href="data/gerak-LICENSE.md" target="_blank" rel="noopener">Rincian lisensi</a>.</p>`;
 
 /* ---------- data gerakan, dimuat saat dibutuhkan ---------- */
 let loading = false;
@@ -199,7 +199,7 @@ K.A['plan-start'] = el => {
 
 /* ---------- daftar gerakan ---------- */
 const st = { q: '', g: '', a: 'semua', n: 48 };
-const match = () => (window.GERAK || []).filter(x => (!st.g || grpOf(x) === st.g) && (st.a === 'semua' || alatOf(x) === st.a) && (!st.q || (x.n + ' ' + muscles(x.p).join(' ') + ' ' + x.p.join(' ')).toLowerCase().includes(st.q)));
+const match = () => (window.GERAK || []).filter(x => (!st.g || grpOf(x) === st.g) && (st.a === 'semua' || alatOf(x) === st.a) && (!st.q || (x.n + ' ' + (x.en || '') + ' ' + muscles(x.p).join(' ') + ' ' + x.p.join(' ')).toLowerCase().includes(st.q)));
 const cards = () => {
   const m = match();
   if (!m.length) return '<p class="muted">Tidak ada gerakan yang cocok. Coba kata lain atau pilih Semua.</p>';
@@ -226,8 +226,8 @@ K.A['gk-open'] = el => {
   const sec = muscles(x.s).filter(m => !muscles(x.p).includes(m));
   K.sheet(x.n, `<div class="stack gk-sheet">${K.gkPic(x.id, true, x.n)}
     <dl class="gk-facts"><div><dt>Otot utama</dt><dd>${esc(muscles(x.p).join(', '))}</dd></div>${sec.length ? `<div><dt>Ikut bekerja</dt><dd>${esc(sec.join(', '))}</dd></div>` : ''}<div><dt>Alat</dt><dd>${esc(alatText(x.q))}</dd></div></dl>
-    ${x.st.length ? `<h3>Langkah</h3><p class="small muted">Petunjuk asli dari sumbernya, dalam bahasa Inggris.</p><ol class="gk-steps" lang="en">${x.st.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
-    ${x.tip.length ? `<h3>Tips</h3><ul class="gk-steps" lang="en">${x.tip.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+    ${x.st.length ? `<h3>Langkah</h3>${x.en && x.en !== x.n ? `<p class="small muted">Nama aslinya ${esc(x.en)}.</p>` : ''}<ol class="gk-steps">${x.st.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
+    ${x.tip.length ? `<h3>Tips</h3><ul class="gk-steps">${x.tip.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
     ${CREDIT}</div>`, '<button type="button" class="btn" data-act="close">Tutup</button>', { name: 'gerak', wide: true, focus: '.sheet__head button' });
 };
 
