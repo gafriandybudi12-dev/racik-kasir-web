@@ -207,7 +207,7 @@ K.advice = () => {
   const spare = rows.filter(r => r.s < r.b).sort((a, b) => (b.c.grp === 'mau') - (a.c.grp === 'mau') || (b.b - b.s) - (a.b - a.s));
   rows.filter(r => r.s > r.b).sort((a, b) => (b.s - b.b) - (a.s - a.b)).forEach(r => {
     const sp = spare.find(x => x.c.id !== r.c.id && x.b - x.s >= (r.s - r.b) * 0.5);
-    out.push({ lvl: 'neg', cat: r.c.id, t: `Pengeluaran ${r.c.name} sudah melewati anggaran, lewat ${K.rp(r.s - r.b)}. Masih ${left} hari sampai ${endTxt}, jadi tahan dulu belanja ${r.c.name.toLowerCase()}${sp ? ` atau ambil dari ${sp.c.name} yang masih sisa ${K.rp(sp.b - sp.s)}` : ''}.` });
+    out.push({ lvl: 'neg', cat: r.c.id, t: `Pengeluaran ${r.c.name} sudah melewati anggaran, lewat ${K.rp(r.s - r.b)}. Masih ${left} hari sampai ${endTxt}, jadi tahan dulu pengeluaran ${r.c.name.toLowerCase()}${sp ? ` atau ambil dari ${sp.c.name} yang masih sisa ${K.rp(sp.b - sp.s)}` : ''}.` });
   });
   rows.filter(r => r.s <= r.b && r.s / r.b >= 0.8 && r.s / r.b > el + 0.15).forEach(r => out.push({ lvl: 'warn', cat: r.c.id, t: `${r.c.name} sudah terpakai ${K.pct(r.s / r.b * 100)}, padahal periode baru jalan ${K.pct(el * 100)}. Supaya cukup, batasi ${K.rp((r.b - r.s) / left)} per hari.` }));
   const tb = rows.reduce((a, r) => a + r.b, 0), ts = rows.reduce((a, r) => a + r.s, 0);

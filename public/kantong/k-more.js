@@ -413,6 +413,7 @@ K.sample = () => {
     const dt = new Date(t), dow = dt.getDay(), at = h => t + h * 36e5 + Math.floor(rnd() * 50) * 6e4;
     if (dt.getDate() === (d.payday > 28 ? new Date(dt.getFullYear(), dt.getMonth() + 1, 0).getDate() : d.payday)) tx(at(9), 'in', 6500000, 'gaji', 'bca', 'Gaji');
     if (at(12) > now) continue;
+    if (dow === 1) { tx(at(7), 'move', 250000, '', 'bca', 'Isi GoPay', { to: 'gopay' }); tx(at(7.5), 'move', 100000, '', 'bca', 'Tarik tunai', { to: 'tunai' }); }
     tx(at(12), 'out', rp(15000, 38000), 'makan', pick(['gopay', 'tunai']), pick(['Nasi padang', 'Mie ayam', 'Ayam geprek', 'Soto', 'Warteg']));
     if (rnd() < 0.55) tx(at(8), 'out', rp(12000, 30000), 'transport', 'gopay', pick(['GoRide', 'GrabBike', 'Parkir dan bensin']));
     if (rnd() < 0.35) tx(at(16), 'out', rp(18000, 42000), 'makan', 'gopay', pick(['Kopi susu', 'Es teh dan camilan', 'Boba']));
