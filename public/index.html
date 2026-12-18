@@ -157,6 +157,10 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .sc-do ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
 .sc-do li { padding-bottom: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .sc .actions { margin-top: 0; }
+.sc-art { grid-column: 1 / -1; display: block; margin: calc(-1 * var(--space-xl)) calc(-1 * var(--space-xl)) calc(-1 * var(--space-md)); border-radius: 13px 13px 0 0; overflow: hidden; }
+.sc-art img { display: block; width: 100%; height: auto; }
+.sup li { overflow: hidden; }
+.sup-art { display: block; width: calc(100% + 2 * var(--space-md)); max-width: none; height: auto; margin: calc(-1 * var(--space-md)) calc(-1 * var(--space-md)) var(--space-xs); }
 .sup-wrap { grid-column: 1 / -1; margin-top: var(--space-2xl); }
 .sup-wrap h3 { font: 700 var(--text-2xl)/1.1 var(--font-display); letter-spacing: -0.02em; }
 .sup-wrap .lead a { color: var(--color-brand); font-weight: 600; text-decoration-color: var(--color-accent); }
@@ -372,6 +376,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .siap-head { position: static; }
   .sup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sc article { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--space-lg); padding: var(--space-lg); }
+  .sc-art { margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) 0; }
   .lay { left: var(--space-sm); bottom: var(--space-sm); }
   .chip + .chip { display: none; }
   .dlist { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 46%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
@@ -489,40 +494,46 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
  <div class="siap-head"><h2>Aplikasi siap pakai, <mark class="hi">Rp199 ribu.</mark></h2><p class="lead">Langsung jalan di HP, tanpa internet. Bayar sekali, garansi 1 bulan, dan dihitung kalau nanti naik ke paket Usaha.</p><a data-wa="Halo admin Racik Kasir, aplikasi siap pakai mana yang cocok untuk usaha saya?">Bingung pilih? Chat admin</a></div>
  <ol class="stack">
   <li class="sc" style="--i:0"><article>
-   <div class="sc-name"><small>Toko kelontong</small><h3>Laci Toko</h3><p><mark class="hi">Kasbon pelanggan tercatat rapi.</mark></p></div>
+   <picture class="sc-art"><source media="(max-width: 60rem)" srcset="img/app/laci-toko-m.webp" width="800" height="448"><img src="img/app/laci-toko.webp" width="1200" height="480" alt="" loading="lazy"></picture>
+   <div class="sc-name"><small>Toko kelontong</small><h3 class="visually-hidden">Laci Toko</h3><p><mark class="hi">Kasbon pelanggan tercatat rapi.</mark></p></div>
    <div class="sc-do"><ul><li>Hitung kembalian dan isi laci</li><li>Kasbon dan pelunasan</li><li>Struk cetak atau kirim WA</li></ul><div class="actions"><a class="btn" href="demo/siap/laci-toko.html" data-demo="Laci Toko" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Laci Toko Rp199 ribu">Beli lewat admin</a></div></div>
   </article></li>
   <li class="sc" style="--i:1"><article>
-   <div class="sc-name"><small>Bengkel motor dan mobil</small><h3>Kunci Bengkel</h3><p><mark class="hi">Antrian servis sampai motor diambil.</mark></p></div>
+   <picture class="sc-art"><source media="(max-width: 60rem)" srcset="img/app/kunci-bengkel-m.webp" width="800" height="448"><img src="img/app/kunci-bengkel.webp" width="1200" height="480" alt="" loading="lazy"></picture>
+   <div class="sc-name"><small>Bengkel motor dan mobil</small><h3 class="visually-hidden">Kunci Bengkel</h3><p><mark class="hi">Antrian servis sampai motor diambil.</mark></p></div>
    <div class="sc-do"><ul><li>Plat, km dan mekanik di struk</li><li>Jasa per mekanik di laporan</li><li>Pengingat ganti oli lewat WA</li></ul><div class="actions"><a class="btn" href="demo/siap/kunci-bengkel.html" data-demo="Kunci Bengkel" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Kunci Bengkel Rp199 ribu">Beli lewat admin</a></div></div>
   </article></li>
   <li class="sc" style="--i:2"><article>
-   <div class="sc-name"><small>Barang titipan</small><h3>Titip Laku</h3><p><mark class="hi">Setoran tiap penitip terhitung sendiri.</mark></p></div>
+   <picture class="sc-art"><source media="(max-width: 60rem)" srcset="img/app/titip-laku-m.webp" width="800" height="448"><img src="img/app/titip-laku.webp" width="1200" height="480" alt="" loading="lazy"></picture>
+   <div class="sc-name"><small>Barang titipan</small><h3 class="visually-hidden">Titip Laku</h3><p><mark class="hi">Setoran tiap penitip terhitung sendiri.</mark></p></div>
    <div class="sc-do"><ul><li>Daftar penitip dan barangnya</li><li>Setoran sebagian dengan nota</li><li>Laporan per penitip</li></ul><div class="actions"><a class="btn" href="demo/siap/titip-laku.html" data-demo="Titip Laku" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Titip Laku Rp199 ribu">Beli lewat admin</a></div></div>
   </article></li>
   <li class="sc" style="--i:3"><article>
-   <div class="sc-name"><small>Laundry kiloan</small><h3>Kiloan</h3><p><mark class="hi">Timbang, catat, kabari lewat WA.</mark></p></div>
+   <picture class="sc-art"><source media="(max-width: 60rem)" srcset="img/app/kiloan-m.webp" width="800" height="448"><img src="img/app/kiloan.webp" width="1200" height="480" alt="" loading="lazy"></picture>
+   <div class="sc-name"><small>Laundry kiloan</small><h3 class="visually-hidden">Kiloan</h3><p><mark class="hi">Timbang, catat, kabari lewat WA.</mark></p></div>
    <div class="sc-do"><ul><li>Harga per kilo</li><li>Bayar saat ambil</li><li>Status cucian sampai diambil</li></ul><div class="actions"><a class="btn" href="demo/siap/kiloan.html" data-demo="Kiloan" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Kiloan Rp199 ribu">Beli lewat admin</a></div></div>
   </article></li>
   <li class="sc" style="--i:4"><article>
-   <div class="sc-name"><small>Kopi keliling</small><h3>Kopi Jalan</h3><p><mark class="hi">Nama pembeli langsung di gelas.</mark></p></div>
+   <picture class="sc-art"><source media="(max-width: 60rem)" srcset="img/app/kopi-jalan-m.webp" width="800" height="448"><img src="img/app/kopi-jalan.webp" width="1200" height="480" alt="" loading="lazy"></picture>
+   <div class="sc-name"><small>Kopi keliling</small><h3 class="visually-hidden">Kopi Jalan</h3><p><mark class="hi">Nama pembeli langsung di gelas.</mark></p></div>
    <div class="sc-do"><ul><li>Pilihan suhu, gula dan ukuran</li><li>Stok gelas</li><li>Laporan per lokasi jualan</li></ul><div class="actions"><a class="btn" href="demo/siap/kopi-jalan.html" data-demo="Kopi Jalan" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Kopi Jalan Rp199 ribu">Beli lewat admin</a></div></div>
   </article></li>
   <li class="sc" style="--i:5"><article>
-   <div class="sc-name"><small>Bazaar dan car free day</small><h3>Lapak Sehari</h3><p><mark class="hi">Untung bersih setelah sewa lapak.</mark></p></div>
+   <picture class="sc-art"><source media="(max-width: 60rem)" srcset="img/app/lapak-sehari-m.webp" width="800" height="448"><img src="img/app/lapak-sehari.webp" width="1200" height="480" alt="" loading="lazy"></picture>
+   <div class="sc-name"><small>Bazaar dan car free day</small><h3 class="visually-hidden">Lapak Sehari</h3><p><mark class="hi">Untung bersih setelah sewa lapak.</mark></p></div>
    <div class="sc-do"><ul><li>Buka lapak per acara</li><li>Hitung tunai saat tutup</li><li>Sisa barang kembali ke stok</li></ul><div class="actions"><a class="btn" href="demo/siap/lapak-sehari.html" data-demo="Lapak Sehari" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya mau beli aplikasi Lapak Sehari Rp199 ribu">Beli lewat admin</a></div></div>
   </article></li>
  </ol>
  <div class="sup-wrap"><h3>Aplikasi pendukung, Rp50 ribu per aplikasi.</h3><p class="lead">Ambil kedelapannya sekaligus cukup <mark class="hi">Rp350 ribu.</mark> <a data-wa="Halo admin Racik Kasir, saya mau paket 8 aplikasi pendukung Rp350 ribu">Pesan lewat admin</a>.</p>
  <ul class="sup">
-  <li><small>Hitung modal</small><b>Modal Pas</b><span>Harga jual yang tidak bikin rugi.</span><a class="link" href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1">Coba demo</a></li>
-  <li><small>Keuangan</small><b>Dompet Dua</b><span>Tempel notifikasi bank atau e-wallet, <mark class="hi">langsung tercatat.</mark> Uang usaha dan pribadi terpisah.</span><a class="link" href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1">Coba demo</a></li>
-  <li><small>Kasbon</small><b>Buku Kasbon</b><span>Piutang dan utang sampai lunas.</span><a class="link" href="demo/siap/buku-kasbon.html" data-demo="Buku Kasbon" data-phone="1">Coba demo</a></li>
-  <li><small>Stok</small><b>Stok Gudang</b><span>Tahu kapan harus belanja lagi.</span><a class="link" href="demo/siap/stok-gudang.html" data-demo="Stok Gudang" data-phone="1">Coba demo</a></li>
-  <li><small>Nota</small><b>Nota Cepat</b><span>Nota bernomor, cetak atau kirim WA.</span><a class="link" href="demo/siap/nota-cepat.html" data-demo="Nota Cepat" data-phone="1">Coba demo</a></li>
-  <li><small>Karyawan</small><b>Absen Gaji</b><span>Absen, kasbon dan slip gaji lewat WA.</span><a class="link" href="demo/siap/absen-gaji.html" data-demo="Absen Gaji" data-phone="1">Coba demo</a></li>
-  <li><small>Antrian</small><b>Antri Yuk</b><span>Nomor antrian dipanggil dengan suara.</span><a class="link" href="demo/siap/antri-yuk.html" data-demo="Antri Yuk" data-phone="1">Coba demo</a></li>
-  <li><small>Pelanggan setia</small><b>Stempel Setia</b><span>Kartu stempel tanpa kartu kertas.</span><a class="link" href="demo/siap/stempel-setia.html" data-demo="Stempel Setia" data-phone="1">Coba demo</a></li>
+  <li><img class="sup-art" src="img/app/modal-pas-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Hitung modal</small><b class="visually-hidden">Modal Pas</b><span>Harga jual yang tidak bikin rugi.</span><a class="link" href="demo/siap/modal-pas.html" data-demo="Modal Pas" data-phone="1">Coba demo</a></li>
+  <li><img class="sup-art" src="img/app/dompet-dua-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Keuangan</small><b class="visually-hidden">Dompet Dua</b><span>Tempel notifikasi bank atau e-wallet, <mark class="hi">langsung tercatat.</mark> Uang usaha dan pribadi terpisah.</span><a class="link" href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1">Coba demo</a></li>
+  <li><img class="sup-art" src="img/app/buku-kasbon-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Kasbon</small><b class="visually-hidden">Buku Kasbon</b><span>Piutang dan utang sampai lunas.</span><a class="link" href="demo/siap/buku-kasbon.html" data-demo="Buku Kasbon" data-phone="1">Coba demo</a></li>
+  <li><img class="sup-art" src="img/app/stok-gudang-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Stok</small><b class="visually-hidden">Stok Gudang</b><span>Tahu kapan harus belanja lagi.</span><a class="link" href="demo/siap/stok-gudang.html" data-demo="Stok Gudang" data-phone="1">Coba demo</a></li>
+  <li><img class="sup-art" src="img/app/nota-cepat-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Nota</small><b class="visually-hidden">Nota Cepat</b><span>Nota bernomor, cetak atau kirim WA.</span><a class="link" href="demo/siap/nota-cepat.html" data-demo="Nota Cepat" data-phone="1">Coba demo</a></li>
+  <li><img class="sup-art" src="img/app/absen-gaji-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Karyawan</small><b class="visually-hidden">Absen Gaji</b><span>Absen, kasbon dan slip gaji lewat WA.</span><a class="link" href="demo/siap/absen-gaji.html" data-demo="Absen Gaji" data-phone="1">Coba demo</a></li>
+  <li><img class="sup-art" src="img/app/antri-yuk-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Antrian</small><b class="visually-hidden">Antri Yuk</b><span>Nomor antrian dipanggil dengan suara.</span><a class="link" href="demo/siap/antri-yuk.html" data-demo="Antri Yuk" data-phone="1">Coba demo</a></li>
+  <li><img class="sup-art" src="img/app/stempel-setia-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Pelanggan setia</small><b class="visually-hidden">Stempel Setia</b><span>Kartu stempel tanpa kartu kertas.</span><a class="link" href="demo/siap/stempel-setia.html" data-demo="Stempel Setia" data-phone="1">Coba demo</a></li>
  </ul></div>
 </div></section>
 
