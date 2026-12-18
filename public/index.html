@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Usahain, alat bisnis siap pakai untuk UMKM</title>
-<meta name="description" content="Usahain: alat bisnis dan keuangan dalam tiga lini. Kasir dan pembukuan usaha, keuangan pribadi, dan pantau saham yang segera hadir. Aplikasi siap pakai mulai Rp199 ribu, coba demonya gratis.">
+<meta name="description" content="Usahain: alat bisnis dan keuangan dalam tiga lini. Kasir dan pembukuan usaha, keuangan pribadi, dan pantau harga kripto dengan alarm Telegram. Aplikasi siap pakai mulai Rp199 ribu, coba demonya gratis.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -24,6 +24,7 @@
 /* Hallmark · fourth pass by request (stack, overlay, highlighted text): seven ready-made apps as cards that stack on scroll with position sticky, two fact cards laid over each hero picture, a marker highlight on the key words of each head; demos open in a phone-sized pop-up */
 /* Hallmark · fifth pass by request: package demo screenshots with a chat-admin button (the demos themselves are sent by WhatsApp, not linked), and a spec comparison table of Pas, Usaha and Lengkap with the pay-once and server-setup points */
 /* Hallmark · seventh pass by request: three product lines like a big-brand store (Usaha, Keuangan pribadi, Saham); a category row under the hero, a line header over the business tools, and two new line sections; only Dompet Dua is for sale in the second line, the rest and the whole third line are marked coming soon with no price */
+/* Hallmark · eighth pass by request: Keuangan pribadi cards gain demos for Atur Budget and Hitung Bunga (no prices yet); the Saham line now shows the crypto tracker (kripto/, an app screen with sample data until the bot worker is live) and the Telegram alarm as coming soon */
 /* Hallmark · dismissed 41 · accent-ink only sets text on the cream paper; the orange promo band sets its text in ink */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -556,8 +557,8 @@ section.lini + section { border-top: 0; }
  <div class="cat-head"><h2 id="kategori-h">Pilih lini, <mark class="hi">ambil alatnya.</mark></h2><p>Tiap alat dijual terpisah, harganya ramah.</p></div>
  <ul class="cats">
   <li><a class="tile" href="#usaha"><span class="tile-art"><img src="img/app/laci-toko-m.webp" width="800" height="448" alt="" loading="lazy"></span><div class="tile-tx"><h3>Usaha</h3><p>Kasir, hitung modal, kasbon, stok, nota dan gaji.</p><span class="st">14 alat tersedia</span></div></a></li>
-  <li><a class="tile" href="#pribadi"><span class="tile-art"><img src="img/app/dompet-dua-m-sm.webp" width="480" height="269" alt="" loading="lazy"></span><div class="tile-tx"><h3>Keuangan pribadi</h3><p>Catat uang, atur budget, hitung bunga.</p><span class="st">Dompet Dua tersedia, dua lagi segera hadir</span></div></a></li>
-  <li><a class="tile" href="#saham"><span class="tile-art tile-art--dark" aria-hidden="true">Segera hadir</span><div class="tile-tx"><h3>Saham</h3><p>Kabar harga turun, indikator teknikal, bid dan ask.</p><span class="st">Segera hadir</span></div></a></li>
+  <li><a class="tile" href="#pribadi"><span class="tile-art"><img src="img/app/dompet-dua-m-sm.webp" width="480" height="269" alt="" loading="lazy"></span><div class="tile-tx"><h3>Keuangan pribadi</h3><p>Catat uang, atur budget, hitung bunga.</p><span class="st">Dompet Dua tersedia, dua lagi bisa dicoba</span></div></a></li>
+  <li><a class="tile" href="#saham"><span class="tile-art tile-art--dark" aria-hidden="true">Kripto</span><div class="tile-tx"><h3>Saham</h3><p>Harga kripto, alarm Telegram, indikator, bid dan ask.</p><span class="st">Pelacak kripto bisa dicoba</span></div></a></li>
  </ul>
 </div></section>
 
@@ -792,20 +793,20 @@ section.lini + section { border-top: 0; }
  <div class="head"><h2 id="pribadi-h">Keuangan pribadi, <mark class="hi">rapi tanpa ribet.</mark></h2><p class="lead">Untuk uangmu sendiri, bukan cuma uang toko.</p></div>
  <ul class="sup trio">
   <li><img class="sup-art" src="img/app/dompet-dua-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Catat uang</small><b class="visually-hidden">Dompet Dua</b><span>Tempel notifikasi bank atau e-wallet, <mark class="hi">langsung tercatat.</mark></span><div class="actions"><a class="btn" href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Usahain, saya mau tanya aplikasi Dompet Dua untuk keuangan pribadi">Tanya admin</a></div></li>
-  <li><small>Atur budget</small><b>Pos anggaran bulanan</b><span>Bagi gaji ke makan, tabungan dan cicilan, lalu lihat sisanya.</span><p class="soon">Segera hadir</p></li>
-  <li><small>Hitung bunga</small><b>Kalkulator bunga</b><span>Bunga tabungan, deposito dan cicilan, dihitung per bulan.</span><p class="soon">Segera hadir</p></li>
+  <li><small>Atur budget</small><b>Pos anggaran bulanan</b><span>Bagi gaji ke kebutuhan, keinginan dan tabungan, lalu lihat <mark class="hi">jatah harianmu.</mark></span><div class="actions"><a class="btn" href="demo/siap/atur-budget.html" data-demo="Atur Budget" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Usahain, saya mau tanya aplikasi Atur Budget">Tanya admin</a></div></li>
+  <li><small>Hitung bunga</small><b>Kalkulator bunga</b><span>Tabungan, cicilan, dan <mark class="hi">bunga asli pinjaman</mark> per hari, bulan dan tahun.</span><div class="actions"><a class="btn" href="demo/siap/hitung-bunga.html" data-demo="Hitung Bunga" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Usahain, saya mau tanya aplikasi Hitung Bunga">Tanya admin</a></div></li>
  </ul>
 </div></section>
 
 <section class="saham" id="saham" aria-labelledby="saham-h"><div class="container">
- <div class="head"><h2 id="saham-h">Pantau saham, dikabari saat harga turun.</h2><p class="lead">Bot dan pelacak saham sedang kami siapkan. Belum dijual.</p></div>
+ <div class="head"><h2 id="saham-h">Pantau kripto, dikabari saat harga turun.</h2><p class="lead">Harga kripto dalam rupiah dari Indodax, langsung ke Telegram-mu.</p></div>
  <ul class="saham-list">
-  <li><b>Kabar harga turun</b><span>Pasang batas harga, dapat pesan saat saham menyentuhnya.</span><p class="soon">Segera hadir</p></li>
-  <li><b>Indikator teknikal</b><span>Indikator yang biasa dipakai, di satu layar.</span><p class="soon">Segera hadir</p></li>
-  <li><b>Bid dan ask</b><span>Lihat antrean beli dan jual.</span><p class="soon">Segera hadir</p></li>
+  <li><b>Alarm harga di Telegram</b><span>Ketik /alarm btc turun 5%, bot mengabari saat harga menyentuhnya.</span><p class="soon">Segera hadir</p></li>
+  <li><b>Indikator teknikal</b><span>RSI, EMA, MACD dan Bollinger, dibaca dalam kalimat biasa.</span></li>
+  <li><b>Bid dan ask</b><span>Antrean beli dan jual, selisih harga, dan sisi mana yang lebih tebal.</span></li>
  </ul>
- <div class="actions"><a class="btn btn--quiet" data-wa="Halo admin Usahain, kabari saya saat bot dan pelacak saham Usahain rilis">Kabari saya saat rilis</a></div>
- <p class="note">Alat bantu pantau, bukan saran beli atau jual saham.</p>
+ <div class="actions"><a class="btn btn--quiet" href="kripto/">Coba pelacaknya</a><a class="btn btn--quiet" data-wa="Halo admin Usahain, kabari saya saat bot kripto Usahain di Telegram rilis">Kabari saya saat bot rilis</a></div>
+ <p class="note">Alat bantu pantau yang hanya membaca data, bukan saran beli atau jual. Bot tidak bisa membeli, menjual atau masuk ke akun Indodax-mu.</p>
 </div></section>
 
 <section id="faq"><div class="container faq">

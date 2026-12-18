@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelacak kripto Usahain</title>
+<meta name="description" content="Pantau harga kripto dalam rupiah dari Indodax: grafik, RSI, EMA, MACD, Bollinger, dan antrean bid ask. Alat bantu pantau, bukan saran beli atau jual.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="kripto.css">
+</head>
+<body>
+<header class="bar"><div class="bar__in">
+ <a class="mark" href="../">usahain</a><span class="bar__title">Pelacak kripto</span>
+ <div class="bar__end"><a class="btn btn--quiet" href="../#saham">Tentang bot</a></div>
+</div></header>
+<div class="demo-note" id="demoNote" hidden><p id="demoText">Ini data contoh untuk mencoba tampilan, bukan harga sekarang.</p></div>
+
+<main class="wrap">
+ <noscript><div class="state"><h2>Halaman ini perlu JavaScript</h2><p>Grafik dan antrean harga dihitung di browser. Nyalakan JavaScript lalu muat ulang.</p></div></noscript>
+ <form class="toolbar" id="controls" onsubmit="return false">
+  <label class="field"><span>Koin</span><select id="coin" name="koin"></select></label>
+  <fieldset class="seg"><legend>Rentang candle</legend><div class="seg__row" id="tfs"></div></fieldset>
+  <button class="btn btn--quiet" type="button" id="reload">Muat ulang</button>
+ </form>
+
+ <div id="view">
+  <section class="quote" aria-live="polite" id="quote"><div class="skel" style="width:280px;height:48px"></div></section>
+  <div class="grid">
+   <section class="panel" aria-labelledby="chart-h">
+    <h2 id="chart-h">Grafik harga</h2>
+    <p class="readout num" id="readout"></p>
+    <div class="chart" id="chart"><div class="skel skel--chart"></div></div>
+    <ul class="legend"><li class="lg-20"><i></i><span>EMA20</span></li><li class="lg-50"><i></i><span>EMA50</span></li><li class="lg-bb"><i></i><span>Pita Bollinger</span></li></ul>
+    <h3 class="rsi-h">RSI 14, garis tipis di 30 dan 70</h3>
+    <div class="chart" id="rsi"></div>
+   </section>
+   <div class="side">
+    <section class="panel" aria-labelledby="book-h">
+     <h2 id="book-h">Antrean bid dan ask</h2>
+     <div id="book"><div class="skel skel--rows"></div></div>
+    </section>
+    <section class="panel" aria-labelledby="read-h">
+     <h2 id="read-h">Bacaan indikator</h2>
+     <div id="reads"></div>
+    </section>
+   </div>
+  </div>
+ </div>
+
+ <section class="alarm panel" aria-labelledby="alarm-h">
+  <h2 id="alarm-h">Alarm harga lewat Telegram</h2>
+  <p class="hint">Atur di sini, lalu kirim perintahnya ke bot Usahain di Telegram. Bot memeriksa harga tiap menit dan mengabari saat target tersentuh.</p>
+  <form id="alarm" style="margin-top:var(--space-md)">
+   <div class="row">
+    <label class="field"><span>Arah</span><select id="dir"><option value="turun">Turun ke</option><option value="naik">Naik ke</option></select></label>
+    <label class="field"><span>Target (Rp atau %)</span><input type="text" id="target" inputmode="decimal" value="5%" aria-describedby="targetHelp"></label>
+   </div>
+   <p class="hint" id="targetHelp">Contoh: 5%, 950jt, 1,5m atau 1.500.000.000</p>
+   <div class="cmd"><code id="cmd" class="num">/alarm btc turun 5%</code><button class="btn" type="button" id="copy">Salin</button></div>
+   <p class="hint" id="cmdNote" role="status"></p>
+  </form>
+ </section>
+</main>
+<footer class="foot"><p>Data harga dari Indodax. Alat bantu pantau ini hanya membaca data, bukan saran beli atau jual. Keputusan dan risiko ada di tanganmu.</p></footer>
+<script src="kripto.js"></script>
+</body>
+</html>
