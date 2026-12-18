@@ -73,7 +73,7 @@ main:focus { outline: none; }
   .nav a { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: var(--space-3xs); padding: 0 var(--space-3xs); border-radius: var(--radius-ctl); font-size: 0.75rem; }
   .nav a[aria-current="page"] { background: transparent; color: var(--c-ink); font-weight: 700; }
   .nav a[aria-current="page"] svg { color: var(--c-accent-ink); }
-  .bar__new { display: none; }
+  .bar__acts .bar__new { display: none; }
   main { padding-bottom: calc(var(--tab-h) + 96px + env(safe-area-inset-bottom)); }
   .fab { display: inline-flex; position: fixed; z-index: var(--z-sticky); right: 16px; bottom: calc(var(--tab-h) + 14px + env(safe-area-inset-bottom)); align-items: center; gap: var(--space-xs); min-height: 52px; padding: 0 20px 0 var(--space-md); border-radius: var(--radius-pill); border: 0; background: var(--c-accent); color: var(--c-on-accent); font-weight: 700; transition: transform var(--dur-micro) var(--ease-out); }
   .fab:active { transform: scale(0.97); }
@@ -680,7 +680,9 @@ body { background: radial-gradient(48rem 36rem at 8% -6%, var(--c-glow-a), trans
 .tile::before, .block::before, .stat::before, .hub2__a::before, .sheet::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(160deg, var(--c-glass-sheen), transparent 42%); pointer-events: none; }
 .tile--money { background: color-mix(in oklab, var(--c-ink) 90%, transparent); border-color: color-mix(in oklab, var(--c-bg) 16%, transparent); }
 .tile--money::before { background: linear-gradient(160deg, color-mix(in oklab, var(--c-bg) 14%, transparent), transparent 45%); }
-.bar { background: color-mix(in oklab, var(--c-bg) 55%, transparent); -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); }
+/* Kaca di header lewat ::before. Blur langsung di .bar membuat menu bawah (position: fixed di dalamnya) ikut menempel ke header. */
+.bar { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in oklab, var(--c-bg) 55%, transparent); -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); }
 @media (max-width: 59.99rem) {
   #shell[data-mode="app"] .nav { background: color-mix(in oklab, var(--c-bg) 50%, transparent); -webkit-backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); backdrop-filter: blur(var(--blur)) saturate(var(--glass-sat, 160%)); box-shadow: inset 0 1px 0 var(--c-glass-hi); }
   #shell[data-mode="app"] .nav__ind { border-radius: var(--radius-pill); background: var(--c-tile); box-shadow: inset 0 1px 0 var(--c-glass-hi), 0 6px 18px -10px var(--c-glass-shadow); }
