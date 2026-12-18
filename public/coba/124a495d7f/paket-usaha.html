@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id" data-pkg="usaha"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow"><meta name="description" content="Demo aplikasi kasir Paket Usaha dari Racik Kasir dengan data contoh."><title>Demo Paket Usaha | Racik Kasir</title>
-<style>/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (shared with Racik Lite, by request: one brand system) · accent per demo: amber for Paket Usaha, delima red for Paket Lengkap
+<meta name="robots" content="noindex, nofollow"><meta name="description" content="Demo aplikasi kasir Paket Usaha dari Usahain dengan data contoh."><title>Demo Paket Usaha | Usahain</title>
+<style>/* Hallmark · shape: app screen · genre: modern-minimal · theme: Dose (shared with Usahain apps, by request: one brand system) · accent per demo: amber for Paket Usaha, delima red for Paket Lengkap
  * nav: top bar with a device switch + sidebar (collapses to a top scroller under 60rem; bottom bar on the owner phone) · signature: one shop seen from two seats, the cashier tablet and the owner's phone, fed by the same sales · states: empty, locked, denied, full · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V3 · weakest: V, a working back office is plain on purpose; colour is kept for the primary action, selection and warnings */
 /* answered: fonts embedded as base64 woff2 so the demo works with no internet */
@@ -453,7 +453,7 @@ lengkap: {
 }
 };
 
-window.PKG = 'usaha';</script><script>/* Racik Kasir · demo Paket Usaha dan Paket Lengkap. Semua data contoh, disimpan di memori saja. */
+window.PKG = 'usaha';</script><script>/* Usahain · demo Paket Usaha dan Paket Lengkap. Semua data contoh, disimpan di memori saja. */
 (() => {
 const SH = window.SHOPS[window.PKG], LK = SH.pkg === 'lengkap', D = document;
 const $ = (s, e = D) => e.querySelector(s);
@@ -587,7 +587,7 @@ function shell() {
       <button type="button" class="pkg" data-act="pkg">${esc(SH.pkgName)}</button>
     </div>
   </header>
-  <p class="note">Contoh aplikasi ${esc(SH.pkgName)} dari Racik Kasir. Semua nama dan angka di sini fiktif, dan perubahan hilang saat halaman dimuat ulang.</p>
+  <p class="note">Contoh aplikasi ${esc(SH.pkgName)} dari Usahain. Semua nama dan angka di sini fiktif, dan perubahan hilang saat halaman dimuat ulang.</p>
   <div class="body"><nav class="side" id="nav" aria-label="Menu"></nav><main class="main" id="main" tabindex="-1"></main></div>
   </div><div class="scrim" id="sheet" hidden></div><div class="toasts" id="toasts" aria-live="polite"></div>`;
 }
@@ -625,8 +625,8 @@ const tabs = (key, list) => `<div class="tabs" role="tablist">${list.map(([k, l]
 const V = {};
 V.denied = v => `${head(LABEL[v])}<div class="empty"><div>${ic('lock', 'ic big')}</div><h2>Hanya untuk ${PERM[v].join(' dan ')}</h2><p>${esc(me().name)} masuk sebagai ${esc(me().role)}. Pemilik mengatur siapa boleh membuka menu ini di halaman Admin.</p><button type="button" class="btn" data-act="as-owner">Masuk sebagai pemilik</button></div>`;
 V.lockPesan = () => `${head('Pesan masuk')}<div class="empty"><div>${ic('lock', 'ic big')}</div><h2>Ada di Paket Lengkap</h2>
-  <p>Pesanan dari WhatsApp Bisnis, Instagram dan Facebook masuk ke satu kotak, dibaca otomatis jadi daftar pesanan, lalu dibalas dari kasir. Katalog menu juga tampil di WA dan Instagram. Tim Racik Kasir membantu menyambungkannya.</p>
-  <a class="btn" href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent('Halo admin Racik Kasir, saya sudah coba demo Paket Usaha. Mau tanya soal Paket Lengkap.')}" target="_blank" rel="noopener">${ic('wa')}Tanya Paket Lengkap ke admin</a></div>`;
+  <p>Pesanan dari WhatsApp Bisnis, Instagram dan Facebook masuk ke satu kotak, dibaca otomatis jadi daftar pesanan, lalu dibalas dari kasir. Katalog menu juga tampil di WA dan Instagram. Tim Usahain membantu menyambungkannya.</p>
+  <a class="btn" href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent('Halo admin Usahain, saya sudah coba demo Paket Usaha. Mau tanya soal Paket Lengkap.')}" target="_blank" rel="noopener">${ic('wa')}Tanya Paket Lengkap ke admin</a></div>`;
 
 /* ---------- kasir ---------- */
 function tiles() {
@@ -703,7 +703,7 @@ function incoming() {
 const stLabel = { baru: 'Baru', kasir: 'Di kasir', lunas: 'Dibayar', balas: 'Dibalas' };
 V.pesan = () => {
   const x = `<button type="button" class="btn alt" data-act="sim">Coba pesan masuk</button>`;
-  const conn = `<div class="conn">${['wa', 'ig', 'fb'].map(c => `<span>${ic(c)}${CH[c]}<b>Tersambung</b></span>`).join('')}<small>Disambungkan dan diatur oleh tim Racik Kasir saat pemasangan.</small></div>`;
+  const conn = `<div class="conn">${['wa', 'ig', 'fb'].map(c => `<span>${ic(c)}${CH[c]}<b>Tersambung</b></span>`).join('')}<small>Disambungkan dan diatur oleh tim Usahain saat pemasangan.</small></div>`;
   return `${head('Pesan masuk', x, 'Chat pesanan dari WhatsApp Bisnis, Instagram dan Facebook di satu tempat.')}${conn}
   ${tabs('msgTab', [['kotak', 'Kotak pesan'], ['katalog', 'Katalog WA dan Instagram'], ['otomatis', 'Balasan otomatis']])}
   ${S.msgTab === 'kotak' ? inbox() : S.msgTab === 'katalog' ? katalog() : autoReply()}`;
@@ -893,12 +893,12 @@ V.ringkasan = () => {
 
 /* ---------- isi paket ---------- */
 function pkgSheet() {
-  const base = ['Kasir dengan struk cetak dan struk WA', 'Stok bahan baku per resep', 'Saran order ke supplier', 'Nota pembelian', 'Opname stok', 'Laporan penjualan, stok dan laba rugi', 'Margin per produk dalam persen', 'Keuangan usaha dan pribadi', 'Pelanggan dengan WA satu ketukan', 'Banyak admin dengan hak akses', 'Aplikasi pemilik di HP', 'Server dipasangkan tim Racik Kasir, jadi bisa dipakai di beberapa perangkat'];
-  const plus = ['Pesan WhatsApp Bisnis, Instagram dan Facebook di satu kotak', 'Pesanan dari chat dibaca otomatis jadi daftar pesanan', 'Katalog menu tampil di WhatsApp dan Instagram', 'Balasan otomatis', 'Disambungkan dan diatur tim Racik Kasir'];
+  const base = ['Kasir dengan struk cetak dan struk WA', 'Stok bahan baku per resep', 'Saran order ke supplier', 'Nota pembelian', 'Opname stok', 'Laporan penjualan, stok dan laba rugi', 'Margin per produk dalam persen', 'Keuangan usaha dan pribadi', 'Pelanggan dengan WA satu ketukan', 'Banyak admin dengan hak akses', 'Aplikasi pemilik di HP', 'Server dipasangkan tim Usahain, jadi bisa dipakai di beberapa perangkat'];
+  const plus = ['Pesan WhatsApp Bisnis, Instagram dan Facebook di satu kotak', 'Pesanan dari chat dibaca otomatis jadi daftar pesanan', 'Katalog menu tampil di WhatsApp dan Instagram', 'Balasan otomatis', 'Disambungkan dan diatur tim Usahain'];
   sheet(`${X(SH.pkgName + ', ' + SH.price + ' sekali bayar')}<ul class="feat">${base.map(f => `<li>${ic('check', 'ic yes')}${esc(f)}</li>`).join('')}</ul>
   <h2 class="h3">${LK ? 'Tambahan di Paket Lengkap' : 'Tambahan kalau naik ke Paket Lengkap'}</h2><ul class="feat">${plus.map(f => `<li>${LK ? ic('check', 'ic yes') : ic('lock', 'ic lk')}${esc(f)}</li>`).join('')}</ul>
-  <p class="muted">Bayar sekali, tanpa biaya langganan bulanan dari Racik Kasir. Garansi perbaikan 1 bulan.</p>
-  <a class="btn w" href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(`Halo admin Racik Kasir, saya sudah coba demo ${SH.pkgName}. Mau tanya lebih lanjut.`)}" target="_blank" rel="noopener">${ic('wa')}Tanya admin soal ${esc(SH.pkgName)}</a>`);
+  <p class="muted">Bayar sekali, tanpa biaya langganan bulanan dari Usahain. Garansi perbaikan 1 bulan.</p>
+  <a class="btn w" href="https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(`Halo admin Usahain, saya sudah coba demo ${SH.pkgName}. Mau tanya lebih lanjut.`)}" target="_blank" rel="noopener">${ic('wa')}Tanya admin soal ${esc(SH.pkgName)}</a>`);
 }
 
 /* ---------- events ---------- */

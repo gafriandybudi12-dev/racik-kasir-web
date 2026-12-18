@@ -451,7 +451,7 @@ const TL = {
 
 </script>
 <script>
-/* Racik Lite core: shared by every ready-made app. Offline, data in localStorage. */
+/* Usahain core: shared by every ready-made app. Offline, data in localStorage. */
 (function () {
 'use strict';
 const A = window.APP, D = document;
@@ -817,7 +817,7 @@ Set_.view = () => {
   ${d.lastBackup ? `<p class="small muted" style="margin-top:var(--space-xs)">Terakhir dicadangkan ${dstr(d.lastBackup)}.</p>` : `<p class="note note--warn small" style="margin-top:var(--space-sm)">Data belum pernah dicadangkan.</p>`}
   <h2 style="margin:var(--space-lg) 0 var(--space-sm)">Aktivasi</h2>${activated() ? `<p>Aktif atas nama <strong>${esc(d.shop.name)}</strong>.</p>` : `<p class="muted small" style="margin-bottom:var(--space-sm)">${A.trialNote ? esc(A.trialNote()) : `Versi coba bisa mencatat ${TRIAL} transaksi. Sudah dipakai ${Math.min(d.sales.length, TRIAL)}.`}</p><button type="button" class="btn" data-act="activate">Masukkan kode aktivasi</button>`}
   <h2 style="margin:var(--space-lg) 0 var(--space-sm)">Mulai dari nol</h2><p class="muted small" style="margin-bottom:var(--space-sm)">Menghapus semua data di perangkat ini. Cadangkan dulu.</p><button type="button" class="btn btn--danger" data-act="wipe">Hapus semua data</button>
-  <p class="small muted" style="margin-top:var(--space-lg)">${esc(A.name)} versi ${esc(A.version || '1.0')} oleh Racik Kasir.</p></section></div>`;
+  <p class="small muted" style="margin-top:var(--space-lg)">${esc(A.name)} versi ${esc(A.version || '1.0')} oleh Usahain.</p></section></div>`;
 };
 Set_.save = () => {
   const f = formData($('#shopf')); if (!f.name) return invalid('name', 'Nama wajib diisi.');
