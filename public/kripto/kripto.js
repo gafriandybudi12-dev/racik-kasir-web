@@ -1,7 +1,7 @@
 /* Pelacak kripto Usahain. Membaca data dari server bot (API). Selama API belum diisi, halaman memakai data contoh. */
 (function () {
   'use strict';
-  const API = ''; // isi dengan alamat worker bot, misal https://usahain-kripto.xxx.workers.dev
+  const API = 'https://usahain-kripto.gafriandybudi12.workers.dev'; // server bot Usahain Kripto di Cloudflare
   const TFS = [['15m', '15m', 900], ['1j', '1 jam', 3600], ['4j', '4 jam', 14400], ['harian', 'Harian', 86400], ['mingguan', 'Mingguan', 604800]];
   const SAMPLE = { btc: 1.6e9, eth: 6.0e7, sol: 3.1e6, bnb: 1.05e7, xrp: 3.6e4, doge: 5.2e3, ada: 1.3e4, usdt: 1.63e4 };
   const $ = (id) => document.getElementById(id);
