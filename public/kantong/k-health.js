@@ -95,7 +95,7 @@ K.heat = () => {
   for (let i = 0; i < n; i++) {
     const t = +new Date(y, 0, 1 + i), col = Math.floor((i + off) / 7), row = (i + off) % 7, k = K.day(t);
     const lv = t > today ? -1 : K.dayScore(k); if (lv > 0) filled++;
-    cells += `<rect class="${lv < 0 ? 'hx' : 'h' + lv}" x="${col * S}" y="${top + row * S}" width="10" height="10" rx="2.5"/>`;
+    cells += `<rect class="${lv < 0 ? 'hx' : 'h' + lv}" style="--c:${col}" x="${col * S}" y="${top + row * S}" width="10" height="10" rx="2.5"/>`;
     const mo = new Date(t).getMonth(); if (mo !== lastM && row === 0 || (mo !== lastM && i === 0)) { labs += `<text class="heat__m" x="${col * S}" y="10">${esc(K.dfmt(t, { month: 'short' }))}</text>`; lastM = mo; }
   }
   const days = Math.round((today - t0) / K.DAY) + 1;
@@ -127,7 +127,7 @@ K.V.beranda = () => {
 
     <section class="tile tile--money" aria-labelledby="t-uang">
       <h2 id="t-uang" class="tile__h">${K.I.tunai}${a.rest >= 0 ? 'Masih aman dipakai hari ini' : 'Hari ini sudah lewat jatah'}</h2>
-      <p class="hero-card__fig num${a.rest < 0 ? ' neg' : ''}">${K.rp(Math.abs(a.rest))}</p>
+      <p class="hero-card__fig num${a.rest < 0 ? ' neg' : ''}" data-v="${Math.abs(Math.round(a.rest))}">${K.rp(Math.abs(a.rest))}</p>
       <div class="meter" role="img" aria-label="Terpakai hari ini ${K.pct(used * 100)} dari jatah"><span style="transform:scaleX(${used.toFixed(3)})"></span></div>
       <p class="tile__sub">Jatah harian <strong class="num">${K.rp(a.daily)}</strong> sampai ${esc(endTxt)}, ${a.left} hari lagi. Hari ini terpakai <span class="num">${K.rp(a.todaySpend)}</span>.</p>
       <p class="small muted">${a.how === 'anggaran' ? 'Dihitung dari sisa anggaranmu.' : `Dihitung dari saldo dompet${a.bills ? `, sudah dikurangi tagihan ${K.rp(a.bills)} sebelum gajian` : ''}.`}</p>

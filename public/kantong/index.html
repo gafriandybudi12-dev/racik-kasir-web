@@ -44,12 +44,14 @@
 <script src="k-parse.js"></script>
 <script src="k-health.js"></script>
 <script src="k-more.js"></script>
+<script src="k-motion.js"></script>
 <script>
   (function () {
     var icon = { beranda: 'beranda', transaksi: 'daftar', anggaran: 'anggaran', sehat: 'sehat', lainnya: 'lainnya' };
     document.querySelectorAll('.nav a').forEach(function (a) { a.insertAdjacentHTML('afterbegin', K.I[icon[a.dataset.tab]] || ''); });
     document.querySelector('.fab__i').outerHTML = K.I.plus;
     document.querySelector('.bar__new').insertAdjacentHTML('afterbegin', K.I.plus);
+    K.navInd();
     K.boot();
   })();
 </script>

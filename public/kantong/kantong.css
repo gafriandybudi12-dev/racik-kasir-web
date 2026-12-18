@@ -1,4 +1,4 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand (Usahain lime on a dark frosted-glass night, plum and rose glows, with a light mode) · screen: personal finance and health tracker with a left sidebar, a Hari ini bento of a year of days, money, sleep gauge, water glass, movement, habits, streak medals, vitamins and a one-line journal over the period's money · states: setup, locked, empty, filled, error · signature: the daily allowance figure, what is still safe to spend today until payday · v2.0.0 */
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand (Usahain lime on a dark frosted-glass night, plum and rose glows, with a light mode) · screen: personal finance and health tracker with a left sidebar, a Hari ini bento of a year of days, money, sleep gauge, water glass, movement, habits, streak medals, vitamins and a one-line journal over the period's money · states: setup, locked, empty, filled, error · signature: the daily allowance figure, what is still safe to spend today until payday · v2.0.0 · motion: pages slide in the swipe or tab direction, a sliding menu marker, a small pop on the pressed control, water and sleep move to their new value, all off under reduced motion */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, ten tiles on one screen is dense on a phone, so it stacks to one column and the money tile stays first after the year */
 /* Hallmark · dismissed 29 · the owner asked for frosted glass tiles like his reference, they sit over two soft glows and never photos, and muted text on the darkest tile stays above 7:1 */
 /* Hallmark · dismissed F7 · the pill radius sits only on nav links, the floating Catat button and segmented controls, all of which are controls */
@@ -482,8 +482,39 @@ button.chip { padding: 0 var(--space-sm); }
 [data-theme="dark"] .toast { background: var(--c-sheet); color: var(--c-ink); border: var(--rule) solid var(--c-line-2); }
 [data-theme="dark"] .toast .link { color: var(--c-accent-ink); }
 
+/* ---------- gerak: pindah halaman, penanda menu, reaksi tekan ---------- */
+.nav { position: relative; }
+.nav a { position: relative; z-index: 1; }
+.nav__ind { display: none; }
+#shell[data-mode="app"] .nav__ind { display: block; position: absolute; z-index: 0; pointer-events: none; border-radius: var(--radius-ctl); background: var(--c-sunk); transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-micro) var(--ease-out); }
+.nav[data-ind="off"] .nav__ind { opacity: 0; }
+@media (min-width: 60rem) {
+  #shell[data-mode="app"] .nav__ind { left: 0; right: 0; top: 0; height: 44px; box-shadow: inset 3px 0 0 var(--c-accent); transform: translateY(calc(var(--ix, 0) * (44px + var(--space-3xs)))); }
+  #shell[data-mode="app"] .nav:has(.nav__ind) a[aria-current="page"] { background: transparent; box-shadow: none; }
+}
+@media (max-width: 59.99rem) {
+  #shell[data-mode="app"] .nav__ind { left: var(--space-xs); top: var(--space-xs); width: calc((100% - 2 * var(--space-xs)) / var(--n, 5)); height: calc(var(--tab-h) - 2 * var(--space-xs)); transform: translateX(calc(var(--ix, 0) * 100%)); }
+}
+main[data-enter] > :not(.bento), main[data-enter] .bento > .tile { animation: k-in var(--dur-in, 460ms) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 45ms); }
+main[data-enter="next"] { --from: translateX(28px); }
+main[data-enter="prev"] { --from: translateX(-28px); }
+main[data-enter="in"] { --from: translateY(12px); }
+main[data-enter] .heat__g rect { transform-box: fill-box; transform-origin: center; animation: k-dot 360ms var(--ease-out) both; animation-delay: calc(200ms + var(--c, 0) * 8ms); }
+.is-hit { animation: k-hit 340ms var(--ease-out); }
+.tile { transition: border-color var(--dur-micro) var(--ease-out); }
+@media (hover: hover) { .tile:hover { border-color: var(--c-line-2); } }
+.tick:active, .done-pill:active, .icon-btn:active { scale: 0.94; }
+@media (max-width: 40rem) { .layer .sheet { animation: k-up var(--dur-short) var(--ease-out); } }
+@keyframes k-in { from { transform: var(--from, translateY(12px)); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes k-dot { from { transform: scale(0.2); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes k-hit { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes k-up { from { transform: translateY(100%); } to { transform: none; } }
+
 /* ---------- gerak dikurangi ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
   .btn:active, .fab:active { transform: none; }
+  .tick:active, .done-pill:active, .icon-btn:active { scale: none; }
+  main[data-enter] > *, main[data-enter] .bento > .tile, main[data-enter] .heat__g rect, .is-hit { animation: none !important; }
+  #shell[data-mode="app"] .nav__ind { transition: none; }
 }
