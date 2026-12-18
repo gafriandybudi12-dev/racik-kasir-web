@@ -21,6 +21,7 @@
 /* Hallmark · one reveal: cards fade up once as they enter, visible by default and off under reduced motion; dialogs and the promo card are the pop-up layers the owner asked for */
 /* Hallmark · waive 38iii · the owner asked for highlighted text in their own words (stack, overlay, highlighted text) · a marker band under the key words of each head, one treatment everywhere, not a coloured word */
 /* Hallmark · fourth pass by request (stack, overlay, highlighted text): seven ready-made apps as cards that stack on scroll with position sticky, two fact cards laid over each hero picture, a marker highlight on the key words of each head; demos open in a phone-sized pop-up */
+/* Hallmark · fifth pass by request: package demo screenshots with a chat-admin button (the demos themselves are sent by WhatsApp, not linked), and a spec comparison table of Pas, Usaha and Lengkap with the pay-once and server-setup points */
 /* Hallmark · dismissed 41 · accent-ink only sets text on the cream paper; the orange promo band sets its text in ink */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -65,7 +66,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .banner a:active { color: var(--color-paper-3); }
 .bar { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .bar .container { display: flex; align-items: center; gap: var(--space-xl); height: var(--nav-h); }
-.logo { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; color: var(--color-ink); font: 700 var(--text-lg)/1 var(--font-display); }
+.logo { display: inline-flex; align-items: center; gap: var(--space-xs); text-decoration: none; color: var(--color-ink); font: 700 var(--text-lg)/1 var(--font-display); white-space: nowrap; }
 .logo:active { opacity: 0.8; }
 .logo svg { width: 32px; height: 32px; }
 .lg-bg { fill: var(--color-brand); } .lg-paper { fill: var(--color-cream); } .lg-line { fill: var(--color-brand); } .lg-dot { fill: var(--color-accent); stroke: var(--color-brand); } .lg-wave { stroke: var(--color-paper); }
@@ -243,21 +244,48 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .tags { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .tags li { padding: var(--space-xs) var(--space-md); border-radius: var(--radius-card); border: 1px solid var(--color-rule); background: var(--color-paper); font-size: var(--text-sm); }
 
-/* prices */
-.prices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--rule-hair) solid var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.pr { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl) var(--space-lg); }
-.pr + .pr { border-left: var(--rule-hair) solid var(--color-rule); }
-.pr.hot { background: var(--color-paper-2); }
-.pr .pick { font-size: var(--text-sm); font-weight: 600; color: var(--color-accent-ink); }
-.pr h3 { font-family: var(--font-display); font-weight: 500; font-size: var(--text-2xl); }
-.was { color: var(--color-muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
-.now { font: 500 var(--text-2xl)/1.05 var(--font-display); font-variant-numeric: tabular-nums; color: var(--color-ink); }
-.now small { display: block; margin-top: var(--space-2xs); font: 400 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); }
+/* comparison */
+.usp { list-style: none; margin: 0 0 var(--space-2xl); padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+.usp li { border-top: 2px solid var(--color-brand); padding-top: var(--space-sm); }
+.usp b { display: block; font-size: var(--text-lg); }
+.usp span { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
+.cmp-wrap { border-top: var(--rule-hair) solid var(--color-ink); }
+.cmp { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--text-sm); }
+.cmp col:first-child { width: 40%; }
+.cmp col.hot { background: var(--color-paper-2); }
+.cmp thead th { position: sticky; top: var(--nav-h); z-index: var(--z-raised); padding: var(--space-lg) var(--space-md); text-align: left; vertical-align: top; font-weight: 400; background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-ink); }
+.cmp thead th.hot { background: var(--color-paper-2); }
+.cmp thead td { background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-ink); position: sticky; top: var(--nav-h); }
+.cmp .pick { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-accent-ink); margin-bottom: var(--space-2xs); }
+.cmp .pn { display: block; font: 600 var(--text-title)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.cmp .pp { display: block; margin-top: var(--space-sm); }
+.pp b { font: 600 var(--text-lg)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.pp s { display: block; color: var(--color-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.cmp thead small { display: block; color: var(--color-muted); font-size: var(--text-sm); }
+.cmp .btn--s { min-height: 44px; margin-top: var(--space-md); padding: 0 var(--space-lg); font-size: var(--text-sm); }
+.cmp tbody th, .cmp tbody td { padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); text-align: left; vertical-align: middle; }
+.cmp tbody th { font-weight: 500; }
+.cmp tbody th small { display: block; font-weight: 400; color: var(--color-muted); font-size: var(--text-sm); }
+.cmp tr.grp th { padding-top: var(--space-xl); font: 600 var(--text-sm)/1.3 var(--font-body); color: var(--color-ink-2); border-bottom-color: var(--color-ink); }
+.cmp .tv { font-weight: 500; }
+.ck { width: 22px; height: 22px; fill: none; stroke: var(--color-brand); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nx { width: 22px; height: 22px; fill: none; stroke: var(--color-muted); stroke-width: 2; stroke-linecap: round; }
+.coba { display: flex; justify-content: space-between; align-items: center; gap: var(--space-xl); margin-top: var(--space-2xl); padding: var(--space-lg) 0; border-top: var(--rule-hair) solid var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.coba h3 .pp { display: inline; margin-left: var(--space-xs); }
+.coba .pp b { font-family: var(--font-body); font-size: inherit; }
+.coba p { margin-top: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 70ch; }
 .off { font-size: var(--text-sm); color: var(--color-accent-ink); font-weight: 500; }
-.pr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); font-size: var(--text-sm); }
-.pr li { padding-left: var(--space-md); position: relative; }
-.pr li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--color-brand); }
-.pr .btn { margin-top: auto; align-self: flex-start; }
+
+/* package demos */
+.pdemo { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+.pd { margin: 0; }
+.pd img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--color-rule); background: var(--color-paper-2); }
+.pd--phone img { aspect-ratio: 390 / 640; object-fit: cover; object-position: top; border-radius: 28px; }
+.pd figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); max-width: 60ch; }
+.pd figcaption b { display: block; font-size: var(--text-lg); color: var(--color-ink); }
+.pd-cta { align-self: center; }
+.pd-cta p { margin: var(--space-sm) 0 var(--space-lg); color: var(--color-ink-2); }
+
 .addon { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
 .addon b { display: block; font-size: var(--text-sm); }
 .addon span { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-ink-2); }
@@ -313,7 +341,8 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .mast { margin-top: var(--space-3xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-paper) 20%, transparent); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-lg); }
 .mast .word { font: 700 clamp(2.5rem, 5vw, 4.5rem)/1 var(--font-display); color: var(--color-cream); letter-spacing: -0.02em; }
 .mast p { font-size: var(--text-sm); color: var(--color-paper-3); }
-.mast ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-lg); font-size: var(--text-sm); }
+.mast ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-lg); font-size: var(--text-sm); }
+.mast li a { white-space: nowrap; }
 .mast a, .credit a { color: var(--color-paper); transition: color var(--dur-short) var(--ease-out); }
 .mast a:hover, .credit a:hover { color: var(--color-cream-2); }
 .mast a:active, .credit a:active { color: var(--color-accent); }
@@ -328,9 +357,8 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .fab[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 
 @media (max-width: 75rem) {
-  .prices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pr:nth-child(3) { border-left: 0; }
-  .pr:nth-child(n+3) { border-top: var(--rule-hair) solid var(--color-rule); }
+  .cmp col:first-child { width: 34%; }
+  .cmp thead th, .cmp tbody th, .cmp tbody td { padding-inline: var(--space-sm); }
   .dlist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 60rem) {
@@ -349,6 +377,10 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .dlist { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 46%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-xs); }
   .dlist li { scroll-snap-align: start; }
   .addon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pdemo { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .pd--phone { max-width: 320px; }
+  .usp { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); margin-bottom: var(--space-xl); }
+  .coba { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 40rem) {
@@ -356,8 +388,20 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .dlg iframe { height: 70dvh; }
   .pt { left: var(--space-md); bottom: calc(52px + 2 * var(--space-md)); }
   .dlist { grid-auto-columns: minmax(0, 72%); }
-  .hl, .prices, .addon, .steps { grid-template-columns: minmax(0, 1fr); }
-  .pr + .pr { border-left: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+  .hl, .addon, .steps { grid-template-columns: minmax(0, 1fr); }
+  .cmp { font-size: var(--text-xs); }
+  .cmp col:first-child { width: 31%; }
+  .cmp thead th, .cmp tbody th, .cmp tbody td { padding: var(--space-xs) var(--space-2xs); }
+  .cmp thead th { padding-block: var(--space-sm); }
+  .cmp thead td { padding: 0; }
+  .cmp .pn { font-size: var(--text-md); }
+  .pp b { font-size: var(--text-xs); }
+  .cmp .pw { display: none; }
+  .cmp col:first-child { width: 27%; }
+  .pp s, .cmp thead small, .cmp tbody th small { font-size: var(--text-xs); }
+  .cmp .pick { font-size: var(--text-xs); }
+  .cmp .btn--s { min-height: 44px; padding: 0 var(--space-sm); width: 100%; justify-content: center; }
+  .ck, .nx { width: 18px; height: 18px; }
   .fab { right: var(--space-md); bottom: var(--space-md); }
   .close { padding-bottom: var(--space-4xl); }
 }
@@ -377,7 +421,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 <div class="banner"><div class="container"><a href="#promo">Diskon 25% <span id="heroSlot">untuk 3 pembeli pertama</span></a></div></div>
 <nav class="bar" aria-label="Utama"><div class="container">
  <a class="logo" href="#top" aria-label="Racik Kasir, ke atas"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="lg-bg" width="120" height="120" rx="28"/><polygon class="lg-paper" points="34,24 80,24 80,86 72.3,80 64.7,86 57,80 49.3,86 41.7,80 34,86"/><rect class="lg-line" x="42" y="36" width="30" height="5" rx="2.5"/><rect class="lg-line" x="42" y="47" width="20" height="5" rx="2.5"/><rect class="lg-line" x="42" y="58" width="26" height="5" rx="2.5"/><circle class="lg-dot" cx="82" cy="82" r="17" stroke-width="4"/><path class="lg-wave" d="M73 84 q4.5 -9 9 0 t9 0" fill="none" stroke-width="4" stroke-linecap="round"/></svg>Racik Kasir</a>
- <ul><li><a href="#demo">Demo</a></li><li><a href="#siap">Siap pakai</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
+ <ul><li><a href="#demo">Demo</a></li><li><a href="#siap">Siap pakai</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#paket-demo">Paket</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
  <a class="btn" data-wa="Halo admin Racik Kasir, saya mau tanya aplikasi kasir">Chat admin</a>
 </div></nav>
 
@@ -521,16 +565,32 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
  </div>
 </div></section>
 
+<section id="paket-demo"><div class="container">
+ <div class="head"><h2>Paket Usaha dan Lengkap, <mark class="hi">dari dekat.</mark></h2><p class="lead">Gambar dari aplikasi demo dengan data contoh. Mau coba sendiri? Chat admin, nanti kami kirim link demonya.</p></div>
+ <div class="pdemo">
+  <figure class="pd pd--wide"><img src="img/paket-usaha-kasir.webp" srcset="img/paket-usaha-kasir-sm.webp 800w, img/paket-usaha-kasir.webp 1600w" sizes="(max-width: 60rem) 100vw, 800px" width="1600" height="1000" alt="Layar kasir demo Paket Usaha untuk rumah makan, dengan menu, pesanan dan tombol Bayar" loading="lazy"><figcaption><b>Paket Usaha</b>Kasir, nota pembelian, opname stok, laba rugi dan margin per produk, dipakai bersama beberapa admin.</figcaption></figure>
+  <figure class="pd pd--phone"><img src="img/paket-usaha-hp.webp" srcset="img/paket-usaha-hp-sm.webp 800w, img/paket-usaha-hp.webp 1600w" sizes="(max-width: 60rem) 70vw, 380px" width="780" height="1688" alt="Ringkasan di HP pemilik: omzet, laba kotor dan grafik 7 hari" loading="lazy"><figcaption><b>HP pemilik</b>Omzet, laba dan stok menipis ikut berubah setiap ada penjualan.</figcaption></figure>
+  <figure class="pd pd--wide"><img src="img/paket-lengkap-pesan.webp" srcset="img/paket-lengkap-pesan-sm.webp 800w, img/paket-lengkap-pesan.webp 1600w" sizes="(max-width: 60rem) 100vw, 800px" width="1600" height="1000" alt="Kotak pesan demo Paket Lengkap berisi chat WhatsApp, Instagram dan Facebook, dengan pesanan yang terbaca otomatis" loading="lazy"><figcaption><b>Paket Lengkap</b>Chat pesanan dari WhatsApp Bisnis, Instagram dan Facebook masuk satu kotak dan dibaca jadi pesanan.</figcaption></figure>
+  <div class="pd-cta"><h3>Coba demonya langsung</h3><p>Ada tablet kasir dan HP pemilik, bisa ganti peran pemilik, admin dan kasir. Link demo kami kirim lewat WhatsApp.</p><a class="btn" data-wa="Halo admin Racik Kasir, saya mau coba demo Paket Usaha dan Paket Lengkap">Chat admin untuk coba demo</a></div>
+ </div>
+</div></section>
+
 <section id="harga"><div class="container">
- <div class="head"><h2>Empat paket, <mark class="hi">bayar sekali.</mark></h2><p class="lead">Paket Coba siap pakai. Paket Pas ke atas dibuat khusus dengan logo dan warna tokomu. Semua dapat garansi perbaikan 1 bulan.</p></div>
- <div class="prices" id="prices"></div>
+ <div class="head"><h2>Bayar sekali, <mark class="hi">langsung dipakai.</mark></h2><p class="lead">Tanpa langganan bulanan dari kami. Begitu serah terima, aplikasinya langsung jalan di tokomu. Semua paket dapat garansi perbaikan 1 bulan.</p></div>
+ <ul class="usp">
+  <li><b>Sekali bayar, selamanya milikmu</b><span>Tidak ada tagihan bulanan dari Racik Kasir.</span></li>
+  <li><b>Langsung terasa hari itu</b><span>Selesai dibuat, langsung dipakai jualan dan kami ajari.</span></li>
+  <li><b>Server kami bantu pasang</b><span>Paket Usaha dan Lengkap jalan di beberapa perangkat sekaligus.</span></li>
+ </ul>
+ <div class="cmp-wrap"><table class="cmp"><caption class="visually-hidden">Perbandingan isi Paket Pas, Usaha dan Lengkap</caption><colgroup><col><col><col class="hot"><col></colgroup><thead><tr><td></td><th scope="col"><span class="pn"><span class="pw">Paket </span>Pas</span><span class="pp" data-price="1000000"><b>Rp1.000.000</b></span><small>sekali bayar</small><a class="btn btn--quiet btn--s" data-wa="Halo admin Racik Kasir, saya tertarik paket Pas" aria-label="Pilih paket Pas">Pilih</a></th><th scope="col" class="hot"><span class="pick">Saran kami</span><span class="pn"><span class="pw">Paket </span>Usaha</span><span class="pp" data-price="1900000"><b>Rp1.900.000</b></span><small>sekali bayar</small><a class="btn btn--s" data-wa="Halo admin Racik Kasir, saya tertarik paket Usaha" aria-label="Pilih paket Usaha">Pilih</a></th><th scope="col"><span class="pn"><span class="pw">Paket </span>Lengkap</span><span class="pp" data-price="2900000"><b>Rp2.900.000</b></span><small>sekali bayar</small><a class="btn btn--quiet btn--s" data-wa="Halo admin Racik Kasir, saya tertarik paket Lengkap" aria-label="Pilih paket Lengkap">Pilih</a></th></tr></thead><tbody><tr class="grp"><th scope="colgroup" colspan="4">Kasir dan tampilan</th></tr><tr><th scope="row">Logo, warna dan menu sesuai tokomu</th><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Kasir dengan struk cetak dan struk WA</th><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Laporan penjualan harian</th><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Stok</th><td class="tv">Barang sederhana</td><td class="tv">Bahan per resep</td><td class="tv">Bahan per resep</td></tr><tr class="grp"><th scope="colgroup" colspan="4">Stok dan pembelian</th></tr><tr><th scope="row">Saran order ke supplier</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Nota pembelian<small>Stok bertambah dan harga beli ikut terbaru</small></th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Opname stok<small>Hitung isi gudang, selisihnya tercatat</small></th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Laporan stok</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr class="grp"><th scope="colgroup" colspan="4">Untung dan uang</th></tr><tr><th scope="row">Laporan laba rugi</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Margin per produk dalam persen<small>Dengan saran harga jual</small></th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Keuangan usaha dan pribadi terpisah</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr class="grp"><th scope="colgroup" colspan="4">Tim dan perangkat</th></tr><tr><th scope="row">Banyak admin dengan hak akses</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Aplikasi pemilik di HP</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Server kami bantu pasang<small>Supaya kasir dan HP pemilik tersambung</small></th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Jumlah perangkat</th><td class="tv">1</td><td class="tv">Sampai 2</td><td class="tv">Sampai 3</td></tr><tr class="grp"><th scope="colgroup" colspan="4">Pelanggan dan pesanan</th></tr><tr><th scope="row">Pelanggan dengan WA 1 klik</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">WhatsApp Bisnis, Instagram dan Facebook di satu kotak pesan<small>Kami bantu sambungkan dan atur</small></th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Pesanan dari chat dibaca jadi daftar pesanan</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Katalog produk di WhatsApp dan Instagram</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Program poin pelanggan</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr class="grp"><th scope="colgroup" colspan="4">Serah terima</th></tr><tr><th scope="row">Garansi perbaikan 1 bulan</th><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Pemasangan printer Bluetooth</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr><tr><th scope="row">Pelatihan karyawan 1 sesi</th><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="nx" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg><span class="visually-hidden">Tidak ada</span></td><td><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Ada</span></td></tr></tbody></table></div>
+ <div class="coba"><div><h3>Mau mulai kecil dulu? Paket Coba <span class="pp" data-price="199000" data-nopromo><b>Rp199.000</b></span></h3><p>Aplikasi siap pakai seperti contoh demo, jalan offline di 1 perangkat, tanpa ubahan tampilan. Dihitung saat naik ke paket Usaha, tinggal bayar selisihnya.</p></div><a class="btn btn--quiet" data-wa="Halo admin Racik Kasir, saya tertarik paket Coba">Pilih paket Coba</a></div>
  <div class="extra">
   <div><h3>Aplikasi penunjang, Rp50 ribu per aplikasi</h3><p>Tambahan untuk aplikasi yang dibuat khusus. Ambil kedelapannya sekaligus cukup Rp350 ribu, <a data-wa="Halo admin Racik Kasir, saya mau paket 8 aplikasi penunjang Rp350 ribu">pesan lewat admin</a>.</p></div>
   <ul class="tags"><li>Catat keuangan</li><li>Hitung HPP</li><li>Kasbon pelanggan</li><li>Stok gudang</li><li>Nota dan PO supplier</li><li>Absensi dan gaji</li><li>Antrian dan booking</li><li>Kartu member</li></ul>
  </div>
  <details class="more"><summary>Biaya tambahan (kalau perlu)</summary>
   <ul class="addon">
-   <li><b>Server pribadi</b><span>Rp500.000 jasa pasang di akun Cloudflare gratis atas nama toko</span></li>
+   <li><b>Server untuk paket Pas</b><span>Rp500.000 jasa pasang di akun Cloudflare gratis atas nama toko. Di paket Usaha dan Lengkap sudah termasuk.</span></li>
    <li><b>Fitur tambahan</b><span>Rp150.000 sampai Rp500.000 per fitur</span></li>
    <li><b>Perawatan setelah garansi</b><span>Rp100.000 per bulan, atau Rp150.000 per panggilan</span></li>
    <li><b>Perangkat tambahan</b><span>Rp200.000 per perangkat</span></li>
@@ -578,7 +638,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
  <div class="info"><span>WA: <b id="waText"></b></span><span id="mailWrap">Email: <b id="mailText"></b></span><span>Pontianak, Kalimantan Barat</span><span>Buka 08.00 sampai 20.00 WIB</span></div>
  <div class="mast">
   <div><p class="word">Racik Kasir</p><p>© 2026 Racik Kasir. Aplikasi kasir custom untuk UMKM.</p></div>
-  <ul><li><a href="#demo">Demo</a></li><li><a href="#siap">Siap pakai</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
+  <ul><li><a href="#demo">Demo</a></li><li><a href="#siap">Siap pakai</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#paket-demo">Paket</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
  </div>
  <p class="credit">Gambar layar diambil dari demo Racik Kasir. Foto dari Unsplash: <a href="https://unsplash.com/photos/a-customer-pays-at-a-coffee-shop-counter-lnDdRzPXpLE">kasir kafe</a> dan <a href="https://unsplash.com/photos/a-barista-handing-coffee-to-a-customer-at-the-counter-4g_M9D0rn8M">barista</a> oleh Vitaly Gariev, <a href="https://unsplash.com/photos/food-display-case-with-fried-snacks-and-menus-odLw7Y2ozs4">etalase warung</a> oleh Reyhan Aviseno.</p>
 </div></footer>
@@ -615,21 +675,12 @@ const sisa = Math.max(0, CONFIG.slotTotal - CONFIG.slotTerisi);
 const promoOn = sisa > 0;
 
 
-// [nama, harga, saran kami, isi, ikut promo]
-const pk = [
- ["Coba",199000,false,["Aplikasi siap pakai, mirip contoh demo","Tanpa ubahan tampilan dan fitur","Jalan offline di 1 perangkat","Simpan dan pindahkan data lewat ekspor dan impor","Garansi perbaikan 1 bulan","Rp199.000 dihitung saat naik ke paket Usaha, tinggal bayar selisihnya"],false],
- ["Pas",1000000,false,["Kasir dan struk cetak atau WA","Laporan penjualan harian","Stok barang sederhana","1 perangkat"],true],
- ["Usaha",1900000,true,["Semua isi paket Pas","Stok bahan baku per resep","Saran order ke supplier","Keuangan usaha dan pribadi","Pelanggan dengan WA 1 klik","Aplikasi pemilik di HP","Sampai 2 perangkat"],true],
- ["Lengkap",2900000,false,["Semua isi paket Usaha","Baca dan balas pesanan WA lewat WhatsApp Web","Program poin pelanggan","Sampai 3 perangkat","Pemasangan printer Bluetooth","Pelatihan karyawan 1 sesi"],true]
-];
-document.getElementById("prices").innerHTML = pk.map(p => {
- const promo = promoOn && p[4];
- const now = promo ? p[1]*(1-CONFIG.diskon/100) : p[1];
- return `<div class="pr${p[2]?" hot":""}">${p[2]?'<p class="pick">Saran kami</p>':""}<h3>Paket ${p[0]}</h3>
- <div>${promo?`<div class="was">${rp(p[1])}</div>`:""}<div class="now">${rp(now)}<small>sekali bayar</small></div>${promo?`<p class="off">Hemat ${rp(p[1]-now)} untuk 3 pembeli pertama</p>`:""}</div>
- <ul>${p[3].map(x=>`<li>${x}</li>`).join("")}</ul>
- <a class="btn${p[2]?"":" btn--quiet"}" data-wa="Halo admin Racik Kasir, saya tertarik paket ${p[0]}">Pilih paket ${p[0]}</a></div>`;
-}).join("");
+// harga promo di tabel perbandingan (Pas, Usaha, Lengkap ikut promo; Coba tidak)
+if (promoOn) document.querySelectorAll(".pp[data-price]:not([data-nopromo])").forEach(el => {
+ const p = +el.dataset.price, now = p * (1 - CONFIG.diskon / 100);
+ el.innerHTML = `<s>${rp(p)}</s><b>${rp(now)}</b>`;
+ el.setAttribute("aria-label", `${rp(now)}, dari ${rp(p)}, hemat ${CONFIG.diskon}% untuk 3 pembeli pertama`);
+});
 
 document.getElementById("slots").innerHTML = Array.from({length:CONFIG.slotTotal},(_,i)=> i<CONFIG.slotTerisi ? `<div class="taken"><b>${i+1}</b>Terisi</div>` : `<div class="open"><b>${i+1}</b>Tersedia</div>`).join("");
 document.getElementById("slotTitle").textContent = promoOn ? `Sisa ${sisa} dari ${CONFIG.slotTotal} slot` : "Slot promo sudah habis";
@@ -639,7 +690,7 @@ document.getElementById("slidePromo").textContent = promoOn ? `Berlaku untuk pak
 const faq = [
  ["Apa bedanya dengan kasir langganan?","Kasir langganan dibayar tiap bulan dan tampilannya sama untuk semua toko. Racik Kasir dibuat khusus untuk tokomu dan dibayar sekali."],
  ["Berapa lama jadinya?","Sekitar 7 sampai 14 hari kerja sejak DP masuk dan data menu, harga serta logo lengkap."],
- ["Apa itu server pribadi?","Data usahamu disimpan di server Cloudflare atas nama tokomu, bukan di tempat kami. Paket gratisnya cukup untuk kebanyakan UMKM."],
+ ["Apa itu server pribadi?","Data usahamu disimpan di server Cloudflare atas nama tokomu, bukan di tempat kami. Di paket Usaha dan Lengkap servernya kami bantu pasang, jadi kasir dan HP pemilik bisa dipakai bersamaan. Paket gratisnya cukup untuk kebanyakan UMKM."],
  ["Paket Coba bisa diubah tampilannya?","Tidak, Paket Coba siap pakai tanpa ubahan. Mau sesuai tokomu, ambil paket Pas ke atas. Rp199.000 dihitung saat naik ke paket Usaha."],
  ["Kalau ada error setelah dipakai?","30 hari pertama kami perbaiki gratis. Setelah itu Rp100.000 per bulan atau Rp150.000 per panggilan."],
  ["Saya kurang paham teknologi, bisa pakai?","Bisa. Tampilannya kami buat sederhana, dan kami ajari sampai lancar."]
@@ -747,7 +798,7 @@ if ("IntersectionObserver" in window) {
 
 // muncul pelan saat masuk layar
 if (!calm && "IntersectionObserver" in window) {
- const rv = [...document.querySelectorAll(".dlist li, .hl li, .sup li, .pr, .steps li, .figs > div")];
+ const rv = [...document.querySelectorAll(".dlist li, .hl li, .sup li, .usp li, .pd, .steps li, .figs > div")];
  rv.forEach((el, i) => { el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; });
  const ro = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); ro.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
  rv.forEach(el => ro.observe(el));
