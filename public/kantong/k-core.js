@@ -120,11 +120,12 @@ K.CATS = [
 K.GRP = { butuh: 'Kebutuhan', mau: 'Keinginan', tabung: 'Tabungan' };
 K.KIND = { tunai: 'Tunai', bank: 'Rekening bank', ewallet: 'E-wallet', kredit: 'Kartu kredit atau paylater' };
 K.fresh = () => ({
-  v: 1, name: '', act: '', payday: 1, pin: '', theme: 'auto', hide: false, made: Date.now(),
+  v: 1, name: '', act: '', payday: 1, pin: '', theme: 'dark', hide: false, made: Date.now(),
   acc: [{ id: 'tunai', name: 'Tunai', kind: 'tunai', open: 0 }],
   cat: K.CATS.map(([id, name, kind, grp, ic]) => ({ id, name, kind, grp, ic })),
   tx: [], bud: {}, goals: [], bills: [], debts: [], nseen: [],
-  h: { water: {}, wgoal: 8, sleep: {}, sgoal: 7.5, habits: [], streaks: [], journal: {}, todos: [], weight: {} },
+  h: { water: {}, wgoal: 8, sleep: {}, sgoal: 7.5, bed: {}, wake: {}, habits: [], streaks: [], journal: {}, todos: [], weight: {},
+    move: {}, mgoal: 3, stepgoal: 7500, checks: {}, supp: [], suppDays: {} },
 });
 const KEY = 'usahain-kantong:v1';
 let mem = null;
@@ -194,7 +195,7 @@ K.TABS = [['beranda', 'Hari ini'], ['transaksi', 'Transaksi'], ['anggaran', 'Ang
 K.applyTheme = () => {
   const t = K.d.theme, dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   D.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  const m = K.$('meta[name=theme-color]'); if (m) m.content = dark ? '#14161f' : '#fafaf5';
+  const m = K.$('meta[name=theme-color]'); if (m) m.content = dark ? '#1a1320' : '#fafaf5';
 };
 
 K.render = () => {

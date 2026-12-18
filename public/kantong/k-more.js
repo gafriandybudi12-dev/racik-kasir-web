@@ -430,10 +430,13 @@ K.sample = () => {
     { id: 'd2', dir: 'utang', who: 'Kak Dina', amt: 500000, t: today - 20 * K.DAY, due: today + 10 * K.DAY, note: '', inAcc: false, pay: [], sample: true });
   const h = d.h, keys = [];
   h.habits.push({ id: 'h1', name: 'Jalan 30 menit', days: {}, sample: true }, { id: 'h2', name: 'Baca 10 halaman', days: {}, sample: true }, { id: 'h3', name: 'Tidur sebelum jam 11', days: {}, sample: true });
-  for (let i = 20; i >= 1; i--) {
+  h.supp.push({ id: 'p1', name: 'Vitamin D', sample: true }, { id: 'p2', name: 'Omega 3', sample: true });
+  for (let i = 75; i >= 1; i--) {
     const k = K.day(today - i * K.DAY); keys.push(k);
     h.water[k] = Math.round(4 + rnd() * 5); h.sleep[k] = Math.round((5.5 + rnd() * 3) * 2) / 2;
     h.habits.forEach((hb, j) => { if (rnd() < [0.6, 0.5, 0.45][j] || i <= 3) hb.days[k] = 1; });
+    h.move[k] = { w: rnd() < 0.4 ? 1 : 0, s: rp(2500, 11000, 100) };
+    if (rnd() < 0.7) h.suppDays[k] = { p1: 1, p2: rnd() < 0.6 ? 1 : 0 };
     if (rnd() < 0.5) h.journal[k] = { m: 1 + Math.floor(rnd() * 5), x: pick(['Presentasi lancar.', 'Capek, banyak lembur.', 'Ketemu teman lama.', 'Hari biasa saja.', 'Akhirnya olahraga lagi.']) };
     if (i % 7 === 0) h.weight[k] = Math.round((63 - (20 - i) * 0.05) * 10) / 10;
   }
@@ -448,6 +451,7 @@ K.unsample = () => {
   d.acc.forEach(a => { if (a.sample) delete a.sample; });
   if (d.sampleBud) { d.bud = {}; delete d.sampleBud; }
   const h = d.h; h.habits = h.habits.filter(x => !x.sample); h.streaks = h.streaks.filter(x => !x.sample);
-  (d.sampleKeys || []).forEach(k => { delete h.water[k]; delete h.sleep[k]; delete h.journal[k]; delete h.weight[k]; }); delete d.sampleKeys;
+  h.supp = h.supp.filter(x => !x.sample);
+  (d.sampleKeys || []).forEach(k => { delete h.water[k]; delete h.sleep[k]; delete h.journal[k]; delete h.weight[k]; delete h.move[k]; delete h.suppDays[k]; }); delete d.sampleKeys;
 };
 })();
