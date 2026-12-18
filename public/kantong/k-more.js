@@ -19,6 +19,7 @@ K.V.lainnya = () => {
   const ut = d.debts.filter(x => x.dir === 'utang').reduce((s, x) => s + K.debtLeft(x), 0), pi = d.debts.filter(x => x.dir === 'piutang').reduce((s, x) => s + K.debtLeft(x), 0);
   const items = [
     ['laporan', 'laporan', 'Laporan', 'Ringkasan periode, perbandingan dan kekayaan bersih'],
+    ['anggaran/rencana', 'saran', 'Rencana keuangan', d.fplan ? 'Tabungan, batas belanja dan dana darurat tiap bulan' : 'Jawab beberapa pertanyaan, aku susun rencananya'],
     ['lainnya/target', 'target', 'Target tabungan', d.goals.length ? `${d.goals.length} target, terkumpul ${K.rp(gs)}` : 'Kumpulkan uang untuk satu tujuan'],
     ['lainnya/tagihan', 'ulang', 'Tagihan rutin', d.bills.length ? `${d.bills.length} tagihan, sekitar ${K.rp(bm)} per bulan` : 'Kos, listrik, cicilan, langganan'],
     ['lainnya/utang', 'tukar', 'Utang piutang', ut || pi ? `Utang ${K.rp(ut)}, piutang ${K.rp(pi)}` : 'Catat pinjam dan meminjamkan'],

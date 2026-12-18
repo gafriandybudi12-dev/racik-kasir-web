@@ -29,7 +29,7 @@ const wait = (title, to, lab) => `<div class="page-head"><div>${back(to, lab)}<h
 const MUSC = [[/pector/, 'Dada'], [/latiss/, 'Punggung'], [/rhomb/, 'Punggung atas'], [/trapez/, 'Trapezius'], [/erector/, 'Punggung bawah'], [/delto/, 'Bahu'], [/bicep/, 'Bisep'], [/tricep/, 'Trisep'], [/brachiorad|forearm|flexor/, 'Lengan bawah'], [/quadri/, 'Paha depan'], [/ischio|hamstr|biceps femoris/, 'Paha belakang'], [/glut/, 'Bokong'], [/adduct/, 'Paha dalam'], [/gastro|soleus/, 'Betis'], [/oblique/, 'Perut samping'], [/abdom|rectus/, 'Perut']];
 const mus = m => { const s = String(m).toLowerCase(); const f = MUSC.find(([re]) => re.test(s)); return f ? f[1] : s; };
 const muscles = list => [...new Set((list || []).map(mus))];
-K.GRP = [['dada', 'Dada'], ['punggung', 'Punggung'], ['bahu', 'Bahu'], ['lengan', 'Lengan'], ['kaki', 'Kaki'], ['perut', 'Perut']];
+K.BGRP = [['dada', 'Dada'], ['punggung', 'Punggung'], ['bahu', 'Bahu'], ['lengan', 'Lengan'], ['kaki', 'Kaki'], ['perut', 'Perut']];
 const grpOf = x => { const p = String(x.p[0] || '').toLowerCase(); return /pector/.test(p) ? 'dada' : /latiss|trapez|erector|rhomb/.test(p) ? 'punggung' : /delto/.test(p) ? 'bahu' : /bicep|tricep/.test(p) ? 'lengan' : /abdom|oblique/.test(p) ? 'perut' : 'kaki'; };
 K.ALAT = [['semua', 'Semua alat'], ['barbel', 'Barbel'], ['dumbel', 'Dumbel'], ['kabel', 'Kabel'], ['mesin', 'Mesin'], ['badan', 'Tanpa alat'], ['lain', 'Band dan bola']];
 const alatOf = x => { const q = x.q.join(' ').toLowerCase(); return /cable/.test(q) ? 'kabel' : /machine/.test(q) ? 'mesin' : /barbell|smith|plate|t-bar/.test(q) ? 'barbel' : /dumbbell/.test(q) ? 'dumbel' : /band|ball|bosu|board/.test(q) ? 'lain' : 'badan'; };
@@ -213,7 +213,7 @@ K.V['sehat/gerak'] = () => {
     <label class="field gk-q" for="f-gq"><span class="sr">Cari gerakan</span><input class="in" type="search" id="f-gq" placeholder="Cari, misalnya squat atau bisep" value="${esc(st.q)}" autocomplete="off"></label>
     ${K.field('ga', 'Alat', st.a, { type: 'select', opts: K.ALAT, cls: 'gk-a' })}
   </div>
-  <div class="seg seg--scroll" role="group" aria-label="Bagian badan"><button type="button" class="seg__b" data-act="gk-grp" data-g="" aria-pressed="${!st.g}">Semua</button>${K.GRP.map(([v, l]) => `<button type="button" class="seg__b" data-act="gk-grp" data-g="${v}" aria-pressed="${st.g === v}">${l}</button>`).join('')}</div>
+  <div class="seg seg--scroll" role="group" aria-label="Bagian badan"><button type="button" class="seg__b" data-act="gk-grp" data-g="" aria-pressed="${!st.g}">Semua</button>${K.BGRP.map(([v, l]) => `<button type="button" class="seg__b" data-act="gk-grp" data-g="${v}" aria-pressed="${st.g === v}">${l}</button>`).join('')}</div>
   <div id="gk-list">${cards()}</div>${CREDIT}`;
 };
 const relist = () => { const l = K.$('#gk-list'); if (l) l.innerHTML = cards(); };

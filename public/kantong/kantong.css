@@ -1,4 +1,4 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand (Usahain lime on a dark frosted-glass night, plum and rose glows, with a light mode) · screen: personal finance and health tracker with a left sidebar, a Hari ini bento of a year of days, money, sleep gauge, water glass, movement, habits, streak medals, vitamins and a one-line journal over the period's money · gym plan: a short quiz with height and weight builds a weekly plan, each exercise a two-frame picture that flips, plus a searchable exercise library · states: setup, locked, empty, filled, error · signature: the daily allowance figure, what is still safe to spend today until payday · v2.0.0 · motion: pages slide in the swipe or tab direction, a sliding menu marker, a small pop on the pressed control, water and sleep move to their new value, all off under reduced motion */
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand (Usahain lime on a dark frosted-glass night, plum and rose glows, with a light mode) · screen: personal finance and health tracker with a left sidebar, a Hari ini bento of a year of days, money, sleep gauge, water glass, movement, habits, streak medals, vitamins and a one-line journal over the period's money · money plan: a short quiz (income, spending, bills, yearly saving, a safe, balanced or aggressive style) builds a monthly plan that fills the budget and goals · gym plan: a short quiz with height and weight builds a weekly plan, each exercise a two-frame picture that flips, plus a searchable exercise library · states: setup, locked, empty, filled, error · signature: the daily allowance figure, what is still safe to spend today until payday · v2.0.0 · motion: pages slide in the swipe or tab direction, a sliding menu marker, a small pop on the pressed control, water and sleep move to their new value, all off under reduced motion */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, ten tiles on one screen is dense on a phone, so it stacks to one column and the money tile stays first after the year */
 /* Hallmark · dismissed 29 · the owner asked for frosted glass tiles like his reference, they sit over two soft glows and never photos, and muted text on the darkest tile stays above 7:1 */
 /* Hallmark · dismissed F7 · the pill radius sits only on nav links, the floating Catat button and segmented controls, all of which are controls */
@@ -608,3 +608,25 @@ main[data-enter] .heat__g rect { transform-box: fill-box; transform-origin: cent
 .gk-steps { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: var(--space-2xs); }
 .gk-sheet h3 { font-size: var(--text-md); }
 @media (prefers-reduced-motion: reduce) { .gk-pic img { animation: none; } .gk-card:active { transform: none; } }
+
+/* ---------- rencana keuangan ---------- */
+.fstyle__g { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-xs); }
+.fstyle__o { position: relative; display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-ctl); border: var(--rule) solid var(--c-line-2); background: var(--c-tile); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.fstyle__o:hover { border-color: var(--c-ink-2); }
+.fstyle__o input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.fstyle__o:has(input:checked) { background: var(--c-accent-soft); border-color: var(--c-accent-ink); }
+.fstyle__o:has(input:focus-visible) { outline: 2px solid var(--c-focus); outline-offset: 1px; }
+.fstyle__n { font-weight: 700; }
+.fsplit { display: flex; flex-direction: column; gap: var(--space-xs); }
+.fsplit__r { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: baseline; gap: var(--space-xs); }
+.fsplit__r::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c-k0); align-self: center; }
+.fsplit__r--1::before { background: var(--c-k2); }
+.fsplit__r--2::before { background: var(--c-k3); }
+.fsplit__r .num { font-weight: 600; text-align: right; min-width: 7ch; }
+.fsplit__bar { display: flex; gap: var(--space-2xs); overflow: hidden; background: transparent; }
+.fsplit__seg { display: block; flex-basis: 0; border-radius: var(--radius-pill); background: var(--c-k0); }
+.fsplit__seg--1 { background: var(--c-k2); }
+.fsplit__seg--2 { background: var(--c-k3); }
+.fyear { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.fyear li { display: flex; justify-content: space-between; gap: var(--space-sm); padding: var(--space-xs) 0; border-bottom: var(--rule) solid var(--c-line); }
+.fyear li:last-child { border-bottom: 0; font-weight: 700; }
