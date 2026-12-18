@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Usahain, alat bisnis siap pakai untuk UMKM</title>
-<meta name="description" content="Usahain: kasir, hitung modal, kasbon, stok dan gaji untuk UMKM. Ambil alat yang kamu butuh, bayar sekali mulai Rp199 ribu. Coba demonya gratis.">
+<meta name="description" content="Usahain: alat bisnis dan keuangan dalam tiga lini. Kasir dan pembukuan usaha, keuangan pribadi, dan pantau saham yang segera hadir. Aplikasi siap pakai mulai Rp199 ribu, coba demonya gratis.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -23,6 +23,7 @@
 /* Hallmark · waive 38iii · the owner asked for highlighted text in their own words (stack, overlay, highlighted text) · a marker band under the key words of each head, one treatment everywhere, not a coloured word */
 /* Hallmark · fourth pass by request (stack, overlay, highlighted text): seven ready-made apps as cards that stack on scroll with position sticky, two fact cards laid over each hero picture, a marker highlight on the key words of each head; demos open in a phone-sized pop-up */
 /* Hallmark · fifth pass by request: package demo screenshots with a chat-admin button (the demos themselves are sent by WhatsApp, not linked), and a spec comparison table of Pas, Usaha and Lengkap with the pay-once and server-setup points */
+/* Hallmark · seventh pass by request: three product lines like a big-brand store (Usaha, Keuangan pribadi, Saham); a category row under the hero, a line header over the business tools, and two new line sections; only Dompet Dua is for sale in the second line, the rest and the whole third line are marked coming soon with no price */
 /* Hallmark · dismissed 41 · accent-ink only sets text on the cream paper; the orange promo band sets its text in ink */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -385,6 +386,51 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 .fab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .fab[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 
+/* product lines */
+.cat { padding-block: var(--space-2xl) var(--space-3xl); }
+.cat-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md); margin-bottom: var(--space-xl); }
+.cat-head h2 { font-size: var(--text-section); }
+.cat-head p { color: var(--color-ink-2); }
+.cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.tile { display: flex; flex-direction: column; height: 100%; border-radius: var(--radius-card); overflow: hidden; background: var(--color-paper-2); color: var(--color-ink); text-decoration: none; transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.tile:hover { transform: translateY(-3px); background: var(--color-paper-3); }
+.tile:active { transform: translateY(0); }
+.tile:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.tile-art { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--color-paper-3); }
+.tile-art img { width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+.tile-art--dark { display: grid; place-items: center; background: var(--color-ink); color: var(--color-accent); font: 800 var(--text-2xl)/1 var(--font-display); letter-spacing: -0.02em; }
+.tile-tx { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1; padding: var(--space-lg); }
+.tile h3 { font: 800 var(--text-2xl)/1.05 var(--font-display); letter-spacing: -0.02em; }
+.tile p { color: var(--color-ink-2); }
+.tile .st { margin-top: auto; padding-top: var(--space-sm); font-size: var(--text-sm); font-weight: 600; color: var(--color-accent-ink); }
+.soon { display: inline-block; align-self: flex-start; padding: var(--space-3xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 600; }
+.lini { padding-block: var(--space-xl); background: var(--color-ink); color: var(--color-paper); }
+.lini .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md) var(--space-xl); }
+.lini h2 { font-size: var(--text-2xl); }
+.lini ul { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.lini ul a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border: 1px solid color-mix(in oklab, var(--color-cream) 35%, transparent); border-radius: var(--radius-pill); color: var(--color-cream); font-size: var(--text-sm); font-weight: 500; text-decoration: none; transition: background-color var(--dur-short) var(--ease-out); }
+.lini ul a:hover { background: color-mix(in oklab, var(--color-cream) 12%, transparent); }
+.lini ul a:active { background: color-mix(in oklab, var(--color-cream) 20%, transparent); }
+.lini ul a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+section.lini + section { border-top: 0; }
+.sup.trio { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.trio .actions { margin-top: auto; padding-top: var(--space-sm); }
+.trio .btn { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.trio .soon { margin-top: auto; }
+.saham { background: var(--color-ink); color: var(--color-paper); }
+.saham .lead, .saham .note { color: var(--color-paper-3); }
+.saham-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.saham-list li { display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-md); border-top: 3px solid var(--color-accent); }
+.saham-list b { font: 700 var(--text-xl)/1.15 var(--font-display); }
+.saham-list span { color: var(--color-paper-3); }
+.saham .soon { background: color-mix(in oklab, var(--color-cream) 14%, transparent); color: var(--color-cream); margin-top: var(--space-xs); }
+.saham .actions { margin-top: var(--space-2xl); }
+.saham .btn--quiet { color: var(--color-cream); border-color: color-mix(in oklab, var(--color-cream) 40%, transparent); background: transparent; }
+.saham .btn--quiet:hover { background: color-mix(in oklab, var(--color-cream) 12%, transparent); }
+.saham .btn--quiet:active { background: color-mix(in oklab, var(--color-cream) 20%, transparent); }
+.saham .btn:focus-visible { outline-color: var(--color-accent); }
+.saham .note { margin-top: var(--space-lg); font-size: var(--text-sm); max-width: 60ch; }
+
 @media (max-width: 75rem) {
   .cmp col:first-child { width: 34%; }
   .cmp thead th, .cmp tbody th, .cmp tbody td { padding-inline: var(--space-sm); }
@@ -412,6 +458,8 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .usp { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); margin-bottom: var(--space-xl); }
   .coba { flex-direction: column; align-items: flex-start; gap: var(--space-md); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cats, .sup.trio, .saham-list { grid-template-columns: minmax(0, 1fr); }
+  .lini .container { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 40rem) {
   .dlg-in { padding: var(--space-lg) var(--space-md); }
@@ -436,8 +484,8 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   .close { padding-bottom: var(--space-4xl); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .banner a, .bar ul a, .dlist a, .arrow, .pause, .dot::before, .more summary, .faq-list summary, .mast a, .credit a, .fab, .link, .x, .tframe img, .pt, .js .tstep, .js .shot img, .js .lay .chip { transition: none; }
-  .dlist a:hover, .fab:hover, .js .shot img { transform: none; }
+  .btn, .banner a, .bar ul a, .dlist a, .arrow, .pause, .dot::before, .more summary, .faq-list summary, .mast a, .credit a, .fab, .link, .x, .tframe img, .pt, .js .tstep, .js .shot img, .js .lay .chip, .tile, .lini ul a { transition: none; }
+  .dlist a:hover, .fab:hover, .js .shot img, .tile:hover { transform: none; }
   .dlg[open] { animation: none; }
   .js .rv { opacity: 1; transform: none; }
   .js .lay .chip { opacity: 1; transform: none; }
@@ -451,7 +499,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
 <div class="banner"><div class="container"><a href="#promo">Diskon 25% <span id="heroSlot">untuk 3 pembeli pertama</span></a></div></div>
 <nav class="bar" aria-label="Utama"><div class="container">
  <a class="logo" href="#top" aria-label="Usahain, ke atas"><svg viewBox="0 0 120 120" aria-hidden="true"><rect class="lg-bg" width="120" height="120" rx="30"/><path class="lg-u" d="M31 30 V57 Q31 85 56 85 Q80 85 80 57 V47 L95 29" fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>usahain</a>
- <ul><li><a href="#siap">Alat siap pakai</a></li><li><a href="#demo">Demo custom</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#paket-demo">Paket</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
+ <ul><li><a href="#usaha">Usaha</a></li><li><a href="#pribadi">Keuangan pribadi</a></li><li><a href="#saham">Saham</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
  <a class="btn" data-wa="Halo admin Usahain, saya mau tanya aplikasi kasir">Chat admin</a>
 </div></nav>
 
@@ -462,8 +510,8 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
    <div>
     <p class="fig">Rp199 ribu<span class="fig-note">mulai dari, aplikasi siap pakai</span></p>
     <h1>Satu alat, <mark class="hi">satu urusan beres.</mark></h1>
-    <p class="lead">Kasir, hitung modal, kasbon, stok, gaji. Ambil yang perlu, bayar sekali.</p>
-    <div class="actions"><a class="btn" href="#siap">Lihat semua alat</a><a class="btn btn--quiet" data-wa="Halo admin Usahain, saya mau tanya alat yang cocok untuk usaha saya">Chat admin</a></div>
+    <p class="lead">Tiga lini: usaha, keuangan pribadi dan saham. Ambil yang perlu.</p>
+    <div class="actions"><a class="btn" href="#kategori">Lihat tiga lini</a><a class="btn btn--quiet" data-wa="Halo admin Usahain, saya mau tanya alat yang cocok untuk usaha saya">Chat admin</a></div>
    </div>
    <figure class="shot"><img src="https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w, https://images.unsplash.com/photo-1753351054349-aceb27d74763?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w" sizes="(max-width: 60rem) 100vw, 700px" width="1200" height="900" alt="Kasir kafe tersenyum melayani pelanggan yang membayar di meja kasir" fetchpriority="high"><div class="lay" aria-hidden="true"><p class="chip"><b>14 alat siap pakai</b><span>Kasir per jenis usaha dan alat hitung.</span></p><p class="chip"><b>Bisa tanpa internet</b><span>Jalan offline di HP.</span></p></div></figure>
   </article>
@@ -503,6 +551,20 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
   <button class="pause" type="button" id="pause" aria-pressed="false">Jeda</button>
  </div>
 </div></header>
+
+<section class="cat" id="kategori" aria-labelledby="kategori-h"><div class="container">
+ <div class="cat-head"><h2 id="kategori-h">Pilih lini, <mark class="hi">ambil alatnya.</mark></h2><p>Tiap alat dijual terpisah, harganya ramah.</p></div>
+ <ul class="cats">
+  <li><a class="tile" href="#usaha"><span class="tile-art"><img src="img/app/laci-toko-m.webp" width="800" height="448" alt="" loading="lazy"></span><div class="tile-tx"><h3>Usaha</h3><p>Kasir, hitung modal, kasbon, stok, nota dan gaji.</p><span class="st">14 alat tersedia</span></div></a></li>
+  <li><a class="tile" href="#pribadi"><span class="tile-art"><img src="img/app/dompet-dua-m-sm.webp" width="480" height="269" alt="" loading="lazy"></span><div class="tile-tx"><h3>Keuangan pribadi</h3><p>Catat uang, atur budget, hitung bunga.</p><span class="st">Dompet Dua tersedia, dua lagi segera hadir</span></div></a></li>
+  <li><a class="tile" href="#saham"><span class="tile-art tile-art--dark" aria-hidden="true">Segera hadir</span><div class="tile-tx"><h3>Saham</h3><p>Kabar harga turun, indikator teknikal, bid dan ask.</p><span class="st">Segera hadir</span></div></a></li>
+ </ul>
+</div></section>
+
+<section class="lini" id="usaha" aria-labelledby="usaha-h"><div class="container">
+ <h2 id="usaha-h">Usaha: kasir dan pembukuan dasar.</h2>
+ <ul aria-label="Isi lini usaha"><li><a href="#siap">Alat siap pakai</a></li><li><a href="#demo">Demo custom</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#paket-demo">Paket</a></li><li><a href="#harga">Harga</a></li></ul>
+</div></section>
 
 <section class="siap" id="siap"><div class="container siap-grid">
  <div class="siap-head"><h2>Alat siap pakai, <mark class="hi">Rp199 ribu.</mark></h2><p class="lead">Langsung jalan di HP, tanpa internet. Bayar sekali, garansi 1 bulan, dan dihitung kalau nanti naik ke paket Usaha.</p><a data-wa="Halo admin Usahain, aplikasi siap pakai mana yang cocok untuk usaha saya?">Bingung pilih? Chat admin</a></div>
@@ -726,6 +788,26 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
  </ol>
 </div></section>
 
+<section id="pribadi" aria-labelledby="pribadi-h"><div class="container">
+ <div class="head"><h2 id="pribadi-h">Keuangan pribadi, <mark class="hi">rapi tanpa ribet.</mark></h2><p class="lead">Untuk uangmu sendiri, bukan cuma uang toko.</p></div>
+ <ul class="sup trio">
+  <li><img class="sup-art" src="img/app/dompet-dua-m-sm.webp" width="480" height="269" alt="" loading="lazy"><small>Catat uang</small><b class="visually-hidden">Dompet Dua</b><span>Tempel notifikasi bank atau e-wallet, <mark class="hi">langsung tercatat.</mark></span><div class="actions"><a class="btn" href="demo/siap/dompet-dua.html" data-demo="Dompet Dua" data-phone="1">Coba demo</a><a class="btn btn--quiet" data-wa="Halo admin Usahain, saya mau tanya aplikasi Dompet Dua untuk keuangan pribadi">Tanya admin</a></div></li>
+  <li><small>Atur budget</small><b>Pos anggaran bulanan</b><span>Bagi gaji ke makan, tabungan dan cicilan, lalu lihat sisanya.</span><p class="soon">Segera hadir</p></li>
+  <li><small>Hitung bunga</small><b>Kalkulator bunga</b><span>Bunga tabungan, deposito dan cicilan, dihitung per bulan.</span><p class="soon">Segera hadir</p></li>
+ </ul>
+</div></section>
+
+<section class="saham" id="saham" aria-labelledby="saham-h"><div class="container">
+ <div class="head"><h2 id="saham-h">Pantau saham, dikabari saat harga turun.</h2><p class="lead">Bot dan pelacak saham sedang kami siapkan. Belum dijual.</p></div>
+ <ul class="saham-list">
+  <li><b>Kabar harga turun</b><span>Pasang batas harga, dapat pesan saat saham menyentuhnya.</span><p class="soon">Segera hadir</p></li>
+  <li><b>Indikator teknikal</b><span>Indikator yang biasa dipakai, di satu layar.</span><p class="soon">Segera hadir</p></li>
+  <li><b>Bid dan ask</b><span>Lihat antrean beli dan jual.</span><p class="soon">Segera hadir</p></li>
+ </ul>
+ <div class="actions"><a class="btn btn--quiet" data-wa="Halo admin Usahain, kabari saya saat bot dan pelacak saham Usahain rilis">Kabari saya saat rilis</a></div>
+ <p class="note">Alat bantu pantau, bukan saran beli atau jual saham.</p>
+</div></section>
+
 <section id="faq"><div class="container faq">
  <div><h2>Tanya jawab</h2><p class="lead">Pertanyaanmu tidak ada di sini? <a data-wa="Halo admin Usahain, saya mau tanya">Chat admin saja</a>.</p></div>
  <div>
@@ -750,7 +832,7 @@ h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--text-lg);
  <div class="info"><span>WA: <b id="waText"></b></span><span id="mailWrap">Email: <b id="mailText"></b></span><span>Pontianak, Kalimantan Barat</span><span>Buka 08.00 sampai 20.00 WIB</span></div>
  <div class="mast">
   <div><p class="word">usahain</p><p>© 2026 Usahain. Alat bisnis siap pakai untuk UMKM.</p></div>
-  <ul><li><a href="#siap">Alat siap pakai</a></li><li><a href="#demo">Demo custom</a></li><li><a href="#fitur">Fitur</a></li><li><a href="#paket-demo">Paket</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
+  <ul><li><a href="#usaha">Usaha</a></li><li><a href="#pribadi">Keuangan pribadi</a></li><li><a href="#saham">Saham</a></li><li><a href="#demo">Demo custom</a></li><li><a href="#harga">Harga</a></li><li><a href="#faq">Tanya jawab</a></li></ul>
  </div>
  <p class="credit">Gambar layar diambil dari demo Usahain. Foto dari Unsplash: <a href="https://unsplash.com/photos/a-customer-pays-at-a-coffee-shop-counter-lnDdRzPXpLE">kasir kafe</a> dan <a href="https://unsplash.com/photos/a-barista-handing-coffee-to-a-customer-at-the-counter-4g_M9D0rn8M">barista</a> oleh Vitaly Gariev, <a href="https://unsplash.com/photos/food-display-case-with-fried-snacks-and-menus-odLw7Y2ozs4">etalase warung</a> oleh Reyhan Aviseno.</p>
 </div></footer>
