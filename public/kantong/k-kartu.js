@@ -57,7 +57,7 @@ K.card = (a, o = {}) => {
     <span class="kc__shine" aria-hidden="true"></span>
     <span class="kc__top"><span class="kc__name">${esc(a.name)}</span><span class="kc__bal num" data-v="${Math.round(bal)}">${K.rp(bal)}</span></span>
     <span class="kc__mid">${a.kind === 'tunai' ? K.I.tunai : a.kind === 'ewallet' ? K.I.ewallet : ico.chip}${a.kind === 'bank' || a.kind === 'kredit' ? ico.nfc : ''}</span>
-    <span class="kc__bot"><span class="kc__no num">${a.last4 ? '•••• ' + esc(a.last4) : esc(a.label || K.KIND[a.kind] || '')}</span><span class="kc__type"><b>${TYPE[a.kind] || ''}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></span>
+    <span class="kc__bot"><span class="kc__no num">${a.last4 ? '•••• ' + esc(a.last4) : esc(a.label || (a.kind === 'tunai' ? 'Uang di dompet' : K.KIND[a.kind] || ''))}</span><span class="kc__type"><b>${TYPE[a.kind] || ''}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></span>
   </div>`;
 };
 
@@ -146,7 +146,7 @@ K.V.beranda = (...x) => {
   if (!list.length) return html;
   const car = `<div class="kcar-h"><h2 class="sec-h">Dompet saya</h2><a class="link small" href="#/lainnya/dompet">Semua kartu</a></div>
   <div class="kcar" role="list" aria-label="Kartu dompet">${list.map(a => `<a role="listitem" class="kcar__i" href="#/lainnya/dompet?k=${encodeURIComponent(a.id)}" aria-label="${esc(a.name)}, saldo ${esc(K.rp(K.bal(a.id)))}">${K.card(a)}</a>`).join('')}</div>`;
-  const at = html.indexOf('<h2 class="sec-h">Uang periode ini</h2>');
+  const at = html.indexOf('<div class="bento">');
   return at < 0 ? html + car : html.slice(0, at) + car + html.slice(at);
 };
 
