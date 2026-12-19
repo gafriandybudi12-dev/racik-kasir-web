@@ -8,7 +8,7 @@ const dk = (off = 0) => K.day(K.sod(Date.now()) + off * K.DAY);
 const dec = (n, dg = 1) => (+n || 0).toLocaleString('id-ID', { maximumFractionDigits: dg });
 const num = v => { const n = parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
 const back = (to = '#/sehat/gym', lab = 'Gym') => `<a class="back small" href="${to}">${K.I.left}${lab}</a>`;
-const CREDIT = `<p class="credit small muted">Gambar dan langkah gerakan dari <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>, lisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Teks diterjemahkan ke bahasa Indonesia, gambar dipotong dan dijadikan abu-abu. <a href="data/gerak-LICENSE.md" target="_blank" rel="noopener">Rincian lisensi</a>.</p>`;
+const CREDIT = `<p class="credit small muted">Daftar dan langkah gerakan dari <a href="https://github.com/everkinetic/data" target="_blank" rel="noopener">Everkinetic</a>, lisensi <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.id" target="_blank" rel="noopener">CC BY-SA 4.0</a>, diterjemahkan ke bahasa Indonesia. Gambar stickman dibuat oleh Usahain. <a href="data/gerak-LICENSE.md" target="_blank" rel="noopener">Rincian lisensi</a>.</p>`;
 
 /* ---------- data gerakan, dimuat saat dibutuhkan ---------- */
 let loading = false;
@@ -36,7 +36,7 @@ const alatOf = x => { const q = x.q.join(' ').toLowerCase(); return /cable/.test
 const ALAT_ID = { barbell: 'barbel', dumbbell: 'dumbel', dumbbells: 'dumbel', cable: 'kabel', body: 'badan sendiri', machine: 'mesin', bench: 'bangku', 'flat bench': 'bangku datar', 'bench: incline': 'bangku miring naik', 'bench: decline': 'bangku miring turun', 'smith machine': 'smith machine', 'exercise band': 'band latihan', bar: 'palang', 'pull-up bar': 'palang pull up', 'parallel bars': 'palang sejajar', 'exercise ball': 'bola latihan', 'stability ball': 'bola latihan', 'swiss ball': 'bola latihan', 'bosu ball': 'bosu ball', 'medicine ball': 'medicine ball', 'weight plate': 'piringan beban', towel: 'handuk' };
 const alatText = q => [...new Set(q.map(x => ALAT_ID[x.toLowerCase()] || x.toLowerCase()))].join(', ');
 
-K.gkPic = (id, big, name) => `<span class="gk-pic${big ? ' gk-pic--l' : ''}"><img src="img/gerak/${esc(id)}.webp" ${name ? `alt="${esc('Dua langkah gerakan ' + name)}"` : 'alt=""'} width="480" height="270" loading="lazy" decoding="async"></span>`;
+K.gkPic = (id, big, name) => { const x = byId(id); return `<span class="gk-pic${big ? ' gk-pic--l' : ''}">${x && K.stick ? K.stick(x, name ? 'Animasi stickman gerakan ' + name : '') : ''}</span>`; };
 
 /* ---------- profil badan ---------- */
 const lastW = () => { const w = H().weight || {}, ks = Object.keys(w).sort(); return ks.length ? w[ks[ks.length - 1]] : 0; };

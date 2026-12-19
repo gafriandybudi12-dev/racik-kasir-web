@@ -24,6 +24,7 @@
         <a href="#/transaksi" data-tab="transaksi">Transaksi</a>
         <a href="#/anggaran" data-tab="anggaran">Anggaran</a>
         <a href="#/sehat" data-tab="sehat">Sehat</a>
+        <a href="#/jurnal" data-tab="jurnal">Jurnal</a>
         <a href="#/lainnya" data-tab="lainnya">Lainnya</a>
       </nav>
       <div class="bar__acts">
@@ -45,6 +46,7 @@
 <script src="k-health.js"></script>
 <script src="k-more.js"></script>
 <script src="k-life.js"></script>
+<script src="k-stick.js"></script>
 <script src="k-plan.js"></script>
 <script src="k-uang.js"></script>
 <script src="k-ramah.js"></script>
@@ -52,9 +54,10 @@
 <script src="k-gizi.js"></script>
 <script src="k-motion.js"></script>
 <script src="k-kaca.js"></script>
+<script src="k-jurnal.js"></script>
 <script>
   (function () {
-    var icon = { beranda: 'beranda', transaksi: 'daftar', anggaran: 'anggaran', sehat: 'sehat', lainnya: 'lainnya' };
+    var icon = { beranda: 'beranda', transaksi: 'daftar', anggaran: 'anggaran', sehat: 'sehat', jurnal: 'jurnal', lainnya: 'lainnya' };
     document.querySelectorAll('.nav a').forEach(function (a) { a.insertAdjacentHTML('afterbegin', K.I[icon[a.dataset.tab]] || ''); });
     document.querySelector('.fab__i').outerHTML = K.I.plus;
     document.querySelector('.bar__new').insertAdjacentHTML('afterbegin', K.I.plus);

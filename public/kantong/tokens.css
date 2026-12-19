@@ -49,6 +49,11 @@
   --c-glass-sheen: oklch(100% 0 0 / 0.6);
   --c-glow-c: oklch(90% 0.07 232 / 0.75);
   --c-rip: oklch(21.5% 0.02 272 / 0.14);
+  --c-stk-mv: oklch(55% 0.16 255);
+  --c-stk-prop: oklch(62% 0.012 272);
+  --c-jr-blue: oklch(50% 0.17 262);
+  --c-jr-rose: oklch(55% 0.17 352);
+  --c-jr-lime: oklch(88% 0.2 125 / 0.55);
   --c-cat-0: oklch(47% 0.13 136); --c-cat-0-soft: oklch(94% 0.045 136);
   --c-cat-1: oklch(47% 0.13 50); --c-cat-1-soft: oklch(94% 0.045 50);
   --c-cat-2: oklch(47% 0.13 235); --c-cat-2-soft: oklch(94% 0.045 235);
@@ -99,6 +104,11 @@
   --c-glass-sheen: oklch(100% 0 0 / 0.11);
   --c-glow-c: oklch(48% 0.12 240 / 0.4);
   --c-rip: oklch(100% 0 0 / 0.2);
+  --c-stk-mv: oklch(74% 0.12 255);
+  --c-stk-prop: oklch(100% 0 0 / 0.38);
+  --c-jr-blue: oklch(76% 0.12 255);
+  --c-jr-rose: oklch(76% 0.14 352);
+  --c-jr-lime: oklch(90% 0.2 125 / 0.45);
   --c-cat-0: oklch(85% 0.11 136); --c-cat-0-soft: oklch(75% 0.12 136 / 0.18);
   --c-cat-1: oklch(85% 0.11 50); --c-cat-1-soft: oklch(75% 0.12 50 / 0.18);
   --c-cat-2: oklch(85% 0.11 235); --c-cat-2-soft: oklch(75% 0.12 235 / 0.18);

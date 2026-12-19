@@ -190,7 +190,7 @@ K.go = (path, params) => {
 K.setQ = patch => { const r = K.route(); const o = Object.fromEntries(r.q); Object.assign(o, patch); history.replaceState(null, '', '#/' + r.path + (new URLSearchParams(Object.entries(o).filter(([, v]) => v !== '' && v != null)).toString() ? '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v !== '' && v != null)) : '')); K.render(); };
 
 K.V = {}; K.A = {};
-K.TABS = [['beranda', 'Hari ini'], ['transaksi', 'Transaksi'], ['anggaran', 'Anggaran'], ['sehat', 'Sehat'], ['lainnya', 'Lainnya']];
+K.TABS = [['beranda', 'Hari ini'], ['transaksi', 'Transaksi'], ['anggaran', 'Anggaran'], ['sehat', 'Sehat'], ['jurnal', 'Jurnal'], ['lainnya', 'Lainnya']];
 
 K.applyTheme = () => {
   const t = K.d.theme, dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
