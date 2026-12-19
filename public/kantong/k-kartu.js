@@ -200,6 +200,6 @@ if (fab) { fab.dataset.act = 'fab-menu'; fab.setAttribute('aria-haspopup', 'dial
     if (window.KantongAndroid) return html;
     return html + `<section class="block apk-dl" aria-labelledby="t-apk"><div class="block__head"><h2 id="t-apk">Pasang di Android</h2></div>
       <p class="small muted">Unduh aplikasi Kantong untuk Android, bisa dipakai tanpa internet. Saat memasang, izinkan "instal dari sumber tidak dikenal" kalau HP memintanya. Data di aplikasi terpisah dari data di browser ini; pindahkan lewat Pengaturan, cadangan data.</p>
-      <a class="btn btn--primary" href="unduh/Kantong.apk" download="Kantong.apk">${K.I.unduh}Unduh Kantong untuk Android</a></section>`;
+      <a class="btn btn--primary" href="${/\.pages\.dev$/.test(location.hostname) ? 'unduh/Kantong.apk' : 'https://usahain-kantong.pages.dev/unduh/Kantong.apk'}" download="Kantong.apk">${K.I.unduh}Unduh Kantong untuk Android</a></section>`;
   };
 })();
