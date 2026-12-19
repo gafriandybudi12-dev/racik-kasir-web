@@ -19,7 +19,7 @@ Object.assign(K.I, {
   jurnal: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M9.5 8H15M9.5 12H14"/><path d="m20.5 9.5-3.5 7-1 .5.2-1.1 3.5-7"/></svg>',
   ketik: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8"/></svg>',
   tangan: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 19.5 9.5 9 20H4v-5z"/><path d="m12.5 6.5 5 5"/><path d="M14 20h6"/></svg>',
-  hapus: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-9 9H6l-3-3z"/><path d="m10 9 5 5M8 20h12"/></svg>',
+  penghapus: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-9 9H6l-3-3z"/><path d="m10 9 5 5M8 20h12"/></svg>',
   geser: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0 0V4.5a1.5 1.5 0 0 1 3 0V10m0 0V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6.5 6.5 0 0 1-5.4-2.9L3.5 15a1.6 1.6 0 0 1 2.6-1.8L9 16"/></svg>',
   sampah: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   urung: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>'
@@ -132,7 +132,7 @@ K.V.jurnal = q => {
     <div class="seg jr-tpls" role="group" aria-label="Template halaman">${TPL.map(([v, l]) => `<button type="button" class="seg__b" data-act="jr-tpl" data-v="${v}" aria-pressed="${tpl === v}">${l}</button>`).join('')}</div></div>
   ${pen ? `<div class="jr-tools" role="toolbar" aria-label="Alat tulis">
       <button type="button" class="jr-tool" data-act="jr-tool" data-v="pena" aria-pressed="${(j.tool || 'pena') === 'pena'}" aria-label="Pena">${K.I.tangan}</button>
-      <button type="button" class="jr-tool" data-act="jr-tool" data-v="hapus" aria-pressed="${j.tool === 'hapus'}" aria-label="Penghapus">${K.I.hapus}</button>
+      <button type="button" class="jr-tool" data-act="jr-tool" data-v="hapus" aria-pressed="${j.tool === 'hapus'}" aria-label="Penghapus">${K.I.penghapus}</button>
       <button type="button" class="jr-tool" data-act="jr-tool" data-v="geser" aria-pressed="${j.tool === 'geser'}" aria-label="Geser halaman dengan jari">${K.I.geser}</button>
       <span class="jr-sep" aria-hidden="true"></span>
       ${PENS.map((c, i) => `<button type="button" class="jr-sw jr-sw--${c}" data-act="jr-color" data-v="${i}" aria-pressed="${(j.color || 0) === i}" aria-label="Warna ${['tinta', 'biru', 'merah muda', 'stabilo hijau'][i]}"></button>`).join('')}

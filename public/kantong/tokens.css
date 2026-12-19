@@ -49,6 +49,18 @@
   --c-glass-sheen: oklch(100% 0 0 / 0.6);
   --c-glow-c: oklch(90% 0.07 232 / 0.75);
   --c-rip: oklch(21.5% 0.02 272 / 0.14);
+  --c-kc-ink: oklch(99% 0 0);
+  --c-kc-line: oklch(100% 0 0 / 0.16);
+  --c-kc-shadow: oklch(18% 0.04 280 / 0.35);
+  --c-kc-0a: oklch(62% 0.17 258); --c-kc-0b: oklch(42% 0.16 268);
+  --c-kc-1a: oklch(60% 0.19 300); --c-kc-1b: oklch(40% 0.17 290);
+  --c-kc-2a: oklch(70% 0.17 355); --c-kc-2b: oklch(50% 0.18 15);
+  --c-kc-3a: oklch(76% 0.16 60); --c-kc-3b: oklch(56% 0.19 35);
+  --c-kc-4a: oklch(66% 0.15 150); --c-kc-4b: oklch(44% 0.11 165);
+  --c-kc-5a: oklch(70% 0.12 200); --c-kc-5b: oklch(46% 0.1 225);
+  --c-kc-6a: oklch(44% 0.02 270); --c-kc-6b: oklch(24% 0.02 270);
+  --c-kc-7a: oklch(82% 0.12 90); --c-kc-7b: oklch(58% 0.12 70);
+  --c-kc-chip-a: oklch(86% 0.12 85); --c-kc-chip-b: oklch(66% 0.13 65);
   --c-stk-mv: oklch(55% 0.16 255);
   --c-stk-prop: oklch(62% 0.012 272);
   --c-jr-blue: oklch(50% 0.17 262);
