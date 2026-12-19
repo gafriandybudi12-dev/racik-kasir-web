@@ -764,10 +764,10 @@ button, a.btn, a.hub2__a, a.seg__b, .nav a, label.chip, label.seg__b { position:
 .jr-sw--ink { background: var(--c-ink); }
 .jr-sw--blue { background: var(--c-jr-blue); }
 .jr-sw--rose { background: var(--c-jr-rose); }
-.jr-sw--lime { background: var(--c-jr-lime); }
+.jr-sw--lime { background: var(--c-accent); }
 .jr-wd { display: block; width: 18px; border-radius: 9px; background: currentColor; }
 .jr-wd--0 { height: 2px; } .jr-wd--1 { height: 4px; } .jr-wd--2 { height: 7px; }
-.jr-clear { margin-left: var(--space-xs); padding-inline: var(--space-xs); }
+.on-jurnal .fab { display: none; }
 .jr-note { margin-bottom: var(--space-sm); }
 .jr-sheet { position: relative; width: min(100%, 52rem); margin-inline: auto; aspect-ratio: 1000 / 1414; border-radius: var(--radius-card); border: var(--rule) solid var(--c-line); background: var(--c-tile); box-shadow: 0 10px 40px var(--c-glass-shadow); overflow: hidden; }
 .jr-tpl, .jr-ink { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

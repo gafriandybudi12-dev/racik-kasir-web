@@ -21,6 +21,7 @@ Object.assign(K.I, {
   tangan: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 19.5 9.5 9 20H4v-5z"/><path d="m12.5 6.5 5 5"/><path d="M14 20h6"/></svg>',
   hapus: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-9 9H6l-3-3z"/><path d="m10 9 5 5M8 20h12"/></svg>',
   geser: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0 0V4.5a1.5 1.5 0 0 1 3 0V10m0 0V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6.5 6.5 0 0 1-5.4-2.9L3.5 15a1.6 1.6 0 0 1 2.6-1.8L9 16"/></svg>',
+  sampah: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
   urung: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>'
 });
 
@@ -127,7 +128,7 @@ K.V.jurnal = q => {
   const past = Object.keys(j.days).filter(d => d !== k && filled(j.days[d])).sort().reverse().slice(0, 10);
   return `<div class="page-head"><div><h1>Jurnal</h1><p class="muted">Satu halaman per hari. Ketik atau tulis tangan, tersimpan di perangkat ini.</p></div>
     <div class="page-head__acts"><div class="seg" role="group" aria-label="Cara mengisi"><button type="button" class="seg__b" data-act="jr-mode" data-v="ketik" aria-pressed="${!pen}">${K.I.ketik}Ketik</button><button type="button" class="seg__b" data-act="jr-mode" data-v="pena" aria-pressed="${pen}">${K.I.tangan}Tulis tangan</button></div></div></div>
-  <div class="jr-top">${K.pnav(label, off, 'jr-day')}
+  <div class="jr-top">${K.pnav(label, off, 'jr-day').replace('Periode sebelumnya', 'Hari sebelumnya').replace('Periode berikutnya', 'Hari berikutnya')}
     <div class="seg jr-tpls" role="group" aria-label="Template halaman">${TPL.map(([v, l]) => `<button type="button" class="seg__b" data-act="jr-tpl" data-v="${v}" aria-pressed="${tpl === v}">${l}</button>`).join('')}</div></div>
   ${pen ? `<div class="jr-tools" role="toolbar" aria-label="Alat tulis">
       <button type="button" class="jr-tool" data-act="jr-tool" data-v="pena" aria-pressed="${(j.tool || 'pena') === 'pena'}" aria-label="Pena">${K.I.tangan}</button>
@@ -138,7 +139,7 @@ K.V.jurnal = q => {
       <span class="jr-sep" aria-hidden="true"></span>
       <button type="button" class="jr-tool" data-act="jr-width" aria-label="Ketebalan ${['tipis', 'sedang', 'tebal'][j.width || 1]}, tekan untuk ganti"><span class="jr-wd jr-wd--${j.width == null ? 1 : j.width}" aria-hidden="true"></span></button>
       <button type="button" class="jr-tool" data-act="jr-undo" aria-label="Urungkan">${K.I.urung}</button>
-      <button type="button" class="link jr-clear" data-act="jr-clear">Kosongkan halaman</button>
+      <button type="button" class="jr-tool" data-act="jr-clear" aria-label="Kosongkan halaman">${K.I.sampah}</button>
     </div>
     <p class="small muted jr-note">${j.penOnly ? 'Pena terdeteksi: tulis dengan pena, geser halaman dengan jari.' : 'Bisa ditulis dengan jari, Apple Pencil atau S Pen. Begitu pena dipakai, jari otomatis dipakai untuk menggeser.'}</p>
     ${sheet(tpl, k)}` : typed(tpl, k)}
@@ -301,7 +302,7 @@ K.A['jr-png'] = () => {
 
 // pasang kanvas setelah tiap render
 const render0 = K.render;
-K.render = (...a) => { const r = render0.apply(K, a); pad = null; attach(); return r; };
+K.render = (...a) => { const r = render0.apply(K, a); pad = null; attach(); if (document.body) document.body.classList.toggle('on-jurnal', K.route().path.split('/')[0] === 'jurnal'); return r; };
 
 // tautan dari Beranda: tombol menuju jurnal lengkap di ubin "Satu baris hari ini"
 const home0 = K.V.beranda;
