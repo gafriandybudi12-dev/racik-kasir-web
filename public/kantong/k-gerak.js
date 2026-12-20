@@ -1,4 +1,4 @@
-/* Kantong: gerak yang lebih hidup. Riak di titik sentuh, getar halus di HP, angka yang berjalan naik,
+/* Kantong: gerak yang lebih hidup. Getar halus di HP, angka yang berjalan naik,
    batang yang tumbuh, isi halaman yang muncul saat digulir dan ikon menu yang memantul.
    Hanya transform dan opacity; semuanya mati bila perangkat minta gerak dikurangi. */
 (function () {
@@ -9,20 +9,10 @@ const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)', SPRING = 'cubic-bezier(0.34, 1.56,
 const an = (el, kf, o) => (el && typeof el.animate === 'function' ? el.animate(kf, o) : null);
 const buzz = ms => { try { if (N && N.buzz) N.buzz(ms); else if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* tanpa getar */ } };
 
-/* riak dari titik sentuh */
-const RIP = '.btn, .row--btn, .qchip, .seg__b, .chip--btn, .hub2__a, .nav a, .fabm__i, .kc, .jr-tool';
+/* getar halus saat menekan tombol utama (riaknya sudah dibuat k-kaca.js) */
 D.addEventListener('pointerdown', e => {
-  const el = e.target.closest && e.target.closest(RIP);
-  if (!el || el.disabled || calm() || e.button > 0) return;
-  const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
-  el.classList.add('has-rip');
-  const sp = D.createElement('span');
-  sp.className = 'rip'; sp.setAttribute('aria-hidden', 'true');
-  sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px;opacity:0`;
-  el.appendChild(sp);
-  const a = an(sp, [{ transform: 'scale(0)', opacity: 0.2 }, { transform: 'scale(1)', opacity: 0 }], { duration: 620, easing: EASE });
-  setTimeout(() => sp.remove(), 700);
-  if (el.matches('.btn--primary, .qchip, .nav a, .fabm__i, .seg__b')) buzz(8);
+  const el = e.target.closest && e.target.closest('.btn--primary, .qchip, .nav a, .fabm__i, .seg__b');
+  if (el && !el.disabled && e.button <= 0) buzz(8);
 }, { passive: true });
 D.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('input[type="checkbox"], input[type="radio"]')) buzz(6); }, true);
 

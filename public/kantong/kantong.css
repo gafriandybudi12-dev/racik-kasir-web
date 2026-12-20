@@ -884,9 +884,7 @@ main[data-enter] .kstack__i { animation: k-card 560ms var(--ease-out) both; anim
   .fab svg { transition: none; }
 }
 
-/* ---------- v1.9: riak sentuh, cerita hari, notifikasi, hemat dan boros, foto makanan ---------- */
-.has-rip { position: relative; overflow: hidden; isolation: isolate; }
-.rip { position: absolute; border-radius: 50%; background: currentColor; pointer-events: none; z-index: -1; }
+/* ---------- v1.9: cerita hari, notifikasi, hemat dan boros, foto makanan ---------- */
 
 .nb { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); margin-block: var(--space-sm) var(--space-md); border-radius: var(--radius-card); border: var(--rule) solid var(--c-accent-ink); background: var(--c-accent-soft); }
 .nb__h { font-size: var(--text-md); }
@@ -942,4 +940,4 @@ main[data-enter] .kstack__i { animation: k-card 560ms var(--ease-out) both; anim
 @keyframes ft-spin { to { transform: rotate(1turn); } }
 .ft__list .is-top { border-color: var(--c-accent-ink); background: var(--c-accent-soft); }
 .hp-set .row .btn { flex: 0 0 auto; }
-@media (prefers-reduced-motion: reduce) { .ft__spin { animation: none; border-top-color: var(--c-line-2); } .rip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ft__spin { animation: none; border-top-color: var(--c-line-2); } }
