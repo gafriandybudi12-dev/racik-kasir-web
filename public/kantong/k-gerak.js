@@ -18,10 +18,10 @@ D.addEventListener('pointerdown', e => {
   el.classList.add('has-rip');
   const sp = D.createElement('span');
   sp.className = 'rip'; sp.setAttribute('aria-hidden', 'true');
-  sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
+  sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px;opacity:0`;
   el.appendChild(sp);
   const a = an(sp, [{ transform: 'scale(0)', opacity: 0.2 }, { transform: 'scale(1)', opacity: 0 }], { duration: 620, easing: EASE });
-  if (a) a.onfinish = () => sp.remove(); else sp.remove();
+  setTimeout(() => sp.remove(), 700);
   if (el.matches('.btn--primary, .qchip, .nav a, .fabm__i, .seg__b')) buzz(8);
 }, { passive: true });
 D.addEventListener('change', e => { if (e.target && e.target.matches && e.target.matches('input[type="checkbox"], input[type="radio"]')) buzz(6); }, true);
