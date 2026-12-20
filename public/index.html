@@ -744,7 +744,7 @@ section.lini + section { border-top: 0; }
  <div class="head"><h2>Paket Usaha dan Lengkap, <mark class="hi">dari dekat.</mark></h2><p class="lead">Gambar dari aplikasi demo dengan data contoh. Mau coba sendiri? Chat admin, nanti kami kirim link demonya.</p></div>
  <div class="pdemo">
   <figure class="pd pd--wide"><img src="img/paket-usaha-kasir.webp" srcset="img/paket-usaha-kasir-sm.webp 800w, img/paket-usaha-kasir.webp 1600w" sizes="(max-width: 60rem) 100vw, 800px" width="1600" height="1000" alt="Layar kasir demo Paket Usaha untuk rumah makan, dengan menu, pesanan dan tombol Bayar" loading="lazy"><figcaption><b>Paket Usaha</b>Kasir, nota pembelian, opname stok, laba rugi dan margin per produk, dipakai bersama beberapa admin.</figcaption></figure>
-  <figure class="pd pd--phone"><img src="img/paket-usaha-hp.webp" srcset="img/paket-usaha-hp-sm.webp 800w, img/paket-usaha-hp.webp 1600w" sizes="(max-width: 60rem) 70vw, 380px" width="780" height="1688" alt="Ringkasan di HP pemilik: omzet, laba kotor dan grafik 7 hari" loading="lazy"><figcaption><b>HP pemilik</b>Omzet, laba dan stok menipis ikut berubah setiap ada penjualan.</figcaption></figure>
+  <figure class="pd pd--phone"><img src="img/paket-usaha-hp.webp" srcset="img/paket-usaha-hp-sm.webp 400w, img/paket-usaha-hp.webp 780w" sizes="(max-width: 60rem) 70vw, 380px" width="780" height="1688" alt="Ringkasan di HP pemilik: omzet, laba kotor dan grafik 7 hari" loading="lazy"><figcaption><b>HP pemilik</b>Omzet, laba dan stok menipis ikut berubah setiap ada penjualan.</figcaption></figure>
   <figure class="pd pd--wide"><img src="img/paket-lengkap-pesan.webp" srcset="img/paket-lengkap-pesan-sm.webp 800w, img/paket-lengkap-pesan.webp 1600w" sizes="(max-width: 60rem) 100vw, 800px" width="1600" height="1000" alt="Kotak pesan demo Paket Lengkap berisi chat WhatsApp, Instagram dan Facebook, dengan pesanan yang terbaca otomatis" loading="lazy"><figcaption><b>Paket Lengkap</b>Chat pesanan dari WhatsApp Bisnis, Instagram dan Facebook masuk satu kotak dan dibaca jadi pesanan.</figcaption></figure>
   <div class="pd-cta"><h3>Coba demonya langsung</h3><p>Ada tablet kasir dan HP pemilik, bisa ganti peran pemilik, admin dan kasir. Link demo kami kirim lewat WhatsApp.</p><a class="btn" data-wa="Halo admin Usahain, saya mau coba demo Paket Usaha dan Paket Lengkap">Chat admin untuk coba demo</a></div>
  </div>
@@ -983,8 +983,8 @@ document.addEventListener("click", e => {
 
 // galeri promosi: tombol hentikan gerak
 const reels = document.querySelector(".reels");
-const rp = document.querySelector(".reel-pause");
-if (reels && rp) rp.addEventListener("click", () => { const on = reels.classList.toggle("is-still"); rp.setAttribute("aria-pressed", on); rp.textContent = on ? "Jalankan lagi" : "Hentikan gerak"; });
+const reelBtn = document.querySelector(".reel-pause");
+if (reels && reelBtn) reelBtn.addEventListener("click", () => { const on = reels.classList.toggle("is-still"); reelBtn.setAttribute("aria-pressed", on); reelBtn.textContent = on ? "Jalankan lagi" : "Hentikan gerak"; });
 
 // tur fitur: gambar berganti saat fitur masuk layar
 const steps = [...document.querySelectorAll(".tstep")];
