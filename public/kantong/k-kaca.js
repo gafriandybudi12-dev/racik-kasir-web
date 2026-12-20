@@ -42,9 +42,11 @@ const ripple = (el, e) => {
   const d = Math.hypot(r.width, r.height) * 2, dot = D.createElement('i');
   dot.style.width = dot.style.height = d + 'px';
   dot.style.left = (e.clientX - r.left - d / 2) + 'px'; dot.style.top = (e.clientY - r.top - d / 2) + 'px';
+  dot.style.opacity = '0'; dot.style.transform = 'scale(0)'; /* tak terlihat di luar animasinya */
   box.append(dot);
   const a = dot.animate([{ transform: 'scale(0)', opacity: 0.5 }, { transform: 'scale(1)', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-  a.onfinish = () => dot.remove();
+  const gone = () => dot.remove();
+  a.onfinish = gone; a.oncancel = gone; setTimeout(gone, 700);
 };
 D.addEventListener('pointerdown', e => {
   if (calm() || e.button > 0) return;
