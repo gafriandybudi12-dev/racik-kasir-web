@@ -36,7 +36,7 @@ const roll = (el, from, to, dur) => {
   requestAnimationFrame(step);
 };
 let lastPath = null, lastNums = {};
-const NUMS = '.stat__v, .kc__bal, .hero-card__fig, .kstack__tot, .bud__top .num, .gz-meter + * .num';
+const NUMS = '.stat__v, .kc__bal, .kstack__tot, .bud__top .num, .gz-meter + * .num';
 const grab = () => { const o = {}; K.$$(NUMS).forEach((el, i) => { const p = parse(el.textContent); if (p) o[i] = p.v; }); return o; };
 
 /* isi halaman muncul saat digulir ke layar */
