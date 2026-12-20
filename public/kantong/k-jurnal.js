@@ -98,6 +98,7 @@ function typed(tpl, k) {
   if (tpl === 'harian') {
     const feel = f.feel || [];
     return `<div class="jr-form">
+      ${K.jrStory ? K.jrStory(k, f) : ''}
       <div class="jr-row">${faces('mp', 'Mood pagi', f)}${faces('mm', 'Mood malam', f)}</div>
       <fieldset class="chips"><legend class="field__l">Yang kurasakan hari ini</legend><div class="chips__g">${K.FEEL.map(t => `<label class="chip"><input type="checkbox" data-jfeel="${esc(t)}" ${feel.includes(t) ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div></fieldset>
       <div class="jr-row">${area('syukur', 'Aku bersyukur untuk', f, 3, 'Hal kecil juga boleh')}<div class="jr-three"><span class="field__l">Tiga hal terbaik hari ini</span>${[1, 2, 3].map(n => `<label class="jr-num" for="jf-best${n}"><span aria-hidden="true">${n}</span><span class="sr">Hal terbaik ke-${n}</span><input class="in" id="jf-best${n}" data-jf="best${n}" value="${fv(f, 'best' + n)}" autocomplete="off"></label>`).join('')}</div></div>
@@ -307,4 +308,5 @@ K.render = (...a) => { const r = render0.apply(K, a); pad = null; attach(); if (
 // tautan dari Beranda: tombol menuju jurnal lengkap di ubin "Satu baris hari ini"
 const home0 = K.V.beranda;
 if (home0) K.V.beranda = (...a) => { const html = home0(...a); return html.replace(/(<small class="help" id="jx-state"[^]*?<\/small>)/, `$1<a class="link jr-go" href="#/jurnal">${K.I.jurnal}Buka jurnal lengkap</a>`); };
+K.jr = { DAY, DAYW, keyT, dk, curKey, said, area, JR };
 })();

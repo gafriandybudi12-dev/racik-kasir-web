@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>foto dev</title><meta name="robots" content="noindex">
+<p id="st">mulai</p><pre id="out"></pre>
+<script src="../data/porsi.js"></script>
+<script>
+window.K = { esc: s => String(s), A: {}, V: { 'sehat/kalori': () => '' }, I: {}, d: { h: {} }, save() {}, $: s => document.querySelector(s), $$: s => [...document.querySelectorAll(s)] };
+</script>
+<script src="../k-foto.js"></script>
+<script>
+(async () => {
+  const st = t => document.getElementById('st').textContent = t, out = [];
+  for (const u of new URLSearchParams(location.search).get('img').split('|')) {
+    const b = await (await fetch(u)).blob(), t0 = performance.now();
+    const g = await K.fotoGuess(b, st);
+    out.push(u.split('/').pop() + ' ' + Math.round(performance.now() - t0) + 'ms: ' + g.map(x => x.n + ' ' + Math.round(x.p * 100) + '%').join(', '));
+    document.getElementById('out').textContent = out.join('\n');
+  }
+  st('selesai');
+})().catch(e => { document.getElementById('st').textContent = 'galat ' + e.message; });
+</script>

@@ -1,6 +1,6 @@
 /* Kantong: simpan berkas aplikasi agar bisa dibuka tanpa internet. */
-const CACHE = 'kantong-v13';
-const FILES = ['./', 'index.html', 'kantong.css', 'tokens.css', 'k-core.js', 'k-views.js', 'k-parse.js', 'k-health.js', 'k-more.js', 'k-life.js', 'k-stick.js', 'k-plan.js', 'k-uang.js', 'k-ramah.js', 'k-rekor.js', 'k-gizi.js', 'k-motion.js', 'k-kaca.js', 'k-jurnal.js', 'k-kartu.js', 'manifest.webmanifest', 'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const CACHE = 'kantong-v14';
+const FILES = ['./', 'index.html', 'kantong.css', 'tokens.css', 'k-core.js', 'k-views.js', 'k-parse.js', 'k-health.js', 'k-more.js', 'k-life.js', 'k-stick.js', 'k-plan.js', 'k-uang.js', 'k-ramah.js', 'k-rekor.js', 'k-gizi.js', 'k-motion.js', 'k-kaca.js', 'k-jurnal.js', 'k-kartu.js', 'k-hari.js', 'k-foto.js', 'k-gerak.js', 'manifest.webmanifest', 'icon-32.png', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
