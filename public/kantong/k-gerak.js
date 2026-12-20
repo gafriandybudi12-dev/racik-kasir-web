@@ -20,7 +20,7 @@ D.addEventListener('pointerdown', e => {
   sp.className = 'rip'; sp.setAttribute('aria-hidden', 'true');
   sp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
   el.appendChild(sp);
-  const a = an(sp, [{ transform: 'scale(0)', opacity: 0.32 }, { transform: 'scale(1)', opacity: 0 }], { duration: 620, easing: EASE });
+  const a = an(sp, [{ transform: 'scale(0)', opacity: 0.2 }, { transform: 'scale(1)', opacity: 0 }], { duration: 620, easing: EASE });
   if (a) a.onfinish = () => sp.remove(); else sp.remove();
   if (el.matches('.btn--primary, .qchip, .nav a, .fabm__i, .seg__b')) buzz(8);
 }, { passive: true });

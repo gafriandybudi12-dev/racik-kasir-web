@@ -108,9 +108,9 @@ const placesHTML = (k, today) => {
   return `${list.length ? `<ol class="jr-pls">${rows}</ol>` : `<p class="small muted">${off ? 'Nyalakan lacak lokasi supaya tempat yang kamu datangi tercatat di sini.' : today ? 'Belum ada tempat tercatat hari ini. Tempat muncul setelah kamu singgah sekitar 10 menit.' : 'Tidak ada tempat tercatat hari itu.'}</p>`}
     <div class="row-btns">${off ? '<button type="button" class="btn btn--s btn--primary" data-act="loc-on">Nyalakan lacak lokasi</button>' : today ? '<button type="button" class="btn btn--s" data-act="loc-here">Tandai tempat ini</button>' : ''}${st === 'fg' && N ? '<button type="button" class="btn btn--s" data-act="loc-bg">Catat juga saat ditutup</button>' : ''}</div>`;
 };
-const buysHTML = k => {
+const buysHTML = (k, today) => {
   const t0 = K.jr.keyT(k), t1 = t0 + K.DAY, l = K.d.tx.filter(t => t.type === 'out' && t.t >= t0 && t.t < t1).sort((a, b) => a.t - b.t);
-  if (!l.length) return '<p class="small muted">Belum ada pengeluaran tercatat hari itu.</p>';
+  if (!l.length) return `<p class="small muted">Belum ada pengeluaran tercatat ${today ? 'hari ini' : 'hari itu'}.</p>`;
   const sum = l.reduce((a, t) => a + t.amt, 0);
   return `<ul class="jr-buys">${l.slice(0, 6).map(t => `<li><span>${esc(t.note || K.cat(t.cat).name)}${t.pl ? `<small class="muted"> di ${esc(t.pl)}</small>` : ''}</span><span class="num">${K.rp(t.amt)}</span></li>`).join('')}</ul>
     <p class="small"><strong class="num">${K.rp(sum)}</strong> untuk ${l.length} catatan${l.length > 6 ? `, ${l.length - 6} lainnya ada di Transaksi` : ''}.</p>`;
@@ -128,7 +128,7 @@ K.jrStory = (k, f) => {
   return `<section class="jr-story" aria-labelledby="jr-st-h"><h2 id="jr-st-h" class="jr-story__h">Ceritakan harimu</h2>
     <div class="jr-story__g">
       <div class="jr-q"><h3 class="jr-q__h">${K.I.lokasi}Ke mana saja hari ini</h3>${placesHTML(k, today)}</div>
-      <div class="jr-q"><h3 class="jr-q__h">${K.I.tas}Belanja dan beli apa</h3>${buysHTML(k)}${K.jr.area('beli', 'Yang belum tercatat', f, 2, 'Misalnya titip beli gorengan')}</div>
+      <div class="jr-q"><h3 class="jr-q__h">${K.I.tas}Belanja dan beli apa</h3>${buysHTML(k, today)}${K.jr.area('beli', 'Yang belum tercatat', f, 2, 'Misalnya titip beli gorengan')}</div>
       <div class="jr-q"><h3 class="jr-q__h">${K.I.orang}Ketemu siapa</h3>${whoHTML(f)}</div>
       <div class="jr-q"><h3 class="jr-q__h">${K.I.rasa}Gimana perasaanmu</h3>${K.jr.area('rasa', 'Ceritakan perasaanmu', f, 3, feelPh(f))}</div>
     </div></section>`;
